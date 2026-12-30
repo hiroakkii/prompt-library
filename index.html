@@ -135,6 +135,8 @@
   .star{color:#B7C1CF; font-size:15px}
   .star.on{color:var(--fav)}
   .uses{font-size:12px; color:var(--ink3); font-variant-numeric:tabular-nums; min-width:22px; text-align:right}
+  .fdPick{display:flex; gap:8px; flex-wrap:wrap; max-height:34vh; overflow-y:auto}
+  .fdPick .btn{max-width:100%; white-space:normal; text-align:left; overflow-wrap:anywhere}
   .emptyActs{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:14px}
   .empty{color:var(--ink3); text-align:center; padding:56px 20px; font-size:14px; line-height:2}
   .kb{font-size:11px; font-weight:700; padding:0 7px; border-radius:5px; line-height:19px; flex:none; color:#fff}
@@ -743,6 +745,18 @@
   <div class="acts">
     <button class="btn" data-close>キャンセル</button>
     <button class="btn go" id="cvGo">変換する</button>
+  </div>
+</div></div>
+
+<div class="modal" id="mFold"><div class="card">
+  <h3 id="fdTitle">フォルダにまとめる</h3>
+  <div class="f"><label for="fdName">フォルダ名</label><input class="fld" id="fdName" maxlength="80" autocomplete="off" placeholder="例：シチュエーション1"></div>
+  <div class="f" id="fdBox"><label>すでにあるフォルダに入れる（押すと上の欄に入ります）</label><div class="fdPick" id="fdPick"></div></div>
+  <p class="note" id="fdInfo"></p>
+  <div class="acts">
+    <button class="btn" data-close>キャンセル</button>
+    <button class="btn" id="fdOut">フォルダから出す</button>
+    <button class="btn go" id="fdGo">まとめる</button>
   </div>
 </div></div>
 
@@ -1817,6 +1831,7 @@ function renderSelbar(){
   b.innerHTML='<span>'+n+' 件を選択中</span><span style="flex:1"></span>'+
     '<button class="btn mini" data-s="clear">選択を解除</button>'+
     '<button class="btn mini" data-s="memo">まとめて追加先へ</button>'+
+    (selSits().length?'<button class="btn mini" data-s="fold">フォルダにまとめる</button>':'')+
     '<button class="btn mini" data-s="conv">種別を変換</button>'+
     '<button class="btn mini danger" data-s="del">選択した '+n+' 件を削除</button>';
 }
@@ -2589,6 +2604,61 @@ function renameFolder(old){
   if(S.openF[old]){S.openF[n]=1;delete S.openF[old]}
   render();save();toast("フォルダ名を変更しました");
 }
+/* 選んだシチュエーションを、後からフォルダにまとめる／フォルダから出す */
+function selSits(){return S.prompts.filter(function(p){return p.kind==="sit"&&S.sel[p.id]})}
+// 一覧に並んでいる順（フォルダの中はシーンの順番）
+function selSitsInOrder(){
+  var done={},out=[],r=filtered();
+  r.forEach(function(p){
+    if(p.kind!=="sit")return;
+    if(!p.folder){if(S.sel[p.id])out.push(p);return}
+    if(done[p.folder])return;done[p.folder]=1;
+    folderMembers(p.folder).forEach(function(m){if(S.sel[m.id])out.push(m)});
+  });
+  return out;
+}
+function openFold(){
+  var it=selSits(),names=folderNames();if(!it.length)return;
+  $("#fdTitle").textContent="シチュエーション "+it.length+" 件をフォルダにまとめる";
+  $("#fdName").value="";
+  $("#fdBox").style.display=names.length?"":"none";
+  $("#fdPick").innerHTML=names.map(function(n){return '<button class="btn mini" data-fd="'+esc(n)+'">'+esc(n)+'（'+folderMembers(n).length+'）</button>'}).join("");
+  $("#fdOut").style.display=it.some(function(p){return p.folder})?"":"none";
+  renderFold();$("#mFold").classList.add("on");
+}
+function renderFold(){
+  var n=$("#fdName").value.trim(),it=selSits(),skip=selIds().length-it.length,m=[];
+  var ex=n?folderMembers(n).length:0,mv=it.filter(function(p){return p.folder&&p.folder!==n}).length;
+  if(ex)m.push("フォルダ「"+n+"」はすでにあるので、中のシーンの後ろに加えます。");
+  if(mv)m.push(mv+" 件は、いま入っているフォルダから移します。");
+  if(skip)m.push("シチュエーション以外の "+skip+" 件は対象外です。");
+  $("#fdInfo").textContent=m.join("");
+  $("#fdGo").disabled=!n;
+  document.querySelectorAll("#fdPick [data-fd]").forEach(function(b){b.classList.toggle("on",b.dataset.fd===n)});
+}
+// name が空ならフォルダから出す。直後なら元に戻せる
+function setFolder(name){
+  var it=selSitsInOrder().filter(function(p){return str(p.folder)!==name});
+  $("#mFold").classList.remove("on");
+  if(!it.length){toast(name?"選んだ項目は、すでにこのフォルダに入っています":"フォルダに入っている項目がありません");return}
+  var old=it.map(function(p){return {id:p.id,folder:p.folder,order:p.order}}),at=name?nextOrder(name):0;
+  it.forEach(function(p,i){p.folder=name;p.order=name?at+i:0});
+  if(name)S.openF[name]=1;
+  S.sel={};
+  setUndo("フォルダを元に戻しました",function(){old.forEach(function(o){var p=byId(o.id);if(p){p.folder=o.folder;p.order=o.order}})});
+  render();save();
+  toast(name?it.length+" 件をフォルダ「"+name+"」にまとめました":it.length+" 件をフォルダから出しました","元に戻す");
+}
+$("#fdName").addEventListener("input",renderFold);
+$("#fdName").addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&!e.isComposing&&e.keyCode!==229&&this.value.trim()){e.preventDefault();setFolder(this.value.trim())}
+});
+$("#fdPick").addEventListener("click",function(e){
+  var b=e.target.closest("[data-fd]");if(!b)return;
+  $("#fdName").value=b.dataset.fd;renderFold();
+});
+$("#fdGo").addEventListener("click",function(){var n=$("#fdName").value.trim();if(n)setFolder(n)});
+$("#fdOut").addEventListener("click",function(){setFolder("")});
 function moveScene(p,d){
   var all=folderMembers(p.folder),i=all.indexOf(p),j=i+d;
   if(j<0||j>=all.length)return;
@@ -2631,6 +2701,7 @@ $("#selbar").addEventListener("click",function(e){
     if(confirm(ids.length+" 件を削除します。よろしいですか？（直後なら元に戻せます）"))delPrompts(ids);
     return}
   if(b.dataset.s==="conv"){openConv();return}
+  if(b.dataset.s==="fold"){openFold();return}
   if(b.dataset.s==="memo"){
     for(i=0;i<S.prompts.length;i++){p=S.prompts[i];if(!S.sel[p.id])continue;
       if(p.kind==="sit"||p.kind==="char"){skip++;continue}
