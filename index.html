@@ -669,7 +669,7 @@
         <span class="btitle" data-fold="out">出力</span>
         <span class="grow"></span>
         <label class="chk2" style="margin:0"><input type="checkbox" id="showGloss"> 訳を表示</label>
-        <button class="btn mini" id="cpAll" title=".txt と同じ形（見出し付き）で、すべての出力をまとめてコピーします">まとめてコピー</button>
+        <button class="btn mini" id="cpAll" title="すべての出力を見出し付きでまとめてコピーします（NovelAI では、一括貼り付けブックマークレットでそのまま使える形）">まとめてコピー</button>
         <button class="btn mini" id="dlTxt">.txtで保存</button>
       </div>
       <div class="bsum" id="sumOut"></div>
@@ -2883,10 +2883,21 @@ $("#dock").addEventListener("change",function(e){
 });
 // すべての出力を、見出し（## 欄の名前）付きで1つにまとめる（.txt と同じ形）
 function allText(o){return o.boxes.filter(function(b){return b.a.out}).map(function(b){return "## "+b.label+"\n"+b.a.out}).join("\n\n")}
+// NovelAI の一括貼り付けブックマークレット用。見出しの文字列で欄に振り分けられるので、見出しは変えないこと
+// 空の欄も見出しだけ出す（省くと、NovelAI 側に前の内容が残るため）。キャラは途中の空き番号も出す
+function naiBulkText(o){
+  if(!allText(o))return "";
+  var m={},last=0,out=[];
+  o.boxes.forEach(function(b){m[b.key]=b.a.out;if(/^c\d+$/.test(b.key))last=Math.max(last,+b.key.slice(1)+1)});
+  out.push("【ベース】\n"+(m.base||""),"【ネガティブ】\n"+(m.neg||""));
+  for(var i=0;i<last;i++)out.push("【キャラ"+(i+1)+"】\n"+(m["c"+i]||""));
+  return out.map(function(x){return x.trim()}).join("\n");
+}
 function copyAll(after){
-  var o=compose(),t=allText(o);
+  var o=compose(),nai=o.svc==="nai",t=nai?naiBulkText(o):allText(o);
   if(!t){toast("出力が空です");return false}
-  copy(t,"まとめてコピーしました"+(after||"")+(o.unsel.length?"（"+unselText(o.unsel)+"はキャラが未選択です）":""));
+  var noCh=nai&&!o.boxes.some(function(b){return /^c\d+$/.test(b.key)});
+  copy(t,"まとめてコピーしました"+(after||"")+(noCh?"（キャラなし：NovelAI に前のキャラが残っていれば消してください）":"")+(o.unsel.length?"（"+unselText(o.unsel)+"はキャラが未選択です）":""));
   return true;
 }
 $("#cpAll").addEventListener("click",function(){copyAll()});
