@@ -125,7 +125,7 @@
          text-overflow:ellipsis; white-space:nowrap}
   .rcat{font-size:12px; color:var(--ink3); white-space:nowrap; max-width:9em; overflow:hidden; text-overflow:ellipsis}
   .ract{display:flex; gap:2px}
-  .chk{width:19px;height:19px;flex:none;border:1.5px solid var(--rule2);border-radius:5px;background:var(--sheet);
+  .chk{width:19px;height:19px;padding:0;flex:none;border:1.5px solid var(--rule2);border-radius:5px;background:var(--sheet);
        display:grid;place-items:center;color:transparent;font-size:12px;line-height:1}
   .chk:hover{border-color:var(--ink3)}
   .chk.on{background:var(--pos);border-color:var(--pos);color:#fff}
@@ -200,6 +200,8 @@
   .chips{display:flex; flex-wrap:wrap; gap:6px; min-height:42px; padding:6px;
          border:1.5px dashed var(--rule2); border-radius:10px; background:var(--wash)}
   .zone.tgt .chips{border-style:solid; border-color:var(--pos); background:#F7F8FE}
+  .zone.zoff .chips{opacity:.5}
+  .chk2.ofUse{margin:0 0 6px}
   .chips.over{border-color:var(--pos); border-style:solid; background:var(--pos-bg)}
   .tgtb{font-size:11px; font-weight:700; padding:1px 8px; border-radius:999px; background:var(--pos); color:#fff; white-space:nowrap}
   .chip{display:flex; align-items:center; gap:2px; background:var(--pos-bg); border:1px solid var(--pos-line);
@@ -277,6 +279,14 @@
   .kb.fold{background:#fff; color:var(--sit); border:1.5px solid var(--sit); line-height:16px}
   .row.infolder{padding-left:44px; background:#FBFEFD; box-shadow:inset 4px 0 0 var(--sit), inset 26px 0 0 -22px var(--sit)}
   .row.infolder .rname{font-size:14px}
+  /* フォルダ内の並べ替え（≡ をドラッグ、または行を長押し） */
+  .row.canmove{-webkit-touch-callout:none; -webkit-user-select:none; user-select:none}
+  .grip{cursor:grab; touch-action:none; font-size:17px}
+  .rowsMoving,.rowsMoving *{cursor:grabbing!important}
+  .rowsMoving .row.infolder{transition:transform .15s}
+  .rowsMoving .row.infolder.moving{transition:none; position:relative; z-index:5; background:var(--sit-bg);
+    outline:2px solid var(--sit); outline-offset:-2px; box-shadow:0 6px 18px rgba(28,38,51,.25)}
+  @media (prefers-reduced-motion:reduce){.rowsMoving .row.infolder{transition:none}}
   .sn2{font-size:11.5px; color:var(--sit); font-variant-numeric:tabular-nums; min-width:1.6em}
   .openBar{display:flex; gap:6px; flex-wrap:wrap; margin:-4px 0 10px}
   .openBar:empty{display:none}
@@ -447,6 +457,7 @@
     .tgtbar .bs{display:inline}
     .rcat,.uses{display:none}
     .ract .ico[data-a="fav"],.ract .ico[data-a="edit"],.ract .ico[data-a="del"],.ract .ico[data-a="fup"],.ract .ico[data-a="fdn"]{display:none}
+    .ico.grip{width:44px; height:44px; font-size:20px}
     .ico.rowMore{display:grid; width:44px; height:44px; font-size:20px; line-height:1}
     .fab{display:grid; place-items:center; position:fixed; z-index:30; right:16px; bottom:calc(var(--tabh) + 16px + env(safe-area-inset-bottom));
          width:56px; height:56px; border-radius:50%; background:var(--pos); color:#fff; font-size:30px; line-height:1;
@@ -745,6 +756,17 @@
   <div class="acts">
     <button class="btn" data-close>キャンセル</button>
     <button class="btn go" id="cvGo">変換する</button>
+  </div>
+</div></div>
+
+<div class="modal" id="mOutfit"><div class="card">
+  <h3 id="ofTitle">服装を編集</h3>
+  <div class="f"><label for="ofText">服装のタグ（カンマ区切り）</label>
+    <textarea class="fld" id="ofText" rows="4" style="font-family:var(--mono)" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="例：school uniform, pleated skirt, (ribbon:1.2)"></textarea></div>
+  <p class="note" id="ofInfo"></p>
+  <div class="acts">
+    <button class="btn" data-close>キャンセル</button>
+    <button class="btn go" id="ofGo">反映する</button>
   </div>
 </div></div>
 
@@ -1894,7 +1916,7 @@ function folderRowHTML(name,mem,all,open){
 }
 function rowHTML(p,all){
     var on=!!S.sel[p.id],big=p.kind==="sit"||p.kind==="char"||p.kind==="face",inF=!!all,ix=inF?all.indexOf(p):-1,rg=rowGloss(p);
-    return '<div class="row '+p.kind+(inF?" infolder":"")+(on?" sel":"")+'" data-id="'+esc(p.id)+'" tabindex="0">'+
+    return '<div class="row '+p.kind+(inF?" infolder":"")+(inF&&all.length>1?" canmove":"")+(on?" sel":"")+'" data-id="'+esc(p.id)+'" tabindex="0">'+
       '<button class="chk'+(on?" on":"")+'" data-a="sel" role="checkbox" aria-checked="'+on+
         '" aria-label="選択">✓</button>'+
       '<div class="rmain"><div class="rname">'+(inF?'<span class="sn2">'+(ix+1)+'.</span>':(big?'<span class="kb '+p.kind+'">'+KLAB[p.kind]+'</span>':""))+
@@ -1910,6 +1932,7 @@ function rowHTML(p,all){
         '<button class="ico" data-a="fav" title="お気に入り"><span class="star'+(p.fav?" on":"")+'">★</span></button>'+
         '<button class="ico" data-a="edit" title="編集">✎</button>'+
         '<button class="ico" data-a="del" title="削除">🗑</button>'+
+        (inF&&all.length>1?'<button class="ico grip" data-a="grip" title="ドラッグして並べ替え" aria-label="並べ替え（ドラッグ、または上下の矢印キー）">≡</button>':'')+
         '<button class="ico rowMore" data-a="more" title="操作" aria-haspopup="true" aria-label="操作">⋯</button>'+
       '</span></div>';
 }
@@ -1927,12 +1950,15 @@ function chipHTML(c,k){
 }
 function zoneHTML(k,label,arr,empty){
   var on=tgtKey()===k,neg=k==="neg";
-  return '<div class="zone'+(on?" tgt":"")+'"><div class="zhead">'+
+  var ofOff=k==="outfit"&&W().noOutfit;
+  return '<div class="zone'+(on?" tgt":"")+(ofOff?" zoff":"")+'"><div class="zhead">'+
     '<span class="zlab"'+(neg?' style="color:var(--neg)"':'')+'>'+esc(label)+'<b>'+arr.length+'</b></span>'+
     (on?'<span class="tgtb">追加先</span>':'')+'<span class="grow"></span>'+
     (k==="face"?'<button class="btn mini" data-fpick="1" aria-haspopup="true">表情から選ぶ</button>':'')+
+    (k==="outfit"?'<button class="btn mini" data-zedit="1">文字で編集</button>':'')+
     (!neg&&!on?'<button class="btn mini" data-tgt="'+k+'">ここに追加</button>':'')+
     '<button class="btn mini danger" data-clr="'+k+'">消去</button></div>'+
+    (k==="outfit"?'<label class="chk2 ofUse"><input type="checkbox" data-ofuse="1"'+(ofOff?"":" checked")+'> 服装を出力に使う（全キャラ共通）</label>':'')+
     '<div class="chips" data-k="'+k+'">'+(arr.length?arr.map(function(c){return chipHTML(c,k)}).join(""):
       '<span class="hint" style="padding:6px">'+esc(empty)+'</span>')+'</div></div>';
 }
@@ -2666,8 +2692,129 @@ function moveScene(p,d){
   all.forEach(function(m,k){m.order=k+1});
   renderList();renderComp();save();
 }
+/* フォルダ内のシーンを好きな位置へ動かす。≡ はすぐに、行は長押し（マウスはドラッグ）で動かせる */
+var rd=null,rdEnd=0;
+// 見えている行の並び ids に合わせて、p を前後の行の隣に入れる（絞り込みで隠れているシーンの並びは変えない）
+function placeScene(p,ids){
+  var all=folderMembers(p.folder),old=all.map(function(m){return {id:m.id,order:m.order}}),was=all.indexOf(p),i=ids.indexOf(p.id);
+  all.splice(was,1);
+  var at=i>0?all.indexOf(byId(ids[i-1]))+1:all.indexOf(byId(ids[1]));
+  if(at<0)return;
+  all.splice(at,0,p);
+  if(at===was)return;
+  all.forEach(function(m,k){m.order=k+1});
+  setUndo("順番を元に戻しました",function(){old.forEach(function(o){var m=byId(o.id);if(m)m.order=o.order})});
+  renderComp();save();
+  toast("「"+p.name+"」を "+(at+1)+" 番目に移動しました","元に戻す");
+}
+function rdGrab(e,x,y,touch){
+  var row=e.target.closest(".row.canmove");if(!row)return false;
+  var grip=!!e.target.closest(".grip");
+  if(!grip&&e.target.closest("button"))return false;
+  rd={row:row,x:x,y:y,sx:x,sy:y,touch:touch,grip:grip,active:false,timer:null,raf:0};
+  if(touch){if(grip)rdBegin();else rd.timer=setTimeout(function(){if(rd&&!rd.active)rdBegin()},400)}
+  return grip;
+}
+function rdBegin(){
+  var d=rd,p=byId(d.row.dataset.id),box=$("#list");
+  if(!p||!d.row.isConnected){rd=null;return}
+  d.p=p;d.active=true;d.sy=d.y;d.top0=box.scrollTop;
+  d.rows=[].slice.call(document.querySelectorAll("#rows .row.infolder")).filter(function(r){var q=byId(r.dataset.id);return q&&q.folder===p.folder});
+  d.rects=d.rows.map(function(r){var b=r.getBoundingClientRect();return {t:b.top,h:b.height}});
+  d.from=d.to=d.rows.indexOf(d.row);
+  $("#rows").classList.add("rowsMoving");d.row.classList.add("moving");
+  if(d.touch&&navigator.vibrate)try{navigator.vibrate(15)}catch(e){}
+  rdDraw();d.raf=requestAnimationFrame(rdScroll);
+}
+function rdDraw(){
+  var d=rd,me=d.rects[d.from],last=d.rects[d.rects.length-1];
+  var dy=d.y-d.sy+$("#list").scrollTop-d.top0;
+  dy=Math.max(d.rects[0].t-me.t,Math.min(last.t+last.h-me.t-me.h,dy)); // フォルダの外には出さない
+  var top=me.t+dy,bot=top+me.h,to=d.from;
+  d.rects.forEach(function(r,i){
+    var mid=r.t+r.h/2;
+    if(i<d.from&&top<mid)to=Math.min(to,i);
+    if(i>d.from&&bot>mid)to=Math.max(to,i);
+  });
+  d.to=to;
+  d.rows.forEach(function(r,i){
+    var m=i===d.from?dy:(i>=to&&i<d.from?me.h:(i<=to&&i>d.from?-me.h:0));
+    r.style.transform=m?"translateY("+m+"px)":"";
+  });
+}
+// 一覧の上端・下端の近くまで動かしたら、一覧を自動でスクロールする
+function rdScroll(){
+  var d=rd;if(!d||!d.active)return;
+  var box=$("#list"),b=box.getBoundingClientRect(),z=56,v=0;
+  var lo=Math.min(b.bottom,window.innerHeight);
+  if(d.y<b.top+z)v=-Math.ceil((b.top+z-d.y)/6);
+  else if(d.y>lo-z)v=Math.ceil((d.y-lo+z)/6);
+  if(v&&d.moved){
+    // フォルダの端が見えたら止める
+    var off=box.scrollTop-d.top0,l=d.rects[d.rects.length-1],t0=d.rects[0].t-off,b1=l.t+l.h-off;
+    if((v<0&&t0<b.top+z)||(v>0&&b1>lo-z)){box.scrollTop+=Math.max(-12,Math.min(12,v));rdDraw()}
+  }
+  d.raf=requestAnimationFrame(rdScroll);
+}
+function rdMove(x,y){rd.x=x;rd.y=y;if(Math.abs(y-rd.sy)>4)rd.moved=true;rdDraw()}
+function rdFinish(drop){
+  var d=rd;if(!d)return;
+  clearTimeout(d.timer);cancelAnimationFrame(d.raf);rd=null;
+  if(!d.active)return;
+  rdEnd=Date.now();
+  $("#rows").classList.remove("rowsMoving");d.row.classList.remove("moving");
+  d.rows.forEach(function(r){r.style.transform=""});
+  if(drop&&d.to!==d.from){
+    var ids=d.rows.map(function(r){return r.dataset.id});
+    ids.splice(d.from,1);ids.splice(d.to,0,d.p.id);
+    placeScene(d.p,ids);
+  }
+  renderList();
+}
+$("#list").addEventListener("mousedown",function(e){
+  if(e.button===0&&rdGrab(e,e.clientX,e.clientY,false))e.preventDefault();
+});
+document.addEventListener("mousemove",function(e){
+  if(!rd||rd.touch)return;
+  if(!rd.active){
+    if(Math.abs(e.clientX-rd.sx)+Math.abs(e.clientY-rd.sy)<6)return;
+    rdBegin();if(!rd)return;
+  }
+  rdMove(e.clientX,e.clientY);
+});
+document.addEventListener("mouseup",function(){if(rd&&!rd.touch)rdFinish(true)});
+$("#list").addEventListener("touchstart",function(e){
+  if(e.touches.length!==1){rdFinish(false);return}
+  rdGrab(e,e.touches[0].clientX,e.touches[0].clientY,true);
+},{passive:true});
+document.addEventListener("touchmove",function(e){
+  if(!rd||!rd.touch)return;
+  var t=e.touches[0];
+  if(!rd.active){ // 長押し前に指が動いたらスクロールとみなす
+    if(Math.abs(t.clientX-rd.sx)+Math.abs(t.clientY-rd.sy)>8)rdFinish(false);
+    return;
+  }
+  if(e.cancelable)e.preventDefault();
+  rdMove(t.clientX,t.clientY);
+},{passive:false});
+document.addEventListener("touchend",function(e){
+  if(!rd||!rd.touch)return;
+  if(rd.active&&e.cancelable)e.preventDefault();
+  rdFinish(true);
+},{passive:false});
+document.addEventListener("touchcancel",function(){if(rd&&rd.touch)rdFinish(false)});
+$("#list").addEventListener("contextmenu",function(e){if(rd||e.target.closest(".grip"))e.preventDefault()});
+$("#list").addEventListener("keydown",function(e){
+  var g=e.target.closest(".grip"),d=e.key==="ArrowUp"?-1:(e.key==="ArrowDown"?1:0);if(!g||!d)return;
+  e.preventDefault();
+  var id=g.closest(".row").dataset.id,p=byId(id);if(!p)return;
+  moveScene(p,d);
+  var rows=[].slice.call(document.querySelectorAll("#rows .row.infolder")).filter(function(r){return r.dataset.id===id})[0];
+  if(rows&&rows.querySelector(".grip"))rows.querySelector(".grip").focus();
+});
 $("#list").addEventListener("click",function(e){
   var row=e.target.closest(".row");if(!row)return;
+  if(Date.now()-rdEnd<400)return; // 並べ替えた直後の click では読み込まない
   var act=e.target.closest("[data-a]");
   if(row.dataset.folder!=null){
     var fn=row.dataset.folder,a0=act&&act.dataset.a;
@@ -2685,6 +2832,7 @@ $("#list").addEventListener("click",function(e){
   if(!act){addToMemo(p);return}
   var a=act.dataset.a;
   if(a==="more"){e.stopPropagation();openRowMenu(act,p);return}
+  if(a==="grip")return;
   if(a==="fup"||a==="fdn"){moveScene(p,a==="fup"?-1:1);return}
   if(a==="sel"){
     if(S.sel[p.id])delete S.sel[p.id];else S.sel[p.id]=true;
@@ -2865,7 +3013,7 @@ $("#sceneMenu").addEventListener("click",function(e){
 });
 document.addEventListener("click",function(e){if(!e.target.closest("#sceneMenu"))$("#sceneMenu").classList.remove("on")});
 $("#free").addEventListener("input",function(){W().free=this.value;updateOut();save()});
-$("#noOutfit").addEventListener("change",function(){W().noOutfit=this.checked;updateOut();save()});
+$("#noOutfit").addEventListener("change",function(){W().noOutfit=this.checked;changed()});
 
 $("#bAddSlot").addEventListener("click",function(){
   if(S.comp.chars.length>=maxCh())return;
@@ -2914,10 +3062,33 @@ $("#cRevert").addEventListener("click",function(){
   S.comp.chars[S.comp.slot]=charFrom(p);changed();toast("登録内容に戻しました");
 });
 
+/* 組み立て：キャラの服装を文字で直す（登録内容は「上書き保存」を押すまで変わらない） */
+var ofC=null,ofWas="";
+function openOutfit(){
+  var c=curChar();if(!c)return;
+  ofC=c;ofWas=chipsToText(c.outfit);
+  $("#ofTitle").textContent="服装を編集：キャラ"+(S.comp.slot+1)+"「"+c.name+"」";
+  $("#ofText").value=ofWas;
+  $("#ofInfo").textContent="組み立ての中だけの変更です。登録したキャラの服装も変えるときは、反映したあとにキャラの「上書き保存」を押してください。"+
+    (W().noOutfit?"いまは「服装を出力に使う」がオフなので、出力には出ません。":"");
+  $("#mOutfit").classList.add("on");
+  $("#ofText").focus();
+}
+$("#ofGo").addEventListener("click",function(){
+  var t=$("#ofText").value,c=ofC;
+  $("#mOutfit").classList.remove("on");ofC=null;
+  if(!c||S.comp.chars.indexOf(c)<0||t.trim()===ofWas.trim())return;
+  var old=c.outfit,a=textToChips(t,old);
+  // 文章の重みは文字に出ないので、本文が同じなら引き継ぐ
+  a.forEach(function(x){if(x.nl)old.forEach(function(o){if(o.nl&&o.text===x.text)x.w=o.w})});
+  c.outfit=a;changed();toast("服装を変更しました");
+});
+
 /* 組み立て：チップ・追加先・消去・コピー */
 $("#dock").addEventListener("click",function(e){
   var fp=e.target.closest("[data-fpick]");
   if(fp){var m=$("#facePick");if(m.classList.contains("on"))m.classList.remove("on");else openFacePick(fp);return}
+  if(e.target.closest("[data-zedit]")){openOutfit();return}
   var b=e.target.closest("[data-tgt]");
   if(b){S.comp.tgt=b.dataset.tgt;renderComp();save();return}
   b=e.target.closest("[data-clr]");
@@ -2947,6 +3118,7 @@ $("#dock").addEventListener("input",function(e){
   updateOut();save();
 });
 $("#dock").addEventListener("change",function(e){
+  if(e.target.closest("[data-ofuse]")){W().noOutfit=!e.target.checked;changed();return}
   var bb=e.target.closest("[data-bubble]");
   if(bb){var j=+bb.dataset.bubble;while(S.comp.bubbles.length<=j)S.comp.bubbles.push(true);S.comp.bubbles[j]=bb.checked;updateOut();save();return}
   var sel=e.target.closest("[data-slotsex]");if(!sel)return;
