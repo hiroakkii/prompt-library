@@ -125,7 +125,7 @@
          text-overflow:ellipsis; white-space:nowrap}
   .rcat{font-size:12px; color:var(--ink3); white-space:nowrap; max-width:9em; overflow:hidden; text-overflow:ellipsis}
   .ract{display:flex; gap:2px}
-  .chk{width:19px;height:19px;flex:none;border:1.5px solid var(--rule2);border-radius:5px;background:var(--sheet);
+  .chk{width:19px;height:19px;padding:0;flex:none;border:1.5px solid var(--rule2);border-radius:5px;background:var(--sheet);
        display:grid;place-items:center;color:transparent;font-size:12px;line-height:1}
   .chk:hover{border-color:var(--ink3)}
   .chk.on{background:var(--pos);border-color:var(--pos);color:#fff}
@@ -754,6 +754,17 @@
   <div class="acts">
     <button class="btn" data-close>キャンセル</button>
     <button class="btn go" id="cvGo">変換する</button>
+  </div>
+</div></div>
+
+<div class="modal" id="mOutfit"><div class="card">
+  <h3 id="ofTitle">服装を編集</h3>
+  <div class="f"><label for="ofText">服装のタグ（カンマ区切り）</label>
+    <textarea class="fld" id="ofText" rows="4" style="font-family:var(--mono)" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="例：school uniform, pleated skirt, (ribbon:1.2)"></textarea></div>
+  <p class="note" id="ofInfo"></p>
+  <div class="acts">
+    <button class="btn" data-close>キャンセル</button>
+    <button class="btn go" id="ofGo">反映する</button>
   </div>
 </div></div>
 
@@ -1941,6 +1952,7 @@ function zoneHTML(k,label,arr,empty){
     '<span class="zlab"'+(neg?' style="color:var(--neg)"':'')+'>'+esc(label)+'<b>'+arr.length+'</b></span>'+
     (on?'<span class="tgtb">追加先</span>':'')+'<span class="grow"></span>'+
     (k==="face"?'<button class="btn mini" data-fpick="1" aria-haspopup="true">表情から選ぶ</button>':'')+
+    (k==="outfit"?'<button class="btn mini" data-zedit="1">文字で編集</button>':'')+
     (!neg&&!on?'<button class="btn mini" data-tgt="'+k+'">ここに追加</button>':'')+
     '<button class="btn mini danger" data-clr="'+k+'">消去</button></div>'+
     '<div class="chips" data-k="'+k+'">'+(arr.length?arr.map(function(c){return chipHTML(c,k)}).join(""):
@@ -3046,10 +3058,33 @@ $("#cRevert").addEventListener("click",function(){
   S.comp.chars[S.comp.slot]=charFrom(p);changed();toast("登録内容に戻しました");
 });
 
+/* 組み立て：キャラの服装を文字で直す（登録内容は「上書き保存」を押すまで変わらない） */
+var ofC=null,ofWas="";
+function openOutfit(){
+  var c=curChar();if(!c)return;
+  ofC=c;ofWas=chipsToText(c.outfit);
+  $("#ofTitle").textContent="服装を編集：キャラ"+(S.comp.slot+1)+"「"+c.name+"」";
+  $("#ofText").value=ofWas;
+  $("#ofInfo").textContent="組み立ての中だけの変更です。登録したキャラの服装も変えるときは、反映したあとにキャラの「上書き保存」を押してください。"+
+    (W().noOutfit?"いまは「キャラの「服装」を使わない」がオンなので、出力には出ません。":"");
+  $("#mOutfit").classList.add("on");
+  $("#ofText").focus();
+}
+$("#ofGo").addEventListener("click",function(){
+  var t=$("#ofText").value,c=ofC;
+  $("#mOutfit").classList.remove("on");ofC=null;
+  if(!c||S.comp.chars.indexOf(c)<0||t.trim()===ofWas.trim())return;
+  var old=c.outfit,a=textToChips(t,old);
+  // 文章の重みは文字に出ないので、本文が同じなら引き継ぐ
+  a.forEach(function(x){if(x.nl)old.forEach(function(o){if(o.nl&&o.text===x.text)x.w=o.w})});
+  c.outfit=a;changed();toast("服装を変更しました");
+});
+
 /* 組み立て：チップ・追加先・消去・コピー */
 $("#dock").addEventListener("click",function(e){
   var fp=e.target.closest("[data-fpick]");
   if(fp){var m=$("#facePick");if(m.classList.contains("on"))m.classList.remove("on");else openFacePick(fp);return}
+  if(e.target.closest("[data-zedit]")){openOutfit();return}
   var b=e.target.closest("[data-tgt]");
   if(b){S.comp.tgt=b.dataset.tgt;renderComp();save();return}
   b=e.target.closest("[data-clr]");
