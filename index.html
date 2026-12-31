@@ -200,6 +200,8 @@
   .chips{display:flex; flex-wrap:wrap; gap:6px; min-height:42px; padding:6px;
          border:1.5px dashed var(--rule2); border-radius:10px; background:var(--wash)}
   .zone.tgt .chips{border-style:solid; border-color:var(--pos); background:#F7F8FE}
+  .zone.zoff .chips{opacity:.5}
+  .chk2.ofUse{margin:0 0 6px}
   .chips.over{border-color:var(--pos); border-style:solid; background:var(--pos-bg)}
   .tgtb{font-size:11px; font-weight:700; padding:1px 8px; border-radius:999px; background:var(--pos); color:#fff; white-space:nowrap}
   .chip{display:flex; align-items:center; gap:2px; background:var(--pos-bg); border:1px solid var(--pos-line);
@@ -1948,13 +1950,15 @@ function chipHTML(c,k){
 }
 function zoneHTML(k,label,arr,empty){
   var on=tgtKey()===k,neg=k==="neg";
-  return '<div class="zone'+(on?" tgt":"")+'"><div class="zhead">'+
+  var ofOff=k==="outfit"&&W().noOutfit;
+  return '<div class="zone'+(on?" tgt":"")+(ofOff?" zoff":"")+'"><div class="zhead">'+
     '<span class="zlab"'+(neg?' style="color:var(--neg)"':'')+'>'+esc(label)+'<b>'+arr.length+'</b></span>'+
     (on?'<span class="tgtb">追加先</span>':'')+'<span class="grow"></span>'+
     (k==="face"?'<button class="btn mini" data-fpick="1" aria-haspopup="true">表情から選ぶ</button>':'')+
     (k==="outfit"?'<button class="btn mini" data-zedit="1">文字で編集</button>':'')+
     (!neg&&!on?'<button class="btn mini" data-tgt="'+k+'">ここに追加</button>':'')+
     '<button class="btn mini danger" data-clr="'+k+'">消去</button></div>'+
+    (k==="outfit"?'<label class="chk2 ofUse"><input type="checkbox" data-ofuse="1"'+(ofOff?"":" checked")+'> 服装を出力に使う（全キャラ共通）</label>':'')+
     '<div class="chips" data-k="'+k+'">'+(arr.length?arr.map(function(c){return chipHTML(c,k)}).join(""):
       '<span class="hint" style="padding:6px">'+esc(empty)+'</span>')+'</div></div>';
 }
@@ -3009,7 +3013,7 @@ $("#sceneMenu").addEventListener("click",function(e){
 });
 document.addEventListener("click",function(e){if(!e.target.closest("#sceneMenu"))$("#sceneMenu").classList.remove("on")});
 $("#free").addEventListener("input",function(){W().free=this.value;updateOut();save()});
-$("#noOutfit").addEventListener("change",function(){W().noOutfit=this.checked;updateOut();save()});
+$("#noOutfit").addEventListener("change",function(){W().noOutfit=this.checked;changed()});
 
 $("#bAddSlot").addEventListener("click",function(){
   if(S.comp.chars.length>=maxCh())return;
@@ -3066,7 +3070,7 @@ function openOutfit(){
   $("#ofTitle").textContent="服装を編集：キャラ"+(S.comp.slot+1)+"「"+c.name+"」";
   $("#ofText").value=ofWas;
   $("#ofInfo").textContent="組み立ての中だけの変更です。登録したキャラの服装も変えるときは、反映したあとにキャラの「上書き保存」を押してください。"+
-    (W().noOutfit?"いまは「キャラの「服装」を使わない」がオンなので、出力には出ません。":"");
+    (W().noOutfit?"いまは「服装を出力に使う」がオフなので、出力には出ません。":"");
   $("#mOutfit").classList.add("on");
   $("#ofText").focus();
 }
@@ -3114,6 +3118,7 @@ $("#dock").addEventListener("input",function(e){
   updateOut();save();
 });
 $("#dock").addEventListener("change",function(e){
+  if(e.target.closest("[data-ofuse]")){W().noOutfit=!e.target.checked;changed();return}
   var bb=e.target.closest("[data-bubble]");
   if(bb){var j=+bb.dataset.bubble;while(S.comp.bubbles.length<=j)S.comp.bubbles.push(true);S.comp.bubbles[j]=bb.checked;updateOut();save();return}
   var sel=e.target.closest("[data-slotsex]");if(!sel)return;
