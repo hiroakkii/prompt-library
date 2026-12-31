@@ -642,7 +642,7 @@
       <div style="margin:-2px 0 8px">
         <input class="fld free" id="free" placeholder="ベースへの追記（ベースの末尾に足されます）" >
       </div>
-      <label class="chk2"><input type="checkbox" id="noOutfit"> このシチュエーションではキャラの「服装」を使わない</label>
+      <label class="chk2"><input type="checkbox" id="noOutfit"> このシチュエーションではキャラの「服装」を使わない（全キャラ）</label>
     </div>
 
     <div class="blk char">
@@ -1089,6 +1089,7 @@ function packPrompt(p){
     if(!allEmpty(p.slotSex,function(v){return v}))o.slotSex=p.slotSex;
     if(!allEmpty(p.slotLines,function(v){return str(v).trim()}))o.slotLines=p.slotLines;
     if(!allEmpty(p.slotBubbles,function(v){return v===false}))o.slotBubbles=p.slotBubbles;
+    if(!allEmpty(p.slotNoOutfit,function(v){return v}))o.slotNoOutfit=p.slotNoOutfit;
     if(p.noOutfit)o.noOutfit=true;
     if(p.folder)o.folder=p.folder;
     if(p.order)o.order=p.order;
@@ -1106,6 +1107,7 @@ function packWork(w){
   if(!allEmpty(w.slotSex,function(v){return v}))o.slotSex=w.slotSex;
   if(!allEmpty(w.slotLines,function(v){return str(v).trim()}))o.slotLines=w.slotLines;
   if(!allEmpty(w.slotBubbles,function(v){return v===false}))o.slotBubbles=w.slotBubbles;
+  if(!allEmpty(w.slotNoOutfit,function(v){return v}))o.slotNoOutfit=w.slotNoOutfit;
   if(w.noOutfit)o.noOutfit=true;
   return o;
 }
@@ -1203,24 +1205,27 @@ function normChip(c){
 function chips(a){return Array.isArray(a)?a.map(normChip).filter(Boolean):[]}
 function sexOrNone(v){return ["girl","boy","other"].indexOf(v)>=0?v:""}
 // キャラ枠ごとの状態（slots）と想定の性別（slotSex）を同じ長さにそろえ、末尾の空の枠は除く
-// キャラ枠ごとの状態（slots）・想定の性別（slotSex）・登録セリフ（slotLines）・吹き出し（slotBubbles）を
-// 同じ長さにそろえ、末尾の空の枠は除く
-function normSlotPair(slots,sexes,lines,bubbles,faces){
+// キャラ枠ごとの状態（slots）・想定の性別（slotSex）・登録セリフ（slotLines）・吹き出し（slotBubbles）・
+// 服装を使わない（slotNoOutfit）を// 同じ長さにそろえ、末尾の空の枠は除く
+function normSlotPair(slots,sexes,lines,bubbles,faces,noOf){
   var a=Array.isArray(slots)?slots.slice(0,MAXCH).map(chips):[];
   var f=Array.isArray(faces)?faces.slice(0,MAXCH).map(chips):[];
   var x=Array.isArray(sexes)?sexes.slice(0,MAXCH).map(sexOrNone):[];
   var l=Array.isArray(lines)?lines.slice(0,MAXCH).map(function(v){return str(v)}):[];
   var bb=Array.isArray(bubbles)?bubbles.slice(0,MAXCH).map(function(v){return v!==false}):[];
-  var n=Math.max(a.length,x.length,l.length,f.length);
+  var u=Array.isArray(noOf)?noOf.slice(0,MAXCH).map(function(v){return v===true}):[];
+  while(u.length&&!u[u.length-1])u.pop();
+  var n=Math.max(a.length,x.length,l.length,f.length,u.length);
   while(a.length<n)a.push([]);
   while(f.length<n)f.push([]);
   while(x.length<n)x.push("");
   while(l.length<n)l.push("");
   while(bb.length<n)bb.push(true);
-  while(n&&!a[n-1].length&&!f[n-1].length&&!x[n-1]&&!l[n-1].trim()){a.pop();f.pop();x.pop();l.pop();n--}
-  return {slots:a,slotFaces:f,slotSex:x,slotLines:l,slotBubbles:bb.slice(0,n)};
+  while(u.length<n)u.push(false);
+  while(n&&!a[n-1].length&&!f[n-1].length&&!x[n-1]&&!l[n-1].trim()&&!u[n-1]){a.pop();f.pop();x.pop();l.pop();n--}
+  return {slots:a,slotFaces:f,slotSex:x,slotLines:l,slotBubbles:bb.slice(0,n),slotNoOutfit:u.slice(0,n)};
 }
-function slotPair(o){return normSlotPair(o.slots,o.slotSex,o.slotLines,o.slotBubbles,o.slotFaces)}
+function slotPair(o){return normSlotPair(o.slots,o.slotSex,o.slotLines,o.slotBubbles,o.slotFaces,o.slotNoOutfit)}
 function slotCount(o){return slotPair(o).slots.length}
 function lineCountOf(o){return slotPair(o).slotLines.filter(function(v){return v.trim()}).length}
 function normSlots(a){
@@ -1238,7 +1243,7 @@ function normPrompt(p,i,seen){
     fav:!!p.fav,uses:Math.max(0,parseInt(p.uses,10)||0),created:isFinite(cr)&&p.created!=null?cr:(i||0)};
   if(kind==="sit"){
     var sp=slotPair(p);
-    o.base=chips(p.base);o.neg=chips(p.neg);o.slots=sp.slots;o.slotFaces=sp.slotFaces;o.slotSex=sp.slotSex;o.slotLines=sp.slotLines;o.slotBubbles=sp.slotBubbles;o.noOutfit=!!p.noOutfit;
+    o.base=chips(p.base);o.neg=chips(p.neg);o.slots=sp.slots;o.slotFaces=sp.slotFaces;o.slotSex=sp.slotSex;o.slotLines=sp.slotLines;o.slotBubbles=sp.slotBubbles;o.slotNoOutfit=sp.slotNoOutfit;o.noOutfit=!!p.noOutfit;
     o.folder=str(p.folder).trim().slice(0,80);o.order=isFinite(Number(p.order))?Number(p.order):0;
     if(!o.base.length&&!o.neg.length&&!o.slots.length&&!o.name)return null;
     o.cat=o.cat||CAT_SIT;o.name=o.name||"シチュエーション";
@@ -1298,11 +1303,11 @@ function normCfg(c){
   if(c.fold&&typeof c.fold==="object")["sit","char","out"].forEach(function(k){if(typeof c.fold[k]==="boolean")d.fold[k]=c.fold[k]});
   ["lastBackup","bkSnooze","stSnooze"].forEach(function(k){var v=Number(c[k]);if(isFinite(v)&&v>0)d[k]=v});
 }
-function emptyWork(){return {from:null,name:"",base:[],neg:[],free:"",slots:[],slotFaces:[],slotSex:[],slotLines:[],slotBubbles:[],noOutfit:false}}
+function emptyWork(){return {from:null,name:"",base:[],neg:[],free:"",slots:[],slotFaces:[],slotSex:[],slotLines:[],slotBubbles:[],slotNoOutfit:[],noOutfit:false}}
 function normWork(w){
   w=w&&typeof w==="object"?w:{};
   return {from:validId(w.from)?w.from:null,name:str(w.name),base:chips(w.base),neg:chips(w.neg),free:str(w.free),
-    slots:slotPair(w).slots,slotFaces:slotPair(w).slotFaces,slotSex:slotPair(w).slotSex,slotLines:slotPair(w).slotLines,slotBubbles:slotPair(w).slotBubbles,noOutfit:!!w.noOutfit};
+    slots:slotPair(w).slots,slotFaces:slotPair(w).slotFaces,slotSex:slotPair(w).slotSex,slotLines:slotPair(w).slotLines,slotBubbles:slotPair(w).slotBubbles,slotNoOutfit:slotPair(w).slotNoOutfit,noOutfit:!!w.noOutfit};
 }
 function normCharW(c){
   if(!c||typeof c!=="object")return null;
@@ -1370,7 +1375,7 @@ function upgrade(d){
 function byId(id){if(!id)return null;for(var i=0;i<S.prompts.length;i++)if(S.prompts[i].id===id)return S.prompts[i];return null}
 function workFrom(p){return {from:p.id,name:p.name,base:cloneChips(p.base),neg:cloneChips(p.neg),free:"",
   slots:(p.slots||[]).map(cloneChips),slotSex:(p.slotSex||[]).slice(),
-  slotLines:(p.slotLines||[]).slice(),slotBubbles:(p.slotBubbles||[]).slice(),
+  slotLines:(p.slotLines||[]).slice(),slotBubbles:(p.slotBubbles||[]).slice(),slotNoOutfit:(p.slotNoOutfit||[]).slice(),
   slotFaces:(p.slotFaces||[]).map(cloneChips),noOutfit:!!p.noOutfit}}
 function charFrom(p){return {from:p.id,name:p.name,sex:p.sex,look:cloneChips(p.look),outfit:cloneChips(p.outfit)}}
 function W(){return S.comp.work}
@@ -1418,9 +1423,19 @@ function eachChip(fn){
 function sig(a){return JSON.stringify((a||[]).map(function(c){return [c.text,c.w,!!c.nl]}))}
 function slotsSig(s){var t=normSlotsSig(s);return JSON.stringify(t)}
 function normSlotsSig(s){var a=(s||[]).map(sig);while(a.length&&a[a.length-1]==="[]")a.pop();return a}
-function pairSig(o){var sp=slotPair(o);return JSON.stringify([sp.slots.map(sig),sp.slotFaces.map(sig),sp.slotSex,sp.slotLines,sp.slotBubbles])}
+function pairSig(o){var sp=slotPair(o);return JSON.stringify([sp.slots.map(sig),sp.slotFaces.map(sig),sp.slotSex,sp.slotLines,sp.slotBubbles,sp.slotNoOutfit])}
 function sitSig(o){return [sig(o.base),sig(o.neg),pairSig(o),!!o.noOutfit,str(o.free).trim()].join("|")}
 function charSig(o){return [o.sex,sig(o.look),sig(o.outfit)].join("|")}
+// キャラ枠 i の服装を出力しないか（全キャラの設定か、枠ごとの設定のどちらかがオン）
+function outfitOff(i){var w=W();return !!(w.noOutfit||(w.slotNoOutfit||[])[i])}
+function setOutfitUse(i,use){
+  var w=W(),n=Math.max(S.comp.chars.length,w.slots.length,i+1),a=[],j,p=byId(w.from);
+  for(j=0;j<n;j++)a.push(outfitOff(j));
+  a[i]=!use;w.noOutfit=false;
+  // 登録内容が「全キャラで使わない」のとき、全員オフに戻したら同じ形に戻す（未保存の変更にしない）
+  if(p&&p.noOutfit&&a.every(Boolean)){w.noOutfit=true;a=[]}
+  w.slotNoOutfit=a;
+}
 function workDirty(){
   var w=W(),p=byId(w.from);
   if(!p||p.kind!=="sit")return !!(w.base.length||w.neg.length||w.free.trim()||slotCount(w));
@@ -1526,7 +1541,7 @@ function compose(){
     if(svc==="nai"&&S.cfg.auto&&x.sex&&x.sex!=="other")it.push({text:x.sex,w:1,keep:true});
     if(c){
       it=it.concat(c.look);
-      if(!w.noOutfit)it=it.concat(c.outfit);
+      if(!outfitOff(x.i))it=it.concat(c.outfit);
     }
     it=it.concat(w.slots[x.i]||[]).concat((w.slotFaces||[])[x.i]||[]);
     // セリフは必ず最後に置く（NovelAI は Text: より後ろをセリフとして扱うため）。分割・重複除去・エスケープの対象外
@@ -1950,7 +1965,7 @@ function chipHTML(c,k){
 }
 function zoneHTML(k,label,arr,empty){
   var on=tgtKey()===k,neg=k==="neg";
-  var ofOff=k==="outfit"&&W().noOutfit;
+  var ofOff=k==="outfit"&&outfitOff(S.comp.slot);
   return '<div class="zone'+(on?" tgt":"")+(ofOff?" zoff":"")+'"><div class="zhead">'+
     '<span class="zlab"'+(neg?' style="color:var(--neg)"':'')+'>'+esc(label)+'<b>'+arr.length+'</b></span>'+
     (on?'<span class="tgtb">追加先</span>':'')+'<span class="grow"></span>'+
@@ -1958,7 +1973,7 @@ function zoneHTML(k,label,arr,empty){
     (k==="outfit"?'<button class="btn mini" data-zedit="1">文字で編集</button>':'')+
     (!neg&&!on?'<button class="btn mini" data-tgt="'+k+'">ここに追加</button>':'')+
     '<button class="btn mini danger" data-clr="'+k+'">消去</button></div>'+
-    (k==="outfit"?'<label class="chk2 ofUse"><input type="checkbox" data-ofuse="1"'+(ofOff?"":" checked")+'> 服装を出力に使う（全キャラ共通）</label>':'')+
+    (k==="outfit"?'<label class="chk2 ofUse"><input type="checkbox" data-ofuse="1"'+(ofOff?"":" checked")+'> キャラ'+(S.comp.slot+1)+'の服装を出力に使う</label>':'')+
     '<div class="chips" data-k="'+k+'">'+(arr.length?arr.map(function(c){return chipHTML(c,k)}).join(""):
       '<span class="hint" style="padding:6px">'+esc(empty)+'</span>')+'</div></div>';
 }
@@ -2023,7 +2038,7 @@ function sexOpts(v){
 }
 // 未選択の枠に、シチュエーション側で決めている内容を添える
 function slotNote(i,ch){
-  if(ch)return "";
+  if(ch)return outfitOff(i)?' <span class="hint">服装なし</span>':"";
   var w=W(),sx=w.slotSex[i]||"",n=(w.slots[i]||[]).length,a=[];
   if(sx)a.push("想定："+SEXJA[sx]);
   if(n)a.push("状態 "+n+" 件");
@@ -2069,6 +2084,7 @@ function renderComp(){
     zoneHTML("neg","ネガティブ",w.neg,"ネガのプロンプトは自動でここに入ります");
   $("#free").value=w.free;
   $("#noOutfit").checked=w.noOutfit;
+  $("#noOutfit").indeterminate=!w.noOutfit&&S.comp.chars.some(function(x,i){return outfitOff(i)}); // 一部のキャラだけオフ
   $("#charCnt").textContent=n+" / "+maxCh()+(n>maxCh()?"（PixAI では先頭 "+PIXAI_MAX+" 人だけ出力）":"");
   $("#bAddSlot").disabled=n>=maxCh();
   $("#slots").innerHTML=n?S.comp.chars.map(function(ch,i){
@@ -2177,9 +2193,9 @@ function findChip(cid){
 function setEntrySit(p,w){
   var base=w.base.slice();
   if(w.free&&w.free.trim()){base=base.concat(textToChips(w.free));w.base=base;w.free=""}
-  var sp=normSlotPair(w.slots.map(cloneChips),w.slotSex,w.slotLines,w.slotBubbles,(w.slotFaces||[]).map(cloneChips));
+  var sp=normSlotPair(w.slots.map(cloneChips),w.slotSex,w.slotLines,w.slotBubbles,(w.slotFaces||[]).map(cloneChips),w.slotNoOutfit);
   p.base=cloneChips(base);p.neg=cloneChips(w.neg);p.slots=sp.slots;p.slotFaces=sp.slotFaces;p.slotSex=sp.slotSex;
-  p.slotLines=sp.slotLines;p.slotBubbles=sp.slotBubbles;p.noOutfit=!!w.noOutfit;
+  p.slotLines=sp.slotLines;p.slotBubbles=sp.slotBubbles;p.slotNoOutfit=sp.slotNoOutfit;p.noOutfit=!!w.noOutfit;
   p.text=summary(p);
 }
 function setEntryChar(p,c){
@@ -2465,7 +2481,7 @@ function overwriteEntry(ex,r){
     ex.base=cloneChips(r.base);ex.neg=cloneChips(r.neg);
     ex.slots=(r.slots||[]).map(cloneChips);ex.slotFaces=(r.slotFaces||[]).map(cloneChips);
     ex.slotSex=(r.slotSex||[]).slice();ex.slotLines=(r.slotLines||[]).slice();ex.slotBubbles=(r.slotBubbles||[]).slice();
-    ex.noOutfit=!!r.noOutfit;
+    ex.slotNoOutfit=(r.slotNoOutfit||[]).slice();ex.noOutfit=!!r.noOutfit;
     ex.text=summary(ex);
   }else if(ex.kind==="char"){
     ex.sex=r.sex;ex.look=cloneChips(r.look);ex.outfit=cloneChips(r.outfit);ex.text=summary(ex);
@@ -3013,7 +3029,7 @@ $("#sceneMenu").addEventListener("click",function(e){
 });
 document.addEventListener("click",function(e){if(!e.target.closest("#sceneMenu"))$("#sceneMenu").classList.remove("on")});
 $("#free").addEventListener("input",function(){W().free=this.value;updateOut();save()});
-$("#noOutfit").addEventListener("change",function(){W().noOutfit=this.checked;changed()});
+$("#noOutfit").addEventListener("change",function(){W().noOutfit=this.checked;W().slotNoOutfit=[];changed()});
 
 $("#bAddSlot").addEventListener("click",function(){
   if(S.comp.chars.length>=maxCh())return;
@@ -3030,7 +3046,7 @@ $("#slots").addEventListener("click",function(e){
     if(c&&charDirty(c)&&!confirmDiscard("キャラ「"+c.name+"」"))return;
     S.comp.chars.splice(i,1);
     // 枠を外すと、その枠の状態と想定の性別も外す（以降の枠は1つずつ前に詰める）
-    var w=W();[w.slots,w.slotFaces,w.slotSex,w.slotLines,w.slotBubbles].forEach(function(a){if(a&&a.length>i)a.splice(i,1)});
+    var w=W();[w.slots,w.slotFaces,w.slotSex,w.slotLines,w.slotBubbles,w.slotNoOutfit].forEach(function(a){if(a&&a.length>i)a.splice(i,1)});
     if(S.comp.lines.length>i)S.comp.lines.splice(i,1);if(S.comp.bubbles.length>i)S.comp.bubbles.splice(i,1);
     if(S.comp.slot>=S.comp.chars.length)S.comp.slot=Math.max(0,S.comp.chars.length-1);
     changed();return}
@@ -3070,7 +3086,7 @@ function openOutfit(){
   $("#ofTitle").textContent="服装を編集：キャラ"+(S.comp.slot+1)+"「"+c.name+"」";
   $("#ofText").value=ofWas;
   $("#ofInfo").textContent="組み立ての中だけの変更です。登録したキャラの服装も変えるときは、反映したあとにキャラの「上書き保存」を押してください。"+
-    (W().noOutfit?"いまは「服装を出力に使う」がオフなので、出力には出ません。":"");
+    (outfitOff(S.comp.slot)?"いまは「服装を出力に使う」がオフなので、出力には出ません。":"");
   $("#mOutfit").classList.add("on");
   $("#ofText").focus();
 }
@@ -3118,7 +3134,7 @@ $("#dock").addEventListener("input",function(e){
   updateOut();save();
 });
 $("#dock").addEventListener("change",function(e){
-  if(e.target.closest("[data-ofuse]")){W().noOutfit=!e.target.checked;changed();return}
+  if(e.target.closest("[data-ofuse]")){setOutfitUse(S.comp.slot,e.target.checked);changed();return}
   var bb=e.target.closest("[data-bubble]");
   if(bb){var j=+bb.dataset.bubble;while(S.comp.bubbles.length<=j)S.comp.bubbles.push(true);S.comp.bubbles[j]=bb.checked;updateOut();save();return}
   var sel=e.target.closest("[data-slotsex]");if(!sel)return;
@@ -3372,6 +3388,7 @@ function eSlotSum(r){
   if(nt)a.push("状態 "+nt);
   if(nf)a.push("表情 "+nf);
   if(str(r.line).trim())a.push("セリフあり");
+  if(r.noOf)a.push("服装なし");
   if(a.length)x.push(a.join("・"));
   return x.join(" ／ ")||"（空）";
 }
@@ -3385,12 +3402,13 @@ function eSlotHTML(r,i,open){
     '<div class="eslotLine"><span class="hint">表情</span></div>'+
     '<textarea class="fld" data-fc rows="2" placeholder="表情（例：smile, blush）">'+esc(r.face||"")+'</textarea>'+
     '<div class="eslotLine"><span class="hint">セリフ</span><label class="chk2" style="margin:0"><input type="checkbox" data-bb'+(r.bubble!==false?" checked":"")+'> 吹き出しにする</label></div>'+
-    '<textarea class="fld line" data-ln rows="2" placeholder="セリフ（例：おはよう！）">'+esc(r.line||"")+'</textarea></div>';
+    '<textarea class="fld line" data-ln rows="2" placeholder="セリフ（例：おはよう！）">'+esc(r.line||"")+'</textarea>'+
+    '<label class="chk2" style="margin:8px 0 0"><input type="checkbox" data-no'+(r.noOf?" checked":"")+'> この枠のキャラの「服装」を使わない</label></div>';
 }
 // 閉じた枠も、要素は消さずに隠しているだけなので、値はそのまま読める
 function readESlot(el){
   return {sex:el.querySelector("[data-sx]").value,text:el.querySelector("[data-tx]").value,face:el.querySelector("[data-fc]").value,
-    line:el.querySelector("[data-ln]").value,bubble:el.querySelector("[data-bb]").checked,open:!el.classList.contains("shut")};
+    line:el.querySelector("[data-ln]").value,bubble:el.querySelector("[data-bb]").checked,noOf:el.querySelector("[data-no]").checked,open:!el.classList.contains("shut")};
 }
 function readESlots(){
   return Array.prototype.map.call(document.querySelectorAll("#eSlots .eslot"),readESlot);
@@ -3400,7 +3418,7 @@ function renderESlots(rows){$("#eSlots").innerHTML=rows.map(function(r,i){return
 function eSlotsFrom(p){
   if(!p||p.kind!=="sit")return [];
   var sp=slotPair(p);
-  return sp.slots.map(function(a,i){return {sex:sp.slotSex[i],text:chipsToText(a),face:chipsToText(sp.slotFaces[i]),line:sp.slotLines[i],bubble:sp.slotBubbles[i]}});
+  return sp.slots.map(function(a,i){return {sex:sp.slotSex[i],text:chipsToText(a),face:chipsToText(sp.slotFaces[i]),line:sp.slotLines[i],bubble:sp.slotBubbles[i],noOf:sp.slotNoOutfit[i]}});
 }
 $("#eAddSlot").addEventListener("click",function(){
   var rows=readESlots();if(rows.length>=MAXCH)return;
@@ -3447,6 +3465,7 @@ function museEntry(p){
     if(sp.slots.length){
       o.slots=sp.slots.map(museChips);o.slotFaces=sp.slotFaces.map(museChips);o.slotSex=sp.slotSex.slice();o.slotLines=sp.slotLines.slice();
       if(sp.slotBubbles.some(function(v){return !v}))o.slotBubbles=sp.slotBubbles.slice();
+      if(sp.slotNoOutfit.some(Boolean))o.slotNoOutfit=sp.slotNoOutfit.slice();
     }
     if(p.noOutfit)o.noOutfit=true;
   }else{
@@ -3472,7 +3491,7 @@ function workMuse(){
   for(i=0;i<n;i++){lines.push(str(S.comp.lines[i]).trim());bub.push(S.comp.bubbles[i]!==false)}
   var e={kind:"sit",name:w.name||"新しいシチュエーション",cat:known?src.cat:CAT_SIT,tags:known?src.tags:[],note:known?src.note:"",
     folder:known?src.folder:"",order:known?src.order:0,base:base,neg:w.neg,slots:sp.slots,slotFaces:sp.slotFaces,slotSex:sp.slotSex,
-    slotLines:lines,slotBubbles:bub,noOutfit:w.noOutfit};
+    slotLines:lines,slotBubbles:bub,slotNoOutfit:sp.slotNoOutfit,noOutfit:w.noOutfit};
   if(!e.base.length&&!e.neg.length&&!slotCount(e)&&!lineCountOf(e))return null;
   return {e:e,known:known};
 }
@@ -3553,7 +3572,7 @@ function convLoss(p,k){
     if(k==="neg"&&p.base.length)lost.push("ベース");
     if(k==="char"&&p.neg.length)lost.push("ネガティブ");
     if(slotCount(p))lost.push("キャラ枠ごとの状態・表情・セリフ");
-    if(p.noOutfit)lost.push("「服装を使わない」の設定");
+    if(p.noOutfit||(p.slotNoOutfit||[]).some(Boolean))lost.push("「服装を使わない」の設定");
   }
   if(p.kind==="char"&&k!=="char"){
     if(k!=="sit"&&p.outfit.length)lost.push("外見と服装の区別（1つにまとめます）");
@@ -3608,7 +3627,7 @@ function convertEntry(p,k,sex){
   }else{
     o={sex:sex,look:isTxt(from)?chipsOfText(p):(from==="sit"?cloneChips(p.base):[]),outfit:[]};
   }
-  ["text","nl","base","neg","slots","slotFaces","slotSex","slotLines","slotBubbles","noOutfit","folder","order","sex","look","outfit"].forEach(function(f){delete p[f]});
+  ["text","nl","base","neg","slots","slotFaces","slotSex","slotLines","slotBubbles","slotNoOutfit","noOutfit","folder","order","sex","look","outfit"].forEach(function(f){delete p[f]});
   for(var x in o)p[x]=o[x];
   if(!p.cat||p.cat===KDEFCAT[from])p.cat=KDEFCAT[k];
   p.kind=k;
@@ -3662,9 +3681,9 @@ $("#eSave").addEventListener("click",function(){
     var rows=readESlots(),oldSlots=ed&&ed.kind==="sit"&&ed.slots||[],oldFaces=ed&&ed.kind==="sit"&&ed.slotFaces||[];
     var sp=normSlotPair(rows.map(function(r,i){return textToChips(r.text,oldSlots[i])}),rows.map(function(r){return r.sex}),
       rows.map(function(r){return r.line.trim()}),rows.map(function(r){return r.bubble}),
-      rows.map(function(r,i){return textToChips(r.face,oldFaces[i])}));
+      rows.map(function(r,i){return textToChips(r.face,oldFaces[i])}),rows.map(function(r){return r.noOf}));
     o={kind:"sit",base:textToChips($("#eBase").value,ed&&ed.base),neg:textToChips($("#eNeg").value,ed&&ed.neg),
-      noOutfit:$("#eNoOutfit").checked,slots:sp.slots,slotFaces:sp.slotFaces,slotSex:sp.slotSex,slotLines:sp.slotLines,slotBubbles:sp.slotBubbles};
+      noOutfit:$("#eNoOutfit").checked,slots:sp.slots,slotFaces:sp.slotFaces,slotSex:sp.slotSex,slotLines:sp.slotLines,slotBubbles:sp.slotBubbles,slotNoOutfit:sp.slotNoOutfit};
     var fd=$("#eFolder").value.trim().slice(0,80);
     o.folder=fd;
     o.order=fd?(ed&&ed.kind==="sit"&&ed.folder===fd?ed.order:nextOrder(fd)):0;
@@ -3702,7 +3721,7 @@ $("#eSave").addEventListener("click",function(){
         unlinked.forEach(function(ch){ch.pid=eid});
       });
     }
-    ["text","nl","base","neg","slots","slotFaces","slotSex","slotLines","slotBubbles","noOutfit","folder","order","sex","look","outfit"].forEach(function(f){delete ed[f]});
+    ["text","nl","base","neg","slots","slotFaces","slotSex","slotLines","slotBubbles","slotNoOutfit","noOutfit","folder","order","sex","look","outfit"].forEach(function(f){delete ed[f]});
   }
   if(ed){
     // 組み立てに読み込み中で、変更していない場合は登録内容に合わせて読み直す
