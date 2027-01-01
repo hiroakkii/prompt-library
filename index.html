@@ -309,7 +309,7 @@
   .dupb{font-size:11px; padding:0 7px; border-radius:999px; background:var(--wash2); color:var(--ink2); border:1px solid var(--rule2); line-height:17px}
   .eslot{border:1px solid var(--rule); border-radius:var(--r); padding:8px; margin-bottom:8px; background:var(--wash)}
   .eslotHead{display:flex; align-items:center; gap:8px; margin-bottom:6px}
-  .eslotHead .sn{font-size:13px; font-weight:700; color:var(--char)}
+  .eslotHead .sn{white-space:nowrap; font-size:13px; font-weight:700; color:var(--char)}
   .eslotHead select.fld{width:auto; padding:4px 8px; font-size:13px}
   .eslotLine{display:flex; align-items:center; gap:10px; margin:8px 0 4px}
   .eslot textarea.fld.line{min-height:44px; font-family:var(--sans); font-size:14px}
@@ -384,13 +384,29 @@
   .blk.folded>.bhead .wname{display:none}
   .blk.folded{padding-bottom:4px; min-height:0}
   /* 編集画面：見出し・本文（ここだけスクロール）・ボタン帯 */
-  #mEdit .card{display:flex; flex-direction:column; padding:0; overflow:hidden}
+  #mEdit .card,#mFe .card{display:flex; flex-direction:column; padding:0; overflow:hidden}
   .edHead{display:flex; align-items:center; gap:8px; flex:none; padding:16px 20px 12px}
   .edHead h3{margin:0; flex:1; min-width:0; font-size:17px}
   .edHead .edClose{display:none}
   .edBody{flex:1; min-height:0; overflow-y:auto; padding:0 20px 4px; -webkit-overflow-scrolling:touch}
   .edActs{display:flex; align-items:center; gap:8px; flex:none; justify-content:flex-end; padding:12px 20px 14px; margin:0; border-top:1px solid var(--rule); background:var(--sheet)}
-  .edActs #eMuse{margin-right:auto}
+  .edActs #eMuse,.edActs #feMuse{margin-right:auto}
+  /* フォルダのシーンをまとめて編集 */
+  .feViews{margin:0 0 10px}
+  .feTools{border:1px solid var(--rule); border-radius:var(--r); padding:8px 10px; margin-bottom:12px}
+  .feTools summary{cursor:pointer; font-size:13.5px; color:var(--ink2)}
+  .feRow{display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:8px}
+  .feRow .fld{flex:1 1 130px; min-width:0; width:auto}
+  .feScene{border:1px solid var(--rule); border-left:4px solid var(--sit); border-radius:var(--r); padding:4px 10px 8px; margin-bottom:10px}
+  .feScene.shut{padding-bottom:4px}
+  .feHead{display:flex; align-items:center; gap:8px; width:100%; min-height:36px; text-align:left; color:var(--ink)}
+  .feHead b{font-size:14.5px; overflow-wrap:anywhere}
+  .feHead .tg{width:16px; flex:none; color:var(--ink3); font-size:13px}
+  .feScene.shut>.feBody{display:none}
+  .feBody textarea.fld{min-height:64px}
+  #feList.v-base .feS,#feList.v-base .feN{display:none}
+  #feList.v-state .feN,#feList.v-state .feB,#feList.v-state .esL,#feList.v-state .esN{display:none}
+  #feList.v-line .feN,#feList.v-line .feB,#feList.v-line .esS,#feList.v-line .esN,#feList.v-line .eslotSx,#feList.v-line [data-rm]{display:none}
   .eslotHead{margin-bottom:0}
   .eslot:not(.shut) .eslotHead{margin-bottom:6px}
   .eslotTog{display:flex; align-items:center; gap:8px; flex:1; min-width:0; min-height:32px; text-align:left; color:var(--ink)}
@@ -494,18 +510,20 @@
     .impRow .ic{display:none}
     .impRow{padding:7px 10px}
     /* 編集画面：全画面のシート */
-    #mEdit{padding:0; background:none}
-    #mEdit .card{width:100%; height:100vh; height:100dvh; max-height:none; border-radius:0; box-shadow:none}
+    #mEdit,#mFe{padding:0; background:none}
+    #mEdit .card,#mFe .card{width:100%; height:100vh; height:100dvh; max-height:none; border-radius:0; box-shadow:none}
     .edHead{padding:calc(6px + env(safe-area-inset-top)) 6px 6px 16px; border-bottom:1px solid var(--rule)}
     .edHead .edClose{display:block; flex:none; min-width:44px; height:44px; padding:0 10px}
     .edBody{padding:14px 16px 16px}
     .edActs{padding:10px 16px calc(10px + env(safe-area-inset-bottom)); gap:8px}
     .edActs .btn{min-height:44px}
-    .edActs #eSave{flex:1; min-width:0}
+    .edActs #eSave,.edActs #feSave{flex:1; min-width:0}
+    .feHead{min-height:44px}
+    .feViews .btn{min-height:40px; flex:1; padding:4px 4px}
     .eslotTog{min-height:44px}
     .eslot .ico{width:44px; height:44px; font-size:17px}
     .eslotHead{flex-wrap:wrap}
-    body:has(#mEdit.on) .toast{bottom:calc(88px + env(safe-area-inset-bottom))!important}
+    body:has(#mEdit.on) .toast,body:has(#mFe.on) .toast{bottom:calc(88px + env(safe-area-inset-bottom))!important}
     .impRow{flex-wrap:wrap}
     .impRow .im{flex:1 1 calc(100% - 44px)}
     .impRow .in{flex-wrap:wrap; row-gap:2px}
@@ -740,6 +758,26 @@
     <button class="btn" id="eMuse" style="display:none">Muse 用にコピー</button>
     <button class="btn" data-close>キャンセル</button>
     <button class="btn go" id="eSave">保存</button>
+  </div>
+</div></div>
+
+<div class="modal" id="mFe"><div class="card">
+  <div class="edHead"><h3 id="feTitle"></h3><button class="btn edClose" data-feclose>閉じる</button></div>
+  <div class="edBody" id="feBody">
+    <div class="seg feViews" id="feViews" role="group" aria-label="表示する項目">
+      <button class="btn on" data-fv="all">すべて</button><button class="btn" data-fv="base">ベース・ネガ</button><button class="btn" data-fv="state">状態・表情</button><button class="btn" data-fv="line">セリフ</button>
+    </div>
+    <details class="feTools" id="feTools"><summary>全シーンをまとめて変える（置き換え・追加）</summary>
+      <div class="feRow"><input class="fld" id="feFind" placeholder="探す文字" aria-label="探す文字" autocapitalize="off" autocorrect="off"><input class="fld" id="feTo" placeholder="置き換え後（空なら消す）" aria-label="置き換え後" autocapitalize="off" autocorrect="off"><button class="btn mini" id="feRep">置き換え</button></div>
+      <div class="feRow"><select class="fld" id="feAddTo" aria-label="追加する欄"><option value="base">全シーンのベース</option><option value="neg">全シーンのネガティブ</option></select><input class="fld" id="feAddTx" placeholder="末尾に足すタグ" aria-label="足すタグ" autocapitalize="off" autocorrect="off"><button class="btn mini" id="feAdd">追加</button></div>
+      <div class="hint" style="margin-top:6px">置き換えは、いま表示している項目（上の切り替え）だけが対象です。表示名は変わりません。「すべて保存」を押すまで登録内容は変わりません。</div>
+    </details>
+    <div id="feList"></div>
+  </div>
+  <div class="edActs">
+    <button class="btn" id="feMuse">Muse 用にコピー</button>
+    <button class="btn" data-feclose>キャンセル</button>
+    <button class="btn go" id="feSave">すべて保存</button>
   </div>
 </div></div>
 
@@ -1165,6 +1203,7 @@ function textToChips(text,old){
       var t=o.t,w=1,m=!o.nl&&/^\(([\s\S]+):\s*(\d+(?:\.\d+)?)\)$/.exec(t);
       if(m){t=m[1].trim();w=clampW(m[2])}
       var k=keep[t+"\u0000"+(o.nl?1:0)];
+      if(k&&o.nl)w=k.w; // 文章の重みは文字に出ないので、本文が同じなら引き継ぐ
       out.push({cid:uid(),pid:k?k.pid:null,name:k?k.name:"",text:t,w:w,nl:o.nl});
     });
   });
@@ -1925,9 +1964,9 @@ function folderRowHTML(name,mem,all,open){
     '<button class="chk'+(on?" on":"")+'" data-a="fsel" role="checkbox" aria-checked="'+on+'" aria-label="フォルダ内をまとめて選択">✓</button>'+
     '<span class="ftog" aria-hidden="true">'+(open?"▾":"▸")+'</span>'+
     '<div class="rmain"><div class="rname"><span class="kb fold">フォルダ</span>'+esc(name)+
-      ' <span class="hint" style="font-weight:400">'+all.length+' シーン'+(mem.length<all.length?"（条件に合うのは "+mem.length+"）":"")+'</span></div>'+
+      ' <span class="hint" style="font-weight:400;white-space:nowrap">'+all.length+' シーン'+(mem.length<all.length?"（条件に合うのは "+mem.length+"）":"")+'</span></div>'+
     '<div class="rtext">'+esc(all.map(function(m){return m.name}).join(" → "))+'</div></div>'+
-    '<span class="ract"><button class="ico" data-a="fren" title="フォルダ名を変更">✎</button></span></div>';
+    '<span class="ract"><button class="btn mini" data-a="fedit">まとめて編集</button><button class="ico" data-a="fren" title="フォルダ名を変更">✎</button></span></div>';
 }
 function rowHTML(p,all){
     var on=!!S.sel[p.id],big=p.kind==="sit"||p.kind==="char"||p.kind==="face",inF=!!all,ix=inF?all.indexOf(p):-1,rg=rowGloss(p);
@@ -2074,7 +2113,7 @@ function renderComp(){
   if(inF){
     var mem=folderMembers(src.folder),ix=mem.indexOf(src);
     fb.innerHTML='<span>フォルダ <b></b>　シーン '+(ix+1)+' / '+mem.length+'</span><span class="grow"></span>'+
-      '<button class="btn mini" id="fNext" aria-haspopup="true">次のシーンを選ぶ ▾</button>';
+      '<button class="btn mini" id="fEditAll">まとめて編集</button><button class="btn mini" id="fNext" aria-haspopup="true">次のシーンを選ぶ ▾</button>';
     fb.querySelector("b").textContent=src.folder;
   }else fb.innerHTML="";
   nm.classList.toggle("none",!w.name);
@@ -2835,6 +2874,7 @@ $("#list").addEventListener("click",function(e){
   if(row.dataset.folder!=null){
     var fn=row.dataset.folder,a0=act&&act.dataset.a;
     if(a0==="fren"){renameFolder(fn);return}
+    if(a0==="fedit"){openFolderEdit(fn);return}
     if(a0==="fsel"){
       var mem=filtered().filter(function(x){return x.kind==="sit"&&x.folder===fn});
       var allOn=mem.every(function(m){return S.sel[m.id]});
@@ -3005,6 +3045,7 @@ function openSceneMenu(btn){
   var rr=m.getBoundingClientRect();m.style.left=Math.max(8,Math.min(r.right-rr.width,window.innerWidth-rr.width-8))+"px";
 }
 $("#folderBar").addEventListener("click",function(e){
+  if(e.target.closest("#fEditAll")){var sp=byId(W().from);if(sp&&sp.folder)openFolderEdit(sp.folder,sp.id);return}
   var b=e.target.closest("#fNext");if(!b)return;
   e.stopPropagation();
   if($("#sceneMenu").classList.contains("on")){$("#sceneMenu").classList.remove("on");return}
@@ -3094,10 +3135,7 @@ $("#ofGo").addEventListener("click",function(){
   var t=$("#ofText").value,c=ofC;
   $("#mOutfit").classList.remove("on");ofC=null;
   if(!c||S.comp.chars.indexOf(c)<0||t.trim()===ofWas.trim())return;
-  var old=c.outfit,a=textToChips(t,old);
-  // 文章の重みは文字に出ないので、本文が同じなら引き継ぐ
-  a.forEach(function(x){if(x.nl)old.forEach(function(o){if(o.nl&&o.text===x.text)x.w=o.w})});
-  c.outfit=a;changed();toast("服装を変更しました");
+  c.outfit=textToChips(t,c.outfit);changed();toast("服装を変更しました");
 });
 
 /* 組み立て：チップ・追加先・消去・コピー */
@@ -3397,24 +3435,24 @@ function eSlotHTML(r,i,open){
     '<button type="button" class="eslotTog" data-tog aria-expanded="'+(open?"true":"false")+'" aria-label="キャラ'+(i+1)+'を開閉"><span class="tg">'+(open?"▾":"▸")+'</span><span class="sn">キャラ'+(i+1)+'</span><span class="esum">'+esc(eSlotSum(r))+'</span></button>'+
     '<span class="eslotSx"><span class="hint">想定の性別</span><select class="fld" data-sx>'+sexOpts(r.sex)+'</select></span>'+
     '<button type="button" class="ico" data-rm title="この枠を削除">×</button></div>'+
-    '<div class="eslotLine"><span class="hint">状態</span></div>'+
-    '<textarea class="fld" data-tx placeholder="ポーズ・状態・動作タグ（例：wet hair, holding umbrella, source#hug）">'+esc(r.text)+'</textarea>'+
-    '<div class="eslotLine"><span class="hint">表情</span></div>'+
-    '<textarea class="fld" data-fc rows="2" placeholder="表情（例：smile, blush）">'+esc(r.face||"")+'</textarea>'+
-    '<div class="eslotLine"><span class="hint">セリフ</span><label class="chk2" style="margin:0"><input type="checkbox" data-bb'+(r.bubble!==false?" checked":"")+'> 吹き出しにする</label></div>'+
-    '<textarea class="fld line" data-ln rows="2" placeholder="セリフ（例：おはよう！）">'+esc(r.line||"")+'</textarea>'+
-    '<label class="chk2" style="margin:8px 0 0"><input type="checkbox" data-no'+(r.noOf?" checked":"")+'> この枠のキャラの「服装」を使わない</label></div>';
+    '<div class="eslotLine esS"><span class="hint">状態</span></div>'+
+    '<textarea class="fld esS" data-tx placeholder="ポーズ・状態・動作タグ（例：wet hair, holding umbrella, source#hug）">'+esc(r.text)+'</textarea>'+
+    '<div class="eslotLine esS"><span class="hint">表情</span></div>'+
+    '<textarea class="fld esS" data-fc rows="2" placeholder="表情（例：smile, blush）">'+esc(r.face||"")+'</textarea>'+
+    '<div class="eslotLine esL"><span class="hint">セリフ</span><label class="chk2" style="margin:0"><input type="checkbox" data-bb'+(r.bubble!==false?" checked":"")+'> 吹き出しにする</label></div>'+
+    '<textarea class="fld line esL" data-ln rows="2" placeholder="セリフ（例：おはよう！）">'+esc(r.line||"")+'</textarea>'+
+    '<label class="chk2 esN" style="margin:8px 0 0"><input type="checkbox" data-no'+(r.noOf?" checked":"")+'> この枠のキャラの「服装」を使わない</label></div>';
 }
 // 閉じた枠も、要素は消さずに隠しているだけなので、値はそのまま読める
 function readESlot(el){
   return {sex:el.querySelector("[data-sx]").value,text:el.querySelector("[data-tx]").value,face:el.querySelector("[data-fc]").value,
     line:el.querySelector("[data-ln]").value,bubble:el.querySelector("[data-bb]").checked,noOf:el.querySelector("[data-no]").checked,open:!el.classList.contains("shut")};
 }
-function readESlots(){
-  return Array.prototype.map.call(document.querySelectorAll("#eSlots .eslot"),readESlot);
+function readESlots(box){
+  return Array.prototype.map.call((box||$("#eSlots")).querySelectorAll(".eslot"),readESlot);
 }
 // 枠が3つ以上なら、すべて閉じた状態で出す（open が決まっている枠はそのまま）
-function renderESlots(rows){$("#eSlots").innerHTML=rows.map(function(r,i){return eSlotHTML(r,i,r.open!==undefined?r.open:rows.length<3)}).join("")}
+function renderESlots(rows,box){(box||$("#eSlots")).innerHTML=rows.map(function(r,i){return eSlotHTML(r,i,r.open!==undefined?r.open:rows.length<3)}).join("")}
 function eSlotsFrom(p){
   if(!p||p.kind!=="sit")return [];
   var sp=slotPair(p);
@@ -3425,7 +3463,7 @@ $("#eAddSlot").addEventListener("click",function(){
   rows.push({sex:"girl",text:"",face:"",line:"",bubble:true,open:true});renderESlots(rows);
   var t=document.querySelectorAll("#eSlots [data-tx]");t[t.length-1].focus();
 });
-$("#eSlots").addEventListener("click",function(e){
+function eSlotsClick(e,box){
   var t=e.target.closest("[data-tog]");
   if(t){
     var el=t.closest(".eslot"),open=el.classList.contains("shut");
@@ -3436,8 +3474,9 @@ $("#eSlots").addEventListener("click",function(e){
     return;
   }
   var b=e.target.closest("[data-rm]");if(!b)return;
-  var rows=readESlots();rows.splice(+b.closest(".eslot").dataset.i,1);renderESlots(rows);
-});
+  var rows=readESlots(box);rows.splice(+b.closest(".eslot").dataset.i,1);renderESlots(rows,box);
+}
+$("#eSlots").addEventListener("click",function(e){eSlotsClick(e,this)});
 /* 「Muse 用にコピー」：いま登録されている内容を、Muse に直してもらうための文と JSON にして渡す */
 function museChips(a){
   return (a||[]).map(function(c){
@@ -3479,7 +3518,7 @@ function museText(p,what){
     '"name" は変えないでください（同じ名前の項目を上書きするためです）。',
     'タグは1つずつ {"text":"英語のタグ","ja":"日本語の訳"} に分けてください。','',
     '直したい内容：（ここに書いてください）','',
-    JSON.stringify({v:3,prompts:[museEntry(p)]},null,1)].join("\n");
+    JSON.stringify({v:3,prompts:[].concat(p).map(museEntry)},null,1)].join("\n");
 }
 $("#eClose").addEventListener("click",function(){$("#mEdit").classList.remove("on")});
 // 組み立て中の内容（未保存の変更を含む）を、Muse に渡す1件分のデータにする
@@ -3673,17 +3712,138 @@ $("#eKind").addEventListener("change",function(){
   if(conv)$("#eConv").textContent=convMsg(p,k);
 });
 $("#bNew").addEventListener("click",function(){openEdit(null)});
+// 入力欄の内容からシチュエーションの中身を作る。文字を変えていない欄は、元のチップ（表示名など）をそのまま使う
+function reChips(t,old){return old&&old.length&&t===chipsToText(old)?cloneChips(old):textToChips(t,old)}
+function sitFrom(base,neg,noOutfit,rows,old){
+  var os=old.slots||[],of=old.slotFaces||[];
+  var sp=normSlotPair(rows.map(function(r,i){return reChips(r.text,os[i])}),rows.map(function(r){return r.sex}),
+    rows.map(function(r){return r.line.trim()}),rows.map(function(r){return r.bubble}),
+    rows.map(function(r,i){return reChips(r.face,of[i])}),rows.map(function(r){return r.noOf}));
+  return {kind:"sit",base:reChips(base,old.base),neg:reChips(neg,old.neg),noOutfit:noOutfit,slots:sp.slots,slotFaces:sp.slotFaces,
+    slotSex:sp.slotSex,slotLines:sp.slotLines,slotBubbles:sp.slotBubbles,slotNoOutfit:sp.slotNoOutfit};
+}
+/* フォルダのシーンをまとめて編集 */
+var fe=null;
+function openFolderEdit(name,curId){
+  var mem=folderMembers(name);if(!mem.length)return;
+  $("#feTitle").textContent="まとめて編集：「"+name+"」（"+mem.length+" シーン）";
+  $("#feList").innerHTML=mem.map(function(p,i){
+    var open=curId?p.id===curId:i===0;
+    return '<div class="feScene'+(open?"":" shut")+'" data-id="'+esc(p.id)+'">'+
+      '<button type="button" class="feHead" data-fetog aria-expanded="'+open+'"><span class="tg">'+(open?"▾":"▸")+'</span><b>'+(i+1)+'. '+esc(p.name)+'</b></button>'+
+      '<div class="feBody">'+
+      '<div class="f feN"><label>表示名</label><input class="fld" data-f="name" value="'+esc(p.name)+'"></div>'+
+      '<div class="f feB"><label>ベース（ポジティブ）</label><textarea class="fld" data-f="base">\n'+esc(chipsToText(p.base))+'</textarea></div>'+
+      '<div class="f feB"><label style="color:var(--neg)">ネガティブ</label><textarea class="fld" data-f="neg">\n'+esc(chipsToText(p.neg))+'</textarea></div>'+
+      '<div class="f feN"><label><input type="checkbox" data-f="no"'+(p.noOutfit?" checked":"")+'> キャラの「服装」を使わない（全キャラ）</label></div>'+
+      '<div class="feS"><div class="feSlots"></div><button type="button" class="btn mini" data-feslot>＋枠を追加</button></div></div></div>';
+  }).join("");
+  feScenes().forEach(function(el){
+    renderESlots(eSlotsFrom(byId(el.dataset.id)).map(function(r){r.open=true;return r}),el.querySelector(".feSlots"));
+  });
+  $("#feTools").open=false;$("#feFind").value=$("#feTo").value=$("#feAddTx").value="";
+  fe={name:name};setFeView("all");
+  fe.was=feState();
+  $("#mFe").classList.add("on");$("#feBody").scrollTop=0;
+  var cur=$("#feList .feScene:not(.shut)");if(curId&&cur)cur.scrollIntoView({block:"start"});
+}
+function feScenes(){return [].slice.call(document.querySelectorAll("#feList .feScene"))}
+function feRead(el){
+  var g=function(k){return el.querySelector('[data-f="'+k+'"]')};
+  return {name:g("name").value,base:g("base").value,neg:g("neg").value,no:g("no").checked,
+    rows:readESlots(el.querySelector(".feSlots")).map(function(r){delete r.open;return r})};
+}
+function feState(){return JSON.stringify(feScenes().map(feRead))}
+function feShut(el,shut){
+  el.classList.toggle("shut",shut);
+  var h=el.querySelector(".feHead");h.setAttribute("aria-expanded",String(!shut));h.querySelector(".tg").textContent=shut?"▸":"▾";
+}
+// 表示する項目を絞る（絞ったときは全シーンを開いて、続けて見られるようにする）
+function setFeView(v){
+  fe.view=v;$("#feList").className=v==="all"?"":"v-"+v;
+  document.querySelectorAll("#feViews [data-fv]").forEach(function(b){b.classList.toggle("on",b.dataset.fv===v);b.setAttribute("aria-pressed",b.dataset.fv===v)});
+  if(v!=="all")feScenes().forEach(function(el){
+    feShut(el,false);
+    renderESlots(readESlots(el.querySelector(".feSlots")).map(function(r){r.open=true;return r}),el.querySelector(".feSlots"));
+  });
+}
+function closeFe(){
+  if(fe&&feState()!==fe.was&&!confirm("まとめて編集の変更はまだ保存されていません。破棄してよろしいですか？"))return;
+  fe=null;$("#mFe").classList.remove("on");
+}
+$("#mFe").addEventListener("click",function(e){
+  var b=e.target.closest("button"),el=e.target.closest(".feScene"),box;
+  if(!b||!fe)return;
+  if(b.dataset.feclose!=null){closeFe();return}
+  if(b.dataset.fv){setFeView(b.dataset.fv);return}
+  if(!el)return;
+  box=el.querySelector(".feSlots");
+  if(b.dataset.fetog!=null){feShut(el,!el.classList.contains("shut"));return}
+  if(b.dataset.feslot!=null){
+    var rows=readESlots(box);if(rows.length>=MAXCH)return;
+    rows.push({sex:"girl",text:"",face:"",line:"",bubble:true,open:true});renderESlots(rows,box);
+    var t=box.querySelectorAll(fe.view==="line"?"[data-ln]":"[data-tx]");t[t.length-1].focus();return;
+  }
+  eSlotsClick(e,box);
+});
+$("#feRep").addEventListener("click",function(){
+  var q=$("#feFind").value,to=$("#feTo").value,n=0,sc=0;
+  if(!q.trim()){toast("探す文字を入力してください");$("#feFind").focus();return}
+  var sel={all:'[data-f="base"],[data-f="neg"],[data-tx],[data-fc],[data-ln]',base:'[data-f="base"],[data-f="neg"]',state:"[data-tx],[data-fc]",line:"[data-ln]"}[fe.view];
+  feScenes().forEach(function(el){
+    var hit=0;
+    el.querySelectorAll(sel).forEach(function(t){var a=t.value.split(q);if(a.length>1){hit+=a.length-1;t.value=a.join(to)}});
+    if(hit){n+=hit;sc++}
+  });
+  toast(n?sc+" シーンの "+n+" か所を置き換えました（まだ保存していません）":"「"+q+"」は見つかりませんでした");
+});
+$("#feAdd").addEventListener("click",function(){
+  var k=$("#feAddTo").value,t=$("#feAddTx").value.trim().replace(/^,+|,+$/g,"").trim(),n=0;
+  if(!t){toast("足すタグを入力してください");$("#feAddTx").focus();return}
+  feScenes().forEach(function(el){
+    var f=el.querySelector('[data-f="'+k+'"]'),v=f.value.replace(/[\s,]+$/,"");
+    if(splitTop(v.replace(/\n/g,",")).indexOf(t)>=0)return; // すでに入っているシーンには足さない
+    // 最後の行が文章のときは、文章に混ざらないように改行して足す
+    f.value=v?v+(isProse(v.split("\n").pop())?"\n":", ")+t:t;n++;
+  });
+  $("#feAddTx").value="";
+  toast(n?n+" シーンの"+(k==="neg"?"ネガティブ":"ベース")+"に足しました（まだ保存していません）":"すべてのシーンに、すでに入っています");
+});
+$("#feMuse").addEventListener("click",function(){
+  if(feState()!==fe.was){toast("先に「すべて保存」を押してから、もう一度開いてコピーしてください");return}
+  copy(museText(folderMembers(fe.name),"連続したシーン（フォルダ「"+fe.name+"」）の登録データ"),museMsg(true));
+});
+$("#feSave").addEventListener("click",function(){
+  if(!fe)return;
+  var list=[],bad=null;
+  feScenes().forEach(function(el){
+    var p=byId(el.dataset.id);if(!p||p.kind!=="sit")return;
+    var r=feRead(el),o=sitFrom(r.base,r.neg,r.no,r.rows,p);o.name=r.name.trim()||p.name;
+    if(!o.base.length&&!o.neg.length&&!o.slots.length){bad=bad||el;return}
+    if(o.name!==p.name||sitSig(o)!==sitSig(p))list.push({p:p,o:o});
+  });
+  if(bad){feShut(bad,false);bad.scrollIntoView({block:"start"});toast("中身が空のシーンがあります。ベース・ネガティブ・状態・セリフのどれかを入力してください");return}
+  fe=null;$("#mFe").classList.remove("on");
+  if(!list.length){toast("変更はありませんでした");return}
+  // 組み立てに読み込み中で、変更していないシーンは、登録内容に合わせて読み直す
+  var put=function(p,o){
+    var clean=W().from===p.id&&!workDirty();
+    for(var k in o)p[k]=o[k];
+    p.text=summary(p);
+    if(clean){S.comp.work=workFrom(p);applyLines(p);ensureSlots()}
+    else if(W().from===p.id)W().name=p.name;
+  };
+  var old=list.map(function(x){var c={};for(var k in x.o)c[k]=x.p[k];return {id:x.p.id,o:JSON.parse(JSON.stringify(c))}});
+  list.forEach(function(x){put(x.p,x.o)});
+  setUndo("まとめて編集を取り消しました",function(){old.forEach(function(x){var p=byId(x.id);if(p)put(p,x.o)})});
+  render();save();toast(list.length+" シーンを保存しました","元に戻す");
+});
 $("#eSave").addEventListener("click",function(){
   var k=$("#eKind").value,ed=S.editing,o,i;
   var common={cat:$("#eCat").value.trim(),name:$("#eName").value.trim(),
     tags:splitTags($("#eTags").value),note:$("#eNote").value.trim()};
   if(k==="sit"){
-    var rows=readESlots(),oldSlots=ed&&ed.kind==="sit"&&ed.slots||[],oldFaces=ed&&ed.kind==="sit"&&ed.slotFaces||[];
-    var sp=normSlotPair(rows.map(function(r,i){return textToChips(r.text,oldSlots[i])}),rows.map(function(r){return r.sex}),
-      rows.map(function(r){return r.line.trim()}),rows.map(function(r){return r.bubble}),
-      rows.map(function(r,i){return textToChips(r.face,oldFaces[i])}),rows.map(function(r){return r.noOf}));
-    o={kind:"sit",base:textToChips($("#eBase").value,ed&&ed.base),neg:textToChips($("#eNeg").value,ed&&ed.neg),
-      noOutfit:$("#eNoOutfit").checked,slots:sp.slots,slotFaces:sp.slotFaces,slotSex:sp.slotSex,slotLines:sp.slotLines,slotBubbles:sp.slotBubbles,slotNoOutfit:sp.slotNoOutfit};
+    o=sitFrom($("#eBase").value,$("#eNeg").value,$("#eNoOutfit").checked,readESlots(),ed&&ed.kind==="sit"?ed:{base:ed&&ed.base,neg:ed&&ed.neg});
     var fd=$("#eFolder").value.trim().slice(0,80);
     o.folder=fd;
     o.order=fd?(ed&&ed.kind==="sit"&&ed.folder===fd?ed.order:nextOrder(fd)):0;
@@ -3751,9 +3911,9 @@ $("#eSave").addEventListener("click",function(){
 document.querySelectorAll("[data-close]").forEach(function(b){
   b.addEventListener("click",function(){b.closest(".modal").classList.remove("on")})});
 document.querySelectorAll(".modal").forEach(function(m){
-  m.addEventListener("click",function(e){if(e.target===m)m.classList.remove("on")})});
+  m.addEventListener("click",function(e){if(e.target===m){if(m.id==="mFe")closeFe();else m.classList.remove("on")}})});
 document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"){document.querySelectorAll(".modal.on").forEach(function(m){m.classList.remove("on")});
+  if(e.key==="Escape"){document.querySelectorAll(".modal.on").forEach(function(m){if(m.id==="mFe")closeFe();else m.classList.remove("on")});
     closeMenus();hideGloss()}
   if((e.ctrlKey||e.metaKey)&&e.key==="k"){e.preventDefault();showView(1);$("#q").focus();$("#q").select()}
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){
