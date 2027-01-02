@@ -700,7 +700,7 @@
         <span class="btitle" data-fold="out">出力</span>
         <span class="grow"></span>
         <label class="chk2" style="margin:0"><input type="checkbox" id="showGloss"> 訳を表示</label>
-        <button class="btn mini" id="cpAll" title="すべての出力を見出し付きでまとめてコピーします（NovelAI では、一括貼り付けブックマークレットでそのまま使える形）">まとめてコピー</button>
+        <button class="btn mini" id="cpAll" title="すべての出力を見出し付きでまとめてコピーします（一括貼り付けブックマークレットでそのまま使える形）">まとめてコピー</button>
         <button class="btn mini" id="dlTxt">.txtで保存</button>
       </div>
       <div class="bsum" id="sumOut"></div>
@@ -1312,10 +1312,15 @@ function normCats(arr){
   return out;
 }
 /* コピーして開く先 */
-var DEFLINKS=[{name:"NovelAI",url:"https://novelai.net/image"},{name:"PixAI",url:"https://pixai.art/"},{name:"Muse",url:"https://muse.ai/chat"}];
+var DEFLINKS=[{name:"NovelAI",url:"https://novelai.net/image"},{name:"PixAI",url:"https://pixai.art/generator/image"},{name:"Muse",url:"https://muse.ai/chat"}];
 // Muse アプリのユニバーサルリンクはトップページ（https://muse.ai/）を受け付けず、/chat などのページだけが対象。
 // 以前の初期値（トップページ）のまま保存されている場合は /chat に置き換える
-function fixLinkUrl(u){return /^https:\/\/(www\.)?muse\.ai\/?$/i.test(u)?"https://muse.ai/chat":u}
+// PixAI は生成ページへ直接つなぐ（このページはアプリ起動の対象外なので、必ずブラウザで開きブックマークレットが使える）
+function fixLinkUrl(u){
+  if(/^https:\/\/(www\.)?muse\.ai\/?$/i.test(u))return "https://muse.ai/chat";
+  if(/^https:\/\/(www\.)?pixai\.art\/?$/i.test(u))return "https://pixai.art/generator/image";
+  return u;
+}
 // 開けるのは http(s) と、アプリ独自のURL（例：appname://）。javascript: などは使わない
 function safeUrl(u){
   u=str(u).trim();
@@ -3190,8 +3195,14 @@ function naiBulkText(o){
   for(var i=0;i<last;i++)out.push("【キャラ"+(i+1)+"】\n"+(m["c"+i]||""));
   return out.map(function(x){return x.trim()}).join("\n");
 }
+// PixAI の一括貼り付けブックマークレット用。ネガティブが空なら見出しごと省く（PixAI 側の既定のネガティブを消さないため）
+function pixaiBulkText(o){
+  var m={};o.boxes.forEach(function(b){m[b.key]=b.a.out});
+  if(!m.px&&!m.neg)return "";
+  return "【プロンプト】\n"+(m.px||"")+(m.neg?"\n【ネガティブ】\n"+m.neg:"");
+}
 function copyAll(after){
-  var o=compose(),nai=o.svc==="nai",t=nai?naiBulkText(o):allText(o);
+  var o=compose(),nai=o.svc==="nai",t=nai?naiBulkText(o):pixaiBulkText(o);
   if(!t){toast("出力が空です");return false}
   var noCh=nai&&!o.boxes.some(function(b){return /^c\d+$/.test(b.key)});
   copy(t,"まとめてコピーしました"+(after||"")+(noCh?"（キャラなし：NovelAI に前のキャラが残っていれば消してください）":"")+(o.unsel.length?"（"+unselText(o.unsel)+"はキャラが未選択です）":""));
