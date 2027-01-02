@@ -294,6 +294,7 @@
   .folderBar{display:none; align-items:center; gap:8px; flex-wrap:wrap; margin:-2px 0 12px; padding:7px 10px;
              background:var(--sit-bg); border:1px solid #B9DED7; border-radius:var(--r); font-size:13px; color:var(--ink2)}
   .folderBar.on{display:flex}
+  .folderBar .btn.go{flex:1 1 100%}
   .folderBar b{color:var(--sit); font-weight:700}
   .facePick{width:min(340px,calc(100vw - 24px)); padding:8px}
   .facePick .fld{margin-bottom:6px}
@@ -2118,8 +2119,11 @@ function renderComp(){
   if(inF){
     var mem=folderMembers(src.folder),ix=mem.indexOf(src);
     fb.innerHTML='<span>フォルダ <b></b>　シーン '+(ix+1)+' / '+mem.length+'</span><span class="grow"></span>'+
-      '<button class="btn mini" id="fEditAll">まとめて編集</button><button class="btn mini" id="fNext" aria-haspopup="true">次のシーンを選ぶ ▾</button>';
+      '<button class="btn mini" id="fEditAll">まとめて編集</button><button class="btn mini" id="fNext" aria-haspopup="true">次のシーンを選ぶ ▾</button>'+
+      '<button class="btn go" id="fCopyNext">'+(ix<mem.length-1?'このシーンをコピーして次へ':'このシーンをコピー（最後）')+'</button>'+
+      (lastScene&&lastScene.folder===src.folder?'<span class="hint" id="fLast"></span>':'');
     fb.querySelector("b").textContent=src.folder;
+    if($("#fLast"))$("#fLast").textContent="直前にコピー："+lastScene.name;
   }else fb.innerHTML="";
   nm.classList.toggle("none",!w.name);
   $("#wSave").disabled=!src||src.kind!=="sit";
@@ -2258,7 +2262,7 @@ function copy(txt,msg,after){
 }
 function fallback(txt,ok){
   var a=document.createElement("textarea");a.value=txt;a.style.position="fixed";a.style.opacity="0";
-  document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){toast("コピーできませんでした")}
+  document.body.appendChild(a);a.select();try{if(document.execCommand("copy"))ok();else toast("コピーできませんでした")}catch(e){toast("コピーできませんでした")}
   document.body.removeChild(a);
 }
 function dl(name,content,type){
@@ -3051,6 +3055,7 @@ function openSceneMenu(btn){
 }
 $("#folderBar").addEventListener("click",function(e){
   if(e.target.closest("#fEditAll")){var sp=byId(W().from);if(sp&&sp.folder)openFolderEdit(sp.folder,sp.id);return}
+  if(e.target.closest("#fCopyNext")){copyNextScene();return}
   var b=e.target.closest("#fNext");if(!b)return;
   e.stopPropagation();
   if($("#sceneMenu").classList.contains("on")){$("#sceneMenu").classList.remove("on");return}
@@ -3201,11 +3206,31 @@ function pixaiBulkText(o){
   if(!m.px&&!m.neg)return "";
   return "【プロンプト】\n"+(m.px||"")+(m.neg?"\n【ネガティブ】\n"+m.neg:"");
 }
-function copyAll(after){
+// 続けてコピー：今のシーンをコピーできたら、同じフォルダの次のシーンへ切り替える（キャラはそのまま）
+var lastScene=null; // 直前にコピーしたシーン（表示用。保存はしない）
+var copyNextAt=0;   // 二度押しで1シーン飛ばさないための、前回押した時刻
+function copyNextScene(){
+  var src=byId(W().from),now=Date.now();if(!src||!src.folder||now-copyNextAt<700)return;
+  copyNextAt=now;
+  copyAll("",function(msg){
+    if(W().from!==src.id)return; // 続けて押されたとき、2つ先へ進まないようにする
+    var mem=folderMembers(src.folder),nx=mem[mem.indexOf(src)+1],c=S.comp;
+    var tail=msg.replace("まとめてコピーしました","");
+    lastScene={folder:src.folder,name:src.name};
+    if(!nx){renderComp();toast("「"+src.name+"」をコピーしました。最後のシーンです"+tail);return}
+    var old={work:c.work,lines:c.lines.slice(),bubbles:c.bubbles.slice(),chars:c.chars.slice(),slot:c.slot,tgt:c.tgt};
+    if(!loadSit(nx)){renderComp();toast("「"+src.name+"」をコピーしました（次のシーンには進んでいません）"+tail);return}
+    setUndo("「"+src.name+"」に戻りました",function(){for(var k in old)c[k]=old[k]});
+    render();save();
+    toast("「"+src.name+"」をコピーしました。次は「"+nx.name+"」です"+tail,"前に戻る");
+  });
+}
+function copyAll(after,done){
   var o=compose(),nai=o.svc==="nai",t=nai?naiBulkText(o):pixaiBulkText(o);
   if(!t){toast("出力が空です");return false}
   var noCh=nai&&!o.boxes.some(function(b){return /^c\d+$/.test(b.key)});
-  copy(t,"まとめてコピーしました"+(after||"")+(noCh?"（キャラなし：NovelAI に前のキャラが残っていれば消してください）":"")+(o.unsel.length?"（"+unselText(o.unsel)+"はキャラが未選択です）":""));
+  var msg="まとめてコピーしました"+(after||"")+(noCh?"（キャラなし：NovelAI に前のキャラが残っていれば消してください）":"")+(o.unsel.length?"（"+unselText(o.unsel)+"はキャラが未選択です）":"");
+  copy(t,msg,done&&function(){done(msg)});
   return true;
 }
 $("#cpAll").addEventListener("click",function(){copyAll()});
