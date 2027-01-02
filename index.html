@@ -301,13 +301,19 @@
              background:var(--sit-bg); border:1px solid #B9DED7; border-radius:var(--r); font-size:calc(13px*var(--z)); color:var(--ink2)}
   .folderBar.on{display:flex}
   /* シーンの帯：番号順に並ぶフィルムのコマ。押すとそのシーンに切り替わる */
-  .scStrip{flex:1 1 100%; min-width:0; display:flex; gap:calc(6px*var(--z)); overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; margin:0 calc(-10px*var(--z)); padding:2px calc(10px*var(--z))}
+  .scStrip{flex:1 1 100%; min-width:0; display:flex; align-items:flex-start; gap:calc(6px*var(--z)); overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; margin:0 calc(-10px*var(--z)); padding:2px calc(10px*var(--z))}
   .scStrip::-webkit-scrollbar{display:none}
   .scStrip button{flex:none; display:flex; align-items:center; gap:calc(6px*var(--z)); max-width:calc(190px*var(--z)); min-height:calc(36px*var(--z)); padding:0 calc(12px*var(--z)) 0 calc(8px*var(--z));
     border:1px solid #B9DED7; border-radius:var(--r); background:var(--sheet); color:var(--ink2); font-size:calc(13px*var(--z)); white-space:nowrap}
   .scStrip button b{min-width:1.5em; text-align:center; font-variant-numeric:tabular-nums}
   .scStrip button.cur{background:var(--sit); border-color:var(--sit); color:#fff; font-weight:700}
   .scStrip button.cur b{color:#fff}
+  .scStrip button b{flex:none}
+  .scStrip button span{min-width:0; overflow:hidden; text-overflow:ellipsis}
+  /* 選んだシーンだけは、長い名前も折り返して全部見せる（両隣のシーンが少し見える幅にする） */
+  .scStrip button.cur{max-width:76%; text-align:left; padding-top:4px; padding-bottom:4px}
+  .scStrip button.cur span{white-space:normal; overflow-wrap:anywhere; line-height:1.4}
+  .fhd{min-width:0; max-width:100%; overflow-wrap:anywhere}
   .scStrip button[data-dupscene]{border-style:dashed; padding-left:calc(12px*var(--z))}
   .lnBtns{flex:1 1 100%; display:flex; gap:calc(8px*var(--z)); flex-wrap:wrap}
   .lnBtns .btn{flex:1 1 auto}
@@ -2331,7 +2337,7 @@ function renderComp(){
       var mem=folderMembers(src.folder),ix=mem.indexOf(src);
       fh='<span class="fhd"><span class="lg">フォルダ </span><b></b>　'+(ix+1)+' / '+mem.length+'</span><span class="grow"></span><button class="btn mini" id="fEditAll">まとめて編集</button>'+
         '<div class="scStrip" id="scStrip" role="group" aria-label="シーンを切り替える">'+mem.map(function(p,i){
-          return '<button data-scene="'+esc(p.id)+'"'+(p===src?' class="cur" aria-current="true"':'')+'><b>'+(i+1)+'</b>'+esc(p.name)+'</button>'}).join("")+
+          return '<button data-scene="'+esc(p.id)+'"'+(p===src?' class="cur" aria-current="true"':'')+'><b>'+(i+1)+'</b><span>'+esc(p.name)+'</span></button>'}).join("")+
         '<button data-dupscene="1" aria-label="今のシーンを複製して、このフォルダに追加">＋ 複製</button></div>'+
         '<div class="lnBtns">'+lnB+'</div>';
     }else fh='<div class="lnBtns">'+lnB+'</div>';
