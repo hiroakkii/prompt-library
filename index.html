@@ -298,6 +298,20 @@
              background:var(--sit-bg); border:1px solid #B9DED7; border-radius:var(--r); font-size:13px; color:var(--ink2)}
   .folderBar.on{display:flex}
   .folderBar .btn.go{flex:1 1 100%}
+  .lnUse{flex:1 1 100%; display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding-top:7px; border-top:1px solid #B9DED7; color:var(--sit); font-weight:500}
+  .lnUnk{background:var(--char-bg); border-radius:var(--r); padding:10px 12px; margin-bottom:12px; font-size:13.5px}
+  .lnUnk label{display:flex; align-items:center; gap:10px; margin-top:8px}
+  .lnUnk label span{flex:1; min-width:0; overflow-wrap:anywhere}
+  .lnUnk select{width:auto; max-width:55%}
+  .lnSc{border-top:1px solid var(--rule); padding:9px 0}
+  .lnH{font-weight:700; font-size:13.5px; color:var(--sit)}
+  .lnRow{display:flex; gap:10px; margin-top:5px}
+  .lnWho{flex:0 0 5.5em; color:var(--char); font-size:13px; font-weight:500; overflow-wrap:anywhere}
+  .lnRow>div{flex:1; min-width:0}
+  .lnNew,.lnOld{white-space:pre-wrap; overflow-wrap:anywhere}
+  .lnOld{color:var(--ink3); font-size:12.5px}
+  .lnRest{font-size:13px; color:var(--ink2); margin:4px 0 10px}
+  .lnRest div{white-space:pre-wrap; overflow-wrap:anywhere; padding-top:6px}
   .folderBar b{color:var(--sit); font-weight:700}
   .facePick{width:min(340px,calc(100vw - 24px)); padding:8px}
   .facePick .fld{margin-bottom:6px}
@@ -812,6 +826,32 @@
   </div>
 </div></div>
 
+<div class="modal" id="mLnAsk"><div class="card">
+  <h3>AIにセリフを頼む</h3>
+  <p class="note">全シーンの内容と返してほしい形を、1つの文章にしてコピーします。別のAIに貼り付けて使ってください。</p>
+  <div class="f"><label for="laWish">希望（任意・次回も残ります）</label>
+    <textarea class="fld" id="laWish" rows="3" maxlength="500" style="font-family:var(--sans)" placeholder="例：甘酸っぱい雰囲気で、ミナは敬語"></textarea></div>
+  <div class="f"><label for="laLen">1人のセリフの長さ</label>
+    <select class="fld" id="laLen"><option value="10">10文字くらいまで</option><option value="20">20文字くらいまで</option><option value="30">30文字くらいまで</option><option value="50">50文字くらいまで</option></select></div>
+  <label class="chk2"><input type="checkbox" id="laCur"> 今のセリフも伝える（元の流れをふまえて書き直してもらうとき）</label>
+  <details class="feTools"><summary>コピーする文章を見る</summary><textarea class="fld" id="laPre" rows="10" readonly aria-label="コピーする文章" style="font-family:var(--sans);font-size:13px;margin-top:8px"></textarea></details>
+  <div class="acts">
+    <button class="btn" data-close>キャンセル</button>
+    <button class="btn go" id="laGo">依頼文をコピー</button>
+  </div>
+</div></div>
+
+<div class="modal" id="mLnPaste"><div class="card wide">
+  <h3>セリフを貼り付け</h3>
+  <p class="note">AI から返ってきた文章を貼ると、シーンとキャラごとに振り分けます。登録内容は変わりません。</p>
+  <div class="f"><textarea class="fld" id="lpText" rows="6" aria-label="AIの返事" style="font-family:var(--sans)" placeholder="【シーン1】&#10;キャラ1：セリフ&#10;キャラ2：なし&#10;【シーン2】&#10;キャラ1：セリフ"></textarea></div>
+  <div id="lpPre"></div>
+  <div class="acts">
+    <button class="btn" data-close>キャンセル</button>
+    <button class="btn go" id="lpGo" disabled>反映する</button>
+  </div>
+</div></div>
+
 <div class="modal" id="mFold"><div class="card">
   <h3 id="fdTitle">フォルダにまとめる</h3>
   <div class="f"><label for="fdName">フォルダ名</label><input class="fld" id="fdName" maxlength="80" autocomplete="off" placeholder="例：シチュエーション1"></div>
@@ -1078,7 +1118,7 @@ var store={
 var S={
   prompts:[], cats:DEFCATS.slice(), dict:{},
   comp:null,
-  cfg:{dup:false,step:0.05,naiFmt:"nai4",sep:", ",dedup:true,escp:true,auto:true,pxJoin:"comma",links:null,showGloss:true,
+  cfg:{dup:false,step:0.05,naiFmt:"nai4",sep:", ",dedup:true,escp:true,auto:true,pxJoin:"comma",links:null,lnWish:"",lnLen:20,lnCur:true,showGloss:true,
     fold:{sit:false,char:false,out:false},lastBackup:0,bkSnooze:0,stSnooze:0},
   f:{kind:"all",cats:[],tags:[],tagMode:"and",q:""},
   openF:{},
@@ -1154,9 +1194,11 @@ function packWork(w){
   return o;
 }
 function packComp(c){
-  return {work:packWork(c.work),
+  var o={work:packWork(c.work),
     chars:c.chars.map(function(x){return x&&{from:x.from,name:x.name,sex:x.sex,look:packChips(x.look),outfit:packChips(x.outfit)}}),
     lines:c.lines,bubbles:c.bubbles,svc:c.svc,slot:c.slot,tgt:c.tgt};
+  if(c.pl&&Object.keys(c.pl).length)o.pl=c.pl;
+  return o;
 }
 function packLib(){return {prompts:packPrompts(S.prompts),cats:S.cats}}
 function packBak(b){
@@ -1348,6 +1390,9 @@ function normCfg(c){
   if(c.pxJoin==="comma"||c.pxJoin==="para")d.pxJoin=c.pxJoin;
   if(Array.isArray(c.links))d.links=normLinks(c.links);
   if(typeof c.showGloss==="boolean")d.showGloss=c.showGloss;
+  if(typeof c.lnCur==="boolean")d.lnCur=c.lnCur;
+  if([10,20,30,50].indexOf(c.lnLen)>=0)d.lnLen=c.lnLen;
+  d.lnWish=str(c.lnWish).slice(0,LNWISH_MAX);
   if(c.fold&&typeof c.fold==="object")["sit","char","out"].forEach(function(k){if(typeof c.fold[k]==="boolean")d.fold[k]=c.fold[k]});
   ["lastBackup","bkSnooze","stSnooze"].forEach(function(k){var v=Number(c[k]);if(isFinite(v)&&v>0)d[k]=v});
 }
@@ -1361,13 +1406,23 @@ function normCharW(c){
   if(!c||typeof c!=="object")return null;
   return {from:validId(c.from)?c.from:null,name:str(c.name)||"キャラ",sex:sexOf(c.sex),look:chips(c.look),outfit:chips(c.outfit)};
 }
+var LNWISH_MAX=500;
+// 貼り付けたセリフ（シーンの id ごと）
+function normPl(o){
+  var r={};if(!o||typeof o!=="object"||Array.isArray(o))return r;
+  Object.keys(o).forEach(function(k){
+    var x=o[k];if(k==="__proto__"||!x||!Array.isArray(x.lines))return;
+    r[k]={lines:x.lines.slice(0,MAXCH).map(str),bubbles:(Array.isArray(x.bubbles)?x.bubbles:[]).slice(0,MAXCH).map(function(v){return v!==false})};
+  });
+  return r;
+}
 function normComp(c){
   c=c&&typeof c==="object"?c:{};
   var ch=(Array.isArray(c.chars)?c.chars:[]).slice(0,MAXCH).map(normCharW);
   // セリフはその場限り（一覧の登録内容には保存しない）。枠の番号ごとに持つ
   var lines=(Array.isArray(c.lines)?c.lines:[]).slice(0,MAXCH).map(str);
   var bubbles=(Array.isArray(c.bubbles)?c.bubbles:[]).slice(0,MAXCH).map(function(v){return v!==false});
-  return {work:normWork(c.work),chars:ch,lines:lines,bubbles:bubbles,svc:c.svc==="pixai"?"pixai":"nai",
+  return {work:normWork(c.work),chars:ch,lines:lines,bubbles:bubbles,pl:normPl(c.pl),svc:c.svc==="pixai"?"pixai":"nai",
     slot:Math.max(0,Math.min(ch.length-1,parseInt(c.slot,10)||0)),
     tgt:["base","look","outfit","slot","face"].indexOf(c.tgt)>=0?c.tgt:"base"};
 }
@@ -2117,15 +2172,21 @@ function renderComp(){
   var nm=$("#wName");
   nm.textContent=w.name||(src?src.name:"（未保存：一覧から選ぶか、項目を追加して「別件として保存」）");
   // フォルダに入っているシーンなら、フォルダ名と何番目のシーンかを出し、別のシーンへ切り替えられるようにする
-  var fb=$("#folderBar"),inF=src&&src.kind==="sit"&&src.folder;
-  fb.classList.toggle("on",!!inF);
-  if(inF){
-    var mem=folderMembers(src.folder),ix=mem.indexOf(src);
-    fb.innerHTML='<span>フォルダ <b></b>　シーン '+(ix+1)+' / '+mem.length+'</span><span class="grow"></span>'+
-      '<button class="btn mini" id="fEditAll">まとめて編集</button><button class="btn mini" id="fNext" aria-haspopup="true">次のシーンを選ぶ ▾</button>'+
-      '<button class="btn go" id="fCopyNext">'+(ix<mem.length-1?'このシーンをコピーして次へ':'このシーンをコピー（最後）')+'</button>'+
+  var fb=$("#folderBar"),isS=src&&src.kind==="sit",inF=isS&&src.folder,fh="";
+  fb.classList.toggle("on",!!isS);
+  if(isS){
+    var lnB='<button class="btn mini" id="lnAsk">AIにセリフを頼む</button><button class="btn mini" id="lnPaste">セリフを貼り付け</button>';
+    if(inF){
+      var mem=folderMembers(src.folder),ix=mem.indexOf(src);
+      fh='<span>フォルダ <b></b>　シーン '+(ix+1)+' / '+mem.length+'</span><span class="grow"></span>'+
+        '<button class="btn mini" id="fEditAll">まとめて編集</button><button class="btn mini" id="fNext" aria-haspopup="true">次のシーンを選ぶ ▾</button>'+lnB;
+    }else fh=lnB;
+    var lu=lnUsed().length;
+    if(lu)fh+='<div class="lnUse"><span>貼り付けたセリフを使用中'+(inF?"（"+lu+" シーン）":"")+'</span><button class="btn mini" id="lnReset">登録のセリフに戻す</button><button class="btn mini" id="lnStore">このセリフを登録する</button></div>';
+    if(inF)fh+='<button class="btn go" id="fCopyNext">'+(ix<mem.length-1?'このシーンをコピーして次へ':'このシーンをコピー（最後）')+'</button>'+
       (lastScene&&lastScene.folder===src.folder?'<span class="hint" id="fLast"></span>':'');
-    fb.querySelector("b").textContent=src.folder;
+    fb.innerHTML=fh;
+    if(inF)fb.querySelector("b").textContent=src.folder;
     if($("#fLast"))$("#fLast").textContent="直前にコピー："+lastScene.name;
   }else fb.innerHTML="";
   nm.classList.toggle("none",!w.name);
@@ -2183,7 +2244,13 @@ function ensureSlots(){
   while(S.comp.chars.length<need)S.comp.chars.push(null);
 }
 function applyLines(p){
-  var sp=slotPair(p);
+  var sp=slotPair(p),x=S.comp.pl[p.id],n;
+  if(x){ // 別のAIのセリフを貼り付けてあるシーン。セリフのある枠が足りなければ用意する
+    S.comp.lines=x.lines.slice();S.comp.bubbles=x.bubbles.slice();
+    for(n=x.lines.length;n&&!x.lines[n-1].trim();)n--;
+    while(S.comp.chars.length<n)S.comp.chars.push(null);
+    return;
+  }
   S.comp.lines=sp.slotLines.slice();S.comp.bubbles=sp.slotBubbles.slice();
 }
 function loadSit(p){
@@ -2193,7 +2260,7 @@ function loadSit(p){
   // キャラ枠は残して、セリフを読み込んだシチュエーションの登録セリフに入れ替える
   var prev=byId(W().from),sameF=prev&&prev.kind==="sit"&&prev.folder&&prev.folder===p.folder&&prev.id!==p.id;
   S.comp.work=workFrom(p);S.comp.tgt="base";
-  if(sameF||lineCountOf(p))applyLines(p);
+  if(sameF||lineCountOf(p)||S.comp.pl[p.id])applyLines(p);
   ensureSlots();
   p.uses=(p.uses||0)+1;
   return true;
@@ -2990,6 +3057,7 @@ $("#wSaveAs").addEventListener("click",function(){
 $("#wRevert").addEventListener("click",function(){
   var p=byId(W().from);if(!p||p.kind!=="sit")return;
   if(workDirty()&&!confirmDiscard("「"+p.name+"」"))return;
+  delete S.comp.pl[p.id];
   S.comp.work=workFrom(p);applyLines(p);ensureSlots();changed();toast("登録内容に戻しました（セリフも登録内容に戻ります）");
 });
 $("#wClear").addEventListener("click",function(){
@@ -3059,6 +3127,10 @@ function openSceneMenu(btn){
 $("#folderBar").addEventListener("click",function(e){
   if(e.target.closest("#fEditAll")){var sp=byId(W().from);if(sp&&sp.folder)openFolderEdit(sp.folder,sp.id);return}
   if(e.target.closest("#fCopyNext")){copyNextScene();return}
+  if(e.target.closest("#lnAsk")){openLnAsk();return}
+  if(e.target.closest("#lnPaste")){openLnPaste();return}
+  if(e.target.closest("#lnReset")){lnReset();return}
+  if(e.target.closest("#lnStore")){lnStore();return}
   var b=e.target.closest("#fNext");if(!b)return;
   e.stopPropagation();
   if($("#sceneMenu").classList.contains("on")){$("#sceneMenu").classList.remove("on");return}
@@ -3102,6 +3174,7 @@ $("#slots").addEventListener("click",function(e){
     // 枠を外すと、その枠の状態と想定の性別も外す（以降の枠は1つずつ前に詰める）
     var w=W();[w.slots,w.slotFaces,w.slotSex,w.slotLines,w.slotBubbles,w.slotNoOutfit].forEach(function(a){if(a&&a.length>i)a.splice(i,1)});
     if(S.comp.lines.length>i)S.comp.lines.splice(i,1);if(S.comp.bubbles.length>i)S.comp.bubbles.splice(i,1);
+    keepLine();
     if(S.comp.slot>=S.comp.chars.length)S.comp.slot=Math.max(0,S.comp.chars.length-1);
     changed();return}
   var row=e.target.closest(".slot");
@@ -3151,6 +3224,249 @@ $("#ofGo").addEventListener("click",function(){
   c.outfit=textToChips(t,c.outfit);changed();toast("服装を変更しました");
 });
 
+/* ---------- セリフを別のAIに頼む／返事をシーンごとに貼り付ける ----------
+   貼り付けたセリフは S.comp.pl に「シーンのid → {lines,bubbles}」で持ち、登録内容は変えない */
+function lnScenes(){var p=byId(W().from);return !p||p.kind!=="sit"?[]:p.folder?folderMembers(p.folder):[p]}
+function lnUsed(){return lnScenes().filter(function(p){return hasOwn(S.comp.pl,p.id)})}
+// 貼り付けたセリフを使っている間は、手で直したセリフもシーンごとに覚えておく
+function keepLine(){
+  var id=W().from;
+  if(id&&lnUsed().length)S.comp.pl[id]={lines:S.comp.lines.slice(),bubbles:S.comp.bubbles.slice()};
+}
+// いま使うセリフ（表示中のシーンは組み立ての内容、それ以外は貼り付けたセリフ → 登録セリフの順）
+function lnOf(p){
+  if(W().from===p.id)return {lines:S.comp.lines.slice(),bubbles:S.comp.bubbles.slice()};
+  var x=S.comp.pl[p.id],sp;
+  if(x)return {lines:x.lines.slice(),bubbles:x.bubbles.slice()};
+  sp=slotPair(p);return {lines:sp.slotLines.slice(),bubbles:sp.slotBubbles.slice()};
+}
+function lnSrc(p){return W().from===p.id?W():p}
+// 登場人物：枠の順。キャラを選んだ枠はキャラ名、未選択や同じ名前の枠は「キャラ1」
+function lnPeople(list){
+  var n=Math.max(1,S.comp.chars.length),cs=S.comp.chars,a=[],i;
+  list.forEach(function(p){n=Math.max(n,slotCount(lnSrc(p)))});
+  for(i=0;i<n;i++){
+    var c=cs[i],nm=c?c.name.trim():"",sx=c?c.sex:"";
+    if(nm&&cs.filter(function(x){return x&&x.name.trim()===nm}).length>1)nm="";
+    if(!c)list.some(function(p){sx=(lnSrc(p).slotSex||[])[i]||"";return sx});
+    a.push({label:nm||"キャラ"+(i+1),sex:sx});
+  }
+  return a;
+}
+var QUAL_RE=/^(masterpiece|(best|amazing|great|high|normal) quality|(very )?aesthetic|absurdres|highres|ultra[- ]?detailed|highly detailed|incredibly absurdres|[48]k|uhd|hdr|newest|year \d+|score \d+( up)?|rating .*|(no|speech) (text|bubble)|source .*)$/;
+function lnTags(a){
+  var out=[];
+  (a||[]).forEach(function(c){
+    if(c.nl||isProse(c.text)){out.push(c.text.replace(/\s+/g," ").trim());return}
+    splitTop(c.text).forEach(function(t){
+      t=unwrapTag(t.trim());var k=tokKey(t);
+      if(k&&!QUAL_RE.test(k)&&!isCountTag(t))out.push(t);
+    });
+  });
+  return out.join(", ");
+}
+function lnRequest(){
+  var list=lnScenes(),pp=lnPeople(list),n=list.length,cfg=S.cfg,o=[],ex=pp.map(function(x){return x.label+"：セリフ"});
+  o.push(n>1?"連続したイラスト"+n+"枚の、吹き出しに入れるセリフを考えてください。":"イラスト1枚の、吹き出しに入れるセリフを考えてください。",
+    n>1?"下の【シーンの内容】を読み、1から"+n+"まで話がつながるようにしてください。":"下の【シーンの内容】に合うセリフにしてください。","");
+  if(cfg.lnWish.trim())o.push("■ 希望",cfg.lnWish.trim(),"");
+  o.push("■ 登場人物");
+  pp.forEach(function(x){o.push(x.label+(x.sex&&x.sex!=="other"?"（"+SEXJA[x.sex]+"）":""))});
+  o.push("","■ 守ること","・1人のセリフは1シーンに1つ、"+cfg.lnLen+"文字くらいまで","・セリフが要らない人は「なし」と書く","・ト書き、解説、英語訳は書かない",
+    "・下の【返す形】のまま、全シーンを1つのコードブロックで返す","","【返す形】","【シーン1】");
+  o=o.concat(ex);
+  if(n>1)o=o.concat(["【シーン2】"],ex);
+  if(n>2)o.push("（シーン"+n+"まで同じ形）");
+  o.push("","【シーンの内容】");
+  list.forEach(function(p,i){
+    var w=lnSrc(p),sp=slotPair(w),b=lnTags(w.base.concat(w.free?textToChips(w.free):[])),ln=lnOf(p).lines,now=[];
+    o.push("シーン"+(i+1)+"："+p.name);
+    if(b)o.push("場面："+b);
+    pp.forEach(function(x,j){
+      var s=lnTags(sp.slots[j]),f=lnTags(sp.slotFaces[j]),t=str(ln[j]).trim();
+      if(s||f)o.push(x.label+"："+s+(f?(s?"／":"")+"表情 "+f:""));
+      if(t)now.push(x.label+"「"+t.replace(/\s*\n\s*/g," ")+"」");
+    });
+    if(cfg.lnCur&&now.length)o.push("今のセリフ："+now.join(" "));
+    o.push("");
+  });
+  return o.join("\n").trim();
+}
+function lnAskRead(){
+  S.cfg.lnWish=$("#laWish").value.slice(0,LNWISH_MAX);S.cfg.lnLen=+$("#laLen").value;S.cfg.lnCur=$("#laCur").checked;
+  $("#laPre").value=lnRequest();save();
+}
+function openLnAsk(){
+  if(!lnScenes().length)return;
+  $("#laWish").value=S.cfg.lnWish;$("#laLen").value=String(S.cfg.lnLen);$("#laCur").checked=S.cfg.lnCur;
+  $("#laPre").value=lnRequest();$("#mLnAsk").classList.add("on");
+}
+["#laWish","#laLen","#laCur"].forEach(function(s){$(s).addEventListener("input",lnAskRead);$(s).addEventListener("change",lnAskRead)});
+$("#laGo").addEventListener("click",function(){
+  copy(lnRequest(),"依頼文をコピーしました。返ってきた文章は「セリフを貼り付け」に貼ってください",function(){$("#mLnAsk").classList.remove("on")});
+});
+
+/* 返事の読み取り */
+function lnHalf(s){return s.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)})}
+function lnKey(s){return lnHalf(s).replace(/[\s　【】\[\]「」『』*#＃■◆●]/g,"").toLowerCase()}
+// 名前の前後の飾り（性別・「のセリフ」・太字など）を外す
+function lnWho(s){return lnHalf(s).replace(/[（(][^）)]*[）)]/g,"").replace(/の?セリフ$/,"").replace(/[【】\[\]*■◆●]/g,"").trim()}
+var LN_NONE=/^[（(「『]*(なし|無し|ナシ|セリフなし|無言|none|n\/a|[-ー―—–]+)[）)」』]*[。.]?$/i;
+var LN_ECHO=/^(場面|状態|表情|今のセリフ|登場人物|希望|守ること|返す形|シーンの内容)$/;
+// 「」で囲まれていれば中身だけにする（複数あれば改行でつなぐ。後ろのト書きは使わない）
+function lnText(s){
+  s=s.trim();if(LN_NONE.test(s))return "";
+  var m=s.match(/^(?:「[^「」]*」|『[^『』]*』)/)?s.match(/「[^「」]*」|『[^『』]*』/g):null;
+  if(m)return m.map(function(x){return x.slice(1,-1).trim()}).join("\n");
+  return s.replace(/^["“]([\s\S]*)["”]$/,"$1").trim();
+}
+// 戻り値：got=[{s:シーン番号, who:名前, slot:枠（不明なら -1）, text}]、rest=読み取れなかった行
+function lnParse(txt,list,pp){
+  var got=[],rest=[],cur=list.length===1?0:-1,last=null,seen=false,names=list.map(function(p){return lnKey(p.name)});
+  var slotOf=function(w){
+    var k=lnKey(w),i;for(i=0;i<pp.length;i++)if(lnKey(pp[i].label)===k)return i;
+    for(i=0;i<S.comp.chars.length;i++)if(S.comp.chars[i]&&lnKey(S.comp.chars[i].name)===k)return i;
+    var m=/^(?:キャラ(?:クター)?|人物|character|char)(\d+)$/.exec(k);
+    return m&&+m[1]>=1&&+m[1]<=pp.length?+m[1]-1:-1;
+  };
+  var person=function(l){
+    var m=/^([^:：「『]{1,40}?)\s*(?:[:：]\s*(.*)|([「『].*))$/.exec(l);if(!m)return null;
+    var w=lnWho(m[1]);if(!w)return null;
+    return {who:w,slot:slotOf(w),text:(m[2]!=null?m[2]:m[3]).trim()};
+  };
+  var add=function(q){last={s:cur,who:q.who,slot:q.slot,raw:q.text};got.push(last)};
+  str(txt).replace(/\r/g,"").split("\n").forEach(function(line){
+    var l=line.replace(/\*\*|__/g,"").trim(),m,q,h,n;
+    if(!l||/^(```.*|[-=*_]{3,})$/.test(l)){return}
+    h=lnHalf(l).replace(/^[\s【\[#＃■◆●*・>-]+/,"");
+    // シーンの見出し：「シーン1」「【シーン1】名前」「Scene 1:」
+    if((m=/^(?:第\s*)?(?:シーン|場面|scene)\s*(\d+)\s*(?:$|[】\]:：.．、)）\-–—(（「『]\s*(.*)$|\s+(.*)$)/i.exec(h))){
+      n=+m[1]-1;seen=true;last=null;cur=n>=0&&n<list.length?n:-2;
+      if(cur===-2){rest.push(line.trim());return}
+      q=person((m[2]||m[3]||"").trim());if(q&&q.slot>=0)add(q);
+      return;
+    }
+    // 「1.」だけ、または「1. シーン名」
+    if((m=/^(\d+)\s*[.．、)）:：】]?\s*(.*)$/.exec(h))&&+m[1]>=1&&+m[1]<=list.length){
+      n=+m[1]-1;q=m[2]?person(m[2]):null;
+      if(!m[2]||lnKey(m[2])===names[n]){cur=n;seen=true;last=null;return}
+      if(q&&q.slot>=0){if(!seen)cur=n;if(cur>=0){add(q);return}}
+    }
+    n=names.indexOf(lnKey(l));
+    if(n>=0&&names[n]){cur=n;seen=true;last=null;return}
+    l=l.replace(/^(?:[-・*•]\s*|\d+[.)]\s+)/,"");
+    q=person(l);
+    if(cur>=0&&q&&!LN_ECHO.test(q.who)){add(q);return}
+    n=slotOf(lnWho(l));
+    if(cur>=0&&n>=0){add({who:lnWho(l),slot:n,text:""});return} // 名前だけの行（次の行がセリフ）
+    // 名前のない行：直前の名前にセリフがまだない、または「が閉じていない → その続き
+    if(cur>=0&&last&&!/^[（(]/.test(l)){
+      var op=(last.raw.match(/[「『]/g)||[]).length>(last.raw.match(/[」』]/g)||[]).length;
+      if(!last.raw||op){last.raw+=(last.raw?"\n":"")+l;return}
+    }
+    if(cur>=0&&pp.length===1&&!last&&!/^[（(]/.test(l)){add({who:pp[0].label,slot:0,text:l});return}
+    rest.push(line.trim());
+  });
+  got=got.filter(function(g){return g.raw}).map(function(g){return {s:g.s,who:g.who,slot:g.slot,text:lnText(g.raw)}});
+  return {got:got,rest:rest};
+}
+// 振り分け結果：シーン番号 → {枠: セリフ}。map は、わからない名前 → 枠（-1 は使わない）
+function lnPlan(r,map){
+  var by={};
+  r.got.forEach(function(g){
+    var i=g.slot>=0?g.slot:hasOwn(map,g.who)?map[g.who]:-1;if(i<0)return;
+    var o=by[g.s]||(by[g.s]={});
+    o[i]=hasOwn(o,i)?[o[i],g.text].filter(Boolean).join("\n"):g.text;
+  });
+  return by;
+}
+var lnR=null,lnMap={};
+function lnCount(by){var n=0;for(var k in by)n+=Object.keys(by[k]).length;return n}
+function renderLnPaste(){
+  var t=$("#lpText").value,list=lnScenes(),pp=lnPeople(list),h="",by={},n=0;
+  if(/【シーンの内容】/.test(t)&&/■ 守ること/.test(t)){
+    lnR=null;h='<p class="note">貼り付けたのは依頼文のようです。AI から返ってきた文章を貼り付けてください。</p>';
+  }else if(t.trim()){
+    lnR=lnParse(t,list,pp);by=lnPlan(lnR,lnMap);n=lnCount(by);
+    var unk=[];lnR.got.forEach(function(g){if(g.slot<0&&unk.indexOf(g.who)<0)unk.push(g.who)});
+    if(unk.length)h+='<div class="lnUnk"><b>どのキャラか分からない名前があります</b>'+unk.map(function(w){
+      return '<label><span>'+esc(w)+'</span><select class="fld" data-who="'+esc(w)+'"><option value="-1">使わない</option>'+pp.map(function(x,i){
+        return '<option value="'+i+'"'+(lnMap[w]===i&&hasOwn(lnMap,w)?" selected":"")+'>'+esc(x.label)+'</option>'}).join("")+'</select></label>'}).join("")+'</div>';
+    if(!n&&!unk.length)h+='<p class="note">セリフを読み取れませんでした。「【シーン1】」の見出しと「'+esc(pp[0].label)+'：セリフ」の形になっているか確認してください。</p>';
+    else h+=list.map(function(p,s){
+      var o=by[s]||{},old=lnOf(p).lines,k=Object.keys(o);
+      return '<div class="lnSc"><div class="lnH">'+(s+1)+'. '+esc(p.name)+(k.length?"":' <span class="hint">今のまま</span>')+'</div>'+k.map(function(i){
+        var was=str(old[i]).trim(),now=o[i];
+        return '<div class="lnRow"><span class="lnWho">'+esc(pp[i].label)+'</span><div><div class="lnNew">'+(now?esc(now):'<span class="hint">セリフなし</span>')+'</div>'+
+          (was&&was!==now?'<div class="lnOld">前：'+esc(was)+'</div>':was===now?'<div class="lnOld">変更なし</div>':'')+'</div></div>'}).join("")+'</div>'}).join("");
+    if(lnR.rest.length)h+='<details class="lnRest"><summary>使わなかった行（'+lnR.rest.length+'）</summary><div>'+esc(lnR.rest.join("\n"))+'</div></details>';
+  }else lnR=null;
+  $("#lpPre").innerHTML=h;
+  $("#lpGo").disabled=!n;$("#lpGo").textContent=n?n+" 件のセリフを反映する":"反映する";
+}
+function openLnPaste(){
+  if(!lnScenes().length)return;
+  lnMap={};renderLnPaste();$("#mLnPaste").classList.add("on");$("#lpText").focus();
+}
+$("#lpText").addEventListener("input",renderLnPaste);
+$("#lpPre").addEventListener("change",function(e){var s=e.target.closest("[data-who]");if(s){lnMap[s.dataset.who]=+s.value;renderLnPaste()}});
+// 取り消し用：組み立て側のセリフまわりを覚える
+function lnSnap(){
+  var c=S.comp,o=JSON.parse(JSON.stringify({pl:c.pl,lines:c.lines,bubbles:c.bubbles})),from=W().from,n=c.chars.length;
+  return function(){
+    c=S.comp;c.pl=o.pl;
+    if(W().from===from){c.lines=o.lines;c.bubbles=o.bubbles;while(c.chars.length>n&&!c.chars[c.chars.length-1])c.chars.pop()}
+    else{var p=byId(W().from);if(p)applyLines(p)}
+  };
+}
+$("#lpGo").addEventListener("click",function(){
+  if(!lnR)return;
+  var list=lnScenes(),by=lnPlan(lnR,lnMap),back=lnSnap(),n=0,src=byId(W().from);
+  list.forEach(function(p,s){
+    if(!by[s])return;
+    var x=lnOf(p),i;n++;
+    for(i in by[s]){
+      while(x.lines.length<=+i)x.lines.push("");
+      while(x.bubbles.length<=+i)x.bubbles.push(true);
+      x.lines[i]=by[s][i];
+    }
+    S.comp.pl[p.id]=x;
+  });
+  // 表示中のシーンを手で直していれば、それも覚えておく
+  if(!hasOwn(S.comp.pl,src.id))keepLine();
+  applyLines(src);
+  setUndo("セリフの貼り付けを取り消しました",back);
+  $("#lpText").value="";$("#mLnPaste").classList.remove("on");
+  changed();toast(n+" シーンにセリフを入れました（登録内容は変わりません）","元に戻す");
+});
+function lnReset(){
+  var u=lnUsed(),back=lnSnap(),src=byId(W().from);if(!u.length)return;
+  u.forEach(function(p){delete S.comp.pl[p.id]});
+  applyLines(src);setUndo("貼り付けたセリフに戻しました",back);
+  changed();toast("登録のセリフに戻しました","元に戻す");
+}
+function lnStore(){
+  var u=lnUsed(),back=lnSnap(),w=W(),old=[],wo={l:w.slotLines,b:w.slotBubbles};if(!u.length)return;
+  if(!confirm(u.length+" シーンの登録セリフを、いま使っているセリフで置き換えますか？"))return;
+  var wf=w.from;
+  u.forEach(function(p){
+    var x=lnOf(p),sp=normSlotPair(p.slots,p.slotSex,x.lines,x.bubbles,p.slotFaces,p.slotNoOutfit);
+    old.push({id:p.id,s:p.slots,f:p.slotFaces,x:p.slotSex,l:p.slotLines,b:p.slotBubbles,n:p.slotNoOutfit});
+    p.slots=sp.slots;p.slotFaces=sp.slotFaces;p.slotSex=sp.slotSex;p.slotLines=sp.slotLines;p.slotBubbles=sp.slotBubbles;p.slotNoOutfit=sp.slotNoOutfit;
+    p.text=summary(p);
+    if(w.from===p.id){w.slotLines=sp.slotLines.slice();w.slotBubbles=sp.slotBubbles.slice()} // 「未保存の変更」にしない
+    delete S.comp.pl[p.id];
+  });
+  setUndo("セリフの登録を取り消しました",function(){
+    old.forEach(function(o){var p=byId(o.id);if(!p)return;
+      p.slots=o.s;p.slotFaces=o.f;p.slotSex=o.x;p.slotLines=o.l;p.slotBubbles=o.b;p.slotNoOutfit=o.n;p.text=summary(p);
+      if(W().from===p.id&&wf!==p.id){W().slotLines=p.slotLines.slice();W().slotBubbles=p.slotBubbles.slice()}});
+    if(W().from===wf){W().slotLines=wo.l;W().slotBubbles=wo.b}
+    back();
+  });
+  render();save();toast(u.length+" シーンのセリフを登録しました","元に戻す");
+}
+
 /* 組み立て：チップ・追加先・消去・コピー */
 $("#dock").addEventListener("click",function(e){
   var fp=e.target.closest("[data-fpick]");
@@ -3180,14 +3496,14 @@ $("#dock").addEventListener("click",function(e){
 $("#dock").addEventListener("input",function(e){
   var t=e.target.closest("[data-line]");if(!t)return;
   var i=+t.dataset.line;while(S.comp.lines.length<=i)S.comp.lines.push("");
-  S.comp.lines[i]=t.value;
+  S.comp.lines[i]=t.value;keepLine();
   var c=$("#lineCnt");if(c)c.textContent=lineCount(i);
   updateOut();save();
 });
 $("#dock").addEventListener("change",function(e){
   if(e.target.closest("[data-ofuse]")){setOutfitUse(S.comp.slot,e.target.checked);changed();return}
   var bb=e.target.closest("[data-bubble]");
-  if(bb){var j=+bb.dataset.bubble;while(S.comp.bubbles.length<=j)S.comp.bubbles.push(true);S.comp.bubbles[j]=bb.checked;updateOut();save();return}
+  if(bb){var j=+bb.dataset.bubble;while(S.comp.bubbles.length<=j)S.comp.bubbles.push(true);S.comp.bubbles[j]=bb.checked;keepLine();updateOut();save();return}
   var sel=e.target.closest("[data-slotsex]");if(!sel)return;
   var i=+sel.dataset.slotsex;slotArr(i);W().slotSex[i]=sexOrNone(sel.value);changed();
 });
@@ -4390,6 +4706,7 @@ Promise.all([store.get(K_LIB),store.get(K_MEM),store.get(K_CFG),store.get(K_BAK)
       S.mig={at:Date.now(),data:old};store.set(K_MIG,S.mig);
     }
   }
+  Object.keys(S.comp.pl).forEach(function(k){if(!byId(k))delete S.comp.pl[k]}); // 削除したシーンの分は片づける
   syncCats();
   if(migrated)save();
   render();
