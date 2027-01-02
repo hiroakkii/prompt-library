@@ -15,7 +15,7 @@
   :root{
     --paper:#EEF2F7; --sheet:#FFFFFF; --wash:#F6F8FB; --wash2:#E9EEF5;
     --rule:#D8E0EA; --rule2:#C3CEDB;
-    --ink:#1C2633; --ink2:#46536A; --ink3:#66728A;
+    --ink:#1C2633; --ink2:#46536A; --ink3:#5A667D;
     --pos:#3E4FC4; --pos-bg:#EDEFFC; --pos-line:#C9CFF3; --pos-dk:#2C3A9E;
     --neg:#C0354F; --neg-bg:#FCEEF1; --neg-line:#F0C6CF;
     --sit:#0B7A6E; --sit-bg:#E6F5F2;
@@ -26,42 +26,43 @@
     --sans:"Zen Kaku Gothic New",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
     --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
     --tabh:58px;
+    --z:1; /* 表示サイズ（設定で 1 / 1.15 / 1.3）。文字・余白・ボタンの寸法に掛ける。上の帯と下のタブには掛けない */
   }
   *{box-sizing:border-box}
   html,body{height:100%}
   body{
     margin:0; background:var(--paper); color:var(--ink);
-    font:400 15px/1.6 var(--sans);
+    font:400 calc(15px*var(--z))/1.6 var(--sans);
     -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%;
   }
   button,input,select,textarea{font:inherit; color:inherit}
   button{background:none;border:0;cursor:pointer}
   button:disabled{opacity:.45; cursor:default}
   :focus-visible{outline:2px solid var(--pos); outline-offset:2px}
-  code{font-family:var(--mono); font-size:.92em; background:var(--wash2); padding:0 4px; border-radius:4px}
+  code{font-family:var(--mono); font-size:.92em; background:var(--wash2); padding:0 calc(4px*var(--z)); border-radius:4px}
   ::-webkit-scrollbar{width:10px;height:10px}
   ::-webkit-scrollbar-thumb{background:var(--rule2);border-radius:6px;border:3px solid transparent;background-clip:padding-box}
   ::-webkit-scrollbar-track{background:transparent}
 
   /* ボタン・入力 */
   .btn{
-    border:1px solid var(--rule2); border-radius:var(--r); padding:7px 13px;
-    color:var(--ink2); background:var(--sheet); font-size:13.5px; font-weight:500; white-space:nowrap;
+    border:1px solid var(--rule2); border-radius:var(--r); padding:calc(7px*var(--z)) calc(13px*var(--z));
+    color:var(--ink2); background:var(--sheet); font-size:calc(13.5px*var(--z)); font-weight:500; white-space:nowrap;
   }
   .btn:hover:not(:disabled){background:var(--wash); color:var(--ink); border-color:#AFBCCB}
   .btn.on{border-color:var(--pos); color:var(--pos-dk); background:var(--pos-bg)}
-  .btn.mini{padding:4px 10px; font-size:12.5px}
+  .btn.mini{padding:calc(4px*var(--z)) calc(10px*var(--z)); font-size:calc(12.5px*var(--z))}
   .btn.go{background:var(--pos); border-color:var(--pos); color:#fff}
   .btn.go:hover:not(:disabled){background:var(--pos-dk); border-color:var(--pos-dk); color:#fff}
   .btn.danger{color:var(--neg); border-color:var(--neg-line)}
   .btn.danger:hover:not(:disabled){border-color:var(--neg); color:var(--neg); background:var(--neg-bg)}
   .fld{
     width:100%; background:var(--sheet); border:1px solid var(--rule2); border-radius:var(--r);
-    padding:8px 11px; color:var(--ink);
+    padding:calc(8px*var(--z)) calc(11px*var(--z)); color:var(--ink);
   }
   .fld:focus{border-color:var(--pos); outline:none; box-shadow:0 0 0 3px var(--pos-bg)}
-  .fld::placeholder{color:#8A95A8}
-  select.fld{padding:7px 9px}
+  .fld::placeholder{color:#66728A}
+  select.fld{padding:calc(7px*var(--z)) calc(9px*var(--z))}
   textarea.fld{line-height:1.6}
 
   /* 骨組み */
@@ -69,10 +70,10 @@
   .bar{display:flex; align-items:center; gap:10px; padding:12px 18px; flex:none;
        background:var(--sheet); border-bottom:1px solid var(--rule)}
   .brand{font-weight:700; font-size:16px; letter-spacing:.02em; white-space:nowrap}
-  .stat{color:var(--ink3); font-size:12.5px; white-space:nowrap; flex:none}
+  .stat{color:var(--ink3); font-size:calc(12.5px*var(--z)); white-space:nowrap; flex:none}
   .grow{flex:1}
   .warn{display:none; background:#FFF4DC; border-bottom:1px solid #EBCB85; color:#6B4A00;
-        padding:9px 16px; font-size:13px; line-height:1.6}
+        padding:calc(9px*var(--z)) calc(16px*var(--z)); font-size:calc(13px*var(--z)); line-height:1.6}
   .main{flex:1; min-height:0; display:flex; flex-direction:column}
 
   .mtabs{display:flex; gap:4px; padding:6px 10px; flex:none; background:var(--sheet); border-bottom:1px solid var(--rule)}
@@ -86,32 +87,32 @@
   .view.on{display:flex; flex-direction:column}
 
   /* 一覧：操作バー */
-  .barR{display:flex; align-items:center; gap:8px; padding:12px 16px 0; flex:none; overflow-x:auto;
+  .barR{display:flex; align-items:center; gap:calc(8px*var(--z)); padding:calc(12px*var(--z)) calc(16px*var(--z)) 0; flex:none; overflow-x:auto;
         -webkit-overflow-scrolling:touch; scrollbar-width:none}
   .barR::-webkit-scrollbar{display:none}
   .barR .btn{flex:none}
-  .tools{display:flex; gap:8px; align-items:center; padding:10px 16px 12px}
+  .tools{display:flex; gap:calc(8px*var(--z)); align-items:center; padding:calc(10px*var(--z)) calc(16px*var(--z)) calc(12px*var(--z))}
   .search{flex:1; min-width:0}
-  .fsum,.tgtbar,.selbar{align-items:center; gap:8px; margin:0 16px 8px; padding:7px 8px 7px 12px; flex:none;
-        border-radius:var(--r); font-size:13px}
+  .fsum,.tgtbar,.selbar{align-items:center; gap:calc(8px*var(--z)); margin:0 calc(16px*var(--z)) calc(8px*var(--z)); padding:calc(7px*var(--z)) calc(8px*var(--z)) calc(7px*var(--z)) calc(12px*var(--z)); flex:none;
+        border-radius:var(--r); font-size:calc(13px*var(--z))}
   .fsum{display:none; background:var(--sheet); border:1px solid var(--rule)}
   .fsum.on{display:flex}
   .fsum .fl,.tgtbar .fl{color:var(--ink3); white-space:nowrap}
   .fsum .fv,.tgtbar .fv{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--ink)}
   .tgtbar{display:flex; background:var(--pos-bg); border:1px solid var(--pos-line); color:var(--ink2)}
   .tgtbar .fl{color:var(--pos-dk); font-weight:700}
-  .selbar{display:none; background:var(--ink); color:#fff; border:0; flex-wrap:wrap; row-gap:6px}
+  .selbar{display:none; background:var(--ink); color:#fff; border:0; flex-wrap:wrap; row-gap:calc(6px*var(--z))}
   .selbar.on{display:flex}
   .selbar .btn{background:transparent; color:#fff; border-color:rgba(255,255,255,.35)}
   .selbar .btn:hover:not(:disabled){background:rgba(255,255,255,.12); color:#fff; border-color:#fff}
   .selbar .btn.danger{color:#FFC2CD; border-color:rgba(255,194,205,.5)}
 
   /* 一覧：1枚の面を区切り線で分ける。左端の色帯が種別 */
-  .list{overflow-y:auto; padding:0 16px 20px; flex:1; min-height:0}
+  .list{overflow-y:auto; padding:0 calc(16px*var(--z)) calc(20px*var(--z)); flex:1; min-height:0}
   #rows{background:var(--sheet); border:1px solid var(--rule); border-radius:12px; overflow:hidden}
   #rows:has(.empty){background:transparent; border:0}
   .row{
-    display:flex; align-items:center; gap:12px; padding:11px 14px 11px 18px; cursor:pointer;
+    display:flex; align-items:center; gap:calc(12px*var(--z)); padding:calc(11px*var(--z)) calc(14px*var(--z)) calc(11px*var(--z)) calc(18px*var(--z)); cursor:pointer;
     border-top:1px solid var(--rule); box-shadow:inset 6px 0 0 var(--k,var(--pos));
   }
   .row:first-child{border-top:0}
@@ -119,157 +120,157 @@
   .row.pos{--k:var(--pos)} .row.neg{--k:var(--neg)} .row.face{--k:var(--face)} .row.sit{--k:var(--sit)} .row.char{--k:var(--char)}
   .row.sel{background:var(--pos-bg)}
   .rmain{min-width:0; flex:1}
-  .rname{font-size:14.5px; font-weight:500; margin-bottom:2px; display:flex; align-items:center; gap:7px; min-width:0}
-  .rgloss{font-size:13px; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-  .rtext{font-family:var(--mono); font-size:12.5px; color:var(--ink2); overflow:hidden;
+  .rname{font-size:calc(14.5px*var(--z)); font-weight:500; margin-bottom:calc(2px*var(--z)); display:flex; align-items:center; gap:calc(7px*var(--z)); min-width:0}
+  .rgloss{font-size:calc(13px*var(--z)); color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .rtext{font-family:var(--mono); font-size:calc(12.5px*var(--z)); color:var(--ink2); overflow:hidden;
          text-overflow:ellipsis; white-space:nowrap}
-  .rcat{font-size:12px; color:var(--ink3); white-space:nowrap; max-width:9em; overflow:hidden; text-overflow:ellipsis}
-  .ract{display:flex; gap:2px}
-  .chk{width:19px;height:19px;padding:0;flex:none;border:1.5px solid var(--rule2);border-radius:5px;background:var(--sheet);
-       display:grid;place-items:center;color:transparent;font-size:12px;line-height:1}
+  .rcat{font-size:calc(12px*var(--z)); color:var(--ink3); white-space:nowrap; max-width:9em; overflow:hidden; text-overflow:ellipsis}
+  .ract{display:flex; gap:calc(2px*var(--z))}
+  .chk{width:calc(19px*var(--z));height:calc(19px*var(--z));padding:0;flex:none;border:1.5px solid var(--rule2);border-radius:5px;background:var(--sheet);
+       display:grid;place-items:center;color:transparent;font-size:calc(12px*var(--z));line-height:1}
   .chk:hover{border-color:var(--ink3)}
   .chk.on{background:var(--pos);border-color:var(--pos);color:#fff}
-  .ico{width:30px;height:30px;border-radius:7px;color:var(--ink3);display:grid;place-items:center;font-size:15px;flex:none}
+  .ico{width:calc(30px*var(--z));height:calc(30px*var(--z));border-radius:7px;color:var(--ink3);display:grid;place-items:center;font-size:calc(15px*var(--z));flex:none}
   .ico:hover:not(:disabled){background:var(--wash2); color:var(--ink)}
   .rowMore,.moreBtn,.kindBar,.fab,.gpBack,.bs{display:none}
-  .star{color:#B7C1CF; font-size:15px}
+  .star{color:#B7C1CF; font-size:calc(15px*var(--z))}
   .star.on{color:var(--fav)}
-  .uses{font-size:12px; color:var(--ink3); font-variant-numeric:tabular-nums; min-width:22px; text-align:right}
-  .fdPick{display:flex; gap:8px; flex-wrap:wrap; max-height:34vh; overflow-y:auto}
+  .uses{font-size:calc(12px*var(--z)); color:var(--ink3); font-variant-numeric:tabular-nums; min-width:calc(22px*var(--z)); text-align:right}
+  .fdPick{display:flex; gap:calc(8px*var(--z)); flex-wrap:wrap; max-height:34vh; overflow-y:auto}
   .fdPick .btn{max-width:100%; white-space:normal; text-align:left; overflow-wrap:anywhere}
-  .emptyActs{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:14px}
-  .empty{color:var(--ink3); text-align:center; padding:56px 20px; font-size:14px; line-height:2}
-  .kb{font-size:11px; font-weight:700; padding:0 7px; border-radius:5px; line-height:19px; flex:none; color:#fff}
+  .emptyActs{display:flex; gap:calc(8px*var(--z)); justify-content:center; flex-wrap:wrap; margin-top:calc(14px*var(--z))}
+  .empty{color:var(--ink3); text-align:center; padding:calc(56px*var(--z)) calc(20px*var(--z)); font-size:calc(14px*var(--z)); line-height:2}
+  .kb{font-size:calc(11px*var(--z)); font-weight:700; padding:0 calc(7px*var(--z)); border-radius:5px; line-height:calc(19px*var(--z)); flex:none; color:#fff}
   .kb.sit{background:var(--sit)} .kb.char{background:var(--char)} .kb.face{background:var(--face)}
-  .nlb{font-size:10.5px; padding:0 6px; border-radius:5px; border:1px solid var(--rule2); color:var(--ink2);
-       line-height:16px; flex:none; background:var(--sheet)}
+  .nlb{font-size:calc(10.5px*var(--z)); padding:0 calc(6px*var(--z)); border-radius:5px; border:1px solid var(--rule2); color:var(--ink2);
+       line-height:calc(16px*var(--z)); flex:none; background:var(--sheet)}
 
   /* 絞り込み */
-  .pane{flex:1; min-height:0; overflow-y:auto; width:100%; max-width:760px; margin:0 auto; padding:18px 16px 24px}
-  .paneFoot{flex:none; display:flex; gap:8px; padding:10px 16px; border-top:1px solid var(--rule); background:var(--sheet)}
-  .paneFoot .btn{padding:11px 16px; font-size:14.5px}
+  .pane{flex:1; min-height:0; overflow-y:auto; width:100%; max-width:760px; margin:0 auto; padding:calc(18px*var(--z)) calc(16px*var(--z)) calc(24px*var(--z))}
+  .paneFoot{flex:none; display:flex; gap:calc(8px*var(--z)); padding:calc(10px*var(--z)) calc(16px*var(--z)); border-top:1px solid var(--rule); background:var(--sheet)}
+  .paneFoot .btn{padding:calc(11px*var(--z)) calc(16px*var(--z)); font-size:calc(14.5px*var(--z))}
   .paneFoot .go{flex:1}
-  .sect{color:var(--ink); font-size:14px; font-weight:700; margin:2px 2px 10px; display:flex; align-items:center; gap:8px}
+  .sect{color:var(--ink); font-size:calc(14px*var(--z)); font-weight:700; margin:calc(2px*var(--z)) calc(2px*var(--z)) calc(10px*var(--z)); display:flex; align-items:center; gap:calc(8px*var(--z))}
   .sect .hint{font-weight:400}
-  .sect.sp{margin-top:22px}
-  .kinds{display:flex; gap:6px}
-  .kinds .btn{flex:1; padding:10px 4px; font-size:14px}
+  .sect.sp{margin-top:calc(22px*var(--z))}
+  .kinds{display:flex; gap:calc(6px*var(--z))}
+  .kinds .btn{flex:1; padding:calc(10px*var(--z)) calc(4px*var(--z)); font-size:calc(14px*var(--z))}
   .kinds .btn[data-kind="pos"].on,.kinds .btn[data-kb="pos"].on{border-color:var(--pos); color:var(--pos-dk); background:var(--pos-bg)}
   .kinds .btn[data-kind="neg"].on,.kinds .btn[data-kb="neg"].on{border-color:var(--neg); color:var(--neg); background:var(--neg-bg)}
   .kinds .btn[data-kind="sit"].on,.kinds .btn[data-kb="sit"].on{border-color:var(--sit); color:var(--sit); background:var(--sit-bg)}
   .kinds .btn[data-kind="face"].on,.kinds .btn[data-kb="face"].on{border-color:var(--face); color:var(--face); background:var(--face-bg)}
   .kinds .btn[data-kind="char"].on,.kinds .btn[data-kb="char"].on{border-color:var(--char); color:var(--char); background:var(--char-bg)}
   .seg{display:flex; gap:0; margin-left:auto}
-  .seg .btn{border-radius:0; padding:4px 11px; font-size:12.5px}
+  .seg .btn{border-radius:0; padding:calc(4px*var(--z)) calc(11px*var(--z)); font-size:calc(12.5px*var(--z))}
   .seg .btn:first-child{border-radius:var(--r) 0 0 var(--r)}
-  .seg .btn:last-child{border-radius:0 var(--r) var(--r) 0; margin-left:-1px}
+  .seg .btn:last-child{border-radius:0 var(--r) var(--r) 0; margin-left:calc(-1px*var(--z))}
   #cats{background:var(--sheet); border:1px solid var(--rule); border-radius:12px; overflow:hidden}
-  .nav{width:100%; text-align:left; padding:11px 14px; color:var(--ink); font-size:14.5px;
-       display:flex; gap:10px; align-items:center; border-top:1px solid var(--rule)}
+  .nav{width:100%; text-align:left; padding:calc(11px*var(--z)) calc(14px*var(--z)); color:var(--ink); font-size:calc(14.5px*var(--z));
+       display:flex; gap:calc(10px*var(--z)); align-items:center; border-top:1px solid var(--rule)}
   .nav:first-child{border-top:0}
   .nav:hover{background:var(--wash)}
   .nav.on{background:var(--pos-bg)}
-  .nav .ck{width:18px; height:18px; border:1.5px solid var(--rule2); border-radius:5px; flex:none;
-           display:grid; place-items:center; font-size:11px; color:transparent; background:var(--sheet)}
+  .nav .ck{width:calc(18px*var(--z)); height:calc(18px*var(--z)); border:1.5px solid var(--rule2); border-radius:5px; flex:none;
+           display:grid; place-items:center; font-size:calc(11px*var(--z)); color:transparent; background:var(--sheet)}
   .nav.on .ck{background:var(--pos); border-color:var(--pos); color:#fff}
-  .nav .n{margin-left:auto; color:var(--ink3); font-size:12.5px; font-variant-numeric:tabular-nums}
-  .tagwrap{display:flex; flex-wrap:wrap; gap:6px; padding:0 2px}
-  .tag{border:1px solid var(--rule2); border-radius:999px; padding:5px 14px; font-size:13px; color:var(--ink2); background:var(--sheet)}
+  .nav .n{margin-left:auto; color:var(--ink3); font-size:calc(12.5px*var(--z)); font-variant-numeric:tabular-nums}
+  .tagwrap{display:flex; flex-wrap:wrap; gap:calc(6px*var(--z)); padding:0 calc(2px*var(--z))}
+  .tag{border:1px solid var(--rule2); border-radius:999px; padding:calc(5px*var(--z)) calc(14px*var(--z)); font-size:calc(13px*var(--z)); color:var(--ink2); background:var(--sheet)}
   .tag:hover{border-color:#AFBCCB; color:var(--ink)}
   .tag.on{background:var(--pos); border-color:var(--pos); color:#fff}
 
   /* 組み立て */
-  .dockbody{overflow-y:auto; padding:14px 16px 20px}
-  .compTop{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px}
-  .compTop .btitle{font-size:14px}
+  .dockbody{overflow-y:auto; padding:calc(14px*var(--z)) calc(16px*var(--z)) calc(20px*var(--z))}
+  .compTop{display:flex; align-items:center; gap:calc(8px*var(--z)); flex-wrap:wrap; margin-bottom:calc(6px*var(--z))}
+  .compTop .btitle{font-size:calc(14px*var(--z))}
   .blk{background:var(--sheet); border:1px solid var(--rule); border-top:4px solid var(--k,var(--ink));
-       border-radius:12px; padding:12px 14px 6px; margin-top:12px}
+       border-radius:12px; padding:calc(12px*var(--z)) calc(14px*var(--z)) calc(6px*var(--z)); margin-top:calc(12px*var(--z))}
   .blk.sit{--k:var(--sit)} .blk.char{--k:var(--char)} .blk.out{--k:var(--ink)}
-  .bhead{display:flex; align-items:center; gap:6px; margin-bottom:10px; flex-wrap:wrap}
-  .btitle{font-size:15px; font-weight:700; white-space:nowrap; color:var(--k,var(--ink))}
-  .bhead select.fld{flex:1; min-width:120px; width:auto}
-  .wname{font-size:14.5px; font-weight:500; color:var(--ink); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-  .wname.none{color:var(--ink3); font-weight:400; font-size:13px}
-  .dirty{font-size:11.5px; font-weight:500; padding:1px 8px; border-radius:999px; background:var(--char-bg);
+  .bhead{display:flex; align-items:center; gap:calc(6px*var(--z)); margin-bottom:calc(10px*var(--z)); flex-wrap:wrap}
+  .btitle{font-size:calc(15px*var(--z)); font-weight:700; white-space:nowrap; color:var(--k,var(--ink))}
+  .bhead select.fld{flex:1; min-width:calc(120px*var(--z)); width:auto}
+  .wname{font-size:calc(14.5px*var(--z)); font-weight:500; color:var(--ink); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .wname.none{color:var(--ink3); font-weight:400; font-size:calc(13px*var(--z))}
+  .dirty{font-size:calc(11.5px*var(--z)); font-weight:500; padding:calc(1px*var(--z)) calc(8px*var(--z)); border-radius:999px; background:var(--char-bg);
          border:1px solid #EBC98E; color:#7A4A06; white-space:nowrap}
-  .acts2{display:flex; gap:6px; flex-wrap:wrap; margin:-2px 0 12px}
-  .zone{margin-bottom:12px}
-  .zhead{display:flex; align-items:center; gap:8px; margin-bottom:6px}
-  .zlab{font-size:13px; font-weight:500; color:var(--ink2)}
-  .zlab b{font-weight:400; color:var(--ink3); font-variant-numeric:tabular-nums; margin-left:5px}
-  .chips{display:flex; flex-wrap:wrap; gap:6px; min-height:42px; padding:6px;
+  .acts2{display:flex; gap:calc(6px*var(--z)); flex-wrap:wrap; margin:calc(-2px*var(--z)) 0 calc(12px*var(--z))}
+  .zone{margin-bottom:calc(12px*var(--z))}
+  .zhead{display:flex; align-items:center; gap:calc(8px*var(--z)); margin-bottom:calc(6px*var(--z))}
+  .zlab{font-size:calc(13px*var(--z)); font-weight:500; color:var(--ink2)}
+  .zlab b{font-weight:400; color:var(--ink3); font-variant-numeric:tabular-nums; margin-left:calc(5px*var(--z))}
+  .chips{display:flex; flex-wrap:wrap; gap:calc(6px*var(--z)); min-height:calc(42px*var(--z)); padding:calc(6px*var(--z));
          border:1.5px dashed var(--rule2); border-radius:10px; background:var(--wash)}
   .zone.tgt .chips{border-style:solid; border-color:var(--pos); background:#F7F8FE}
   .zone.zoff .chips{opacity:.5}
-  .chk2.ofUse{margin:0 0 6px}
+  .chk2.ofUse{margin:0 0 calc(6px*var(--z))}
   .chips.over{border-color:var(--pos); border-style:solid; background:var(--pos-bg)}
-  .tgtb{font-size:11px; font-weight:700; padding:1px 8px; border-radius:999px; background:var(--pos); color:#fff; white-space:nowrap}
-  .chip{display:flex; align-items:center; gap:2px; background:var(--pos-bg); border:1px solid var(--pos-line);
-        border-radius:7px; padding:3px 3px 3px 9px; font-size:13px; color:var(--ink); cursor:grab;
+  .tgtb{font-size:calc(11px*var(--z)); font-weight:700; padding:calc(1px*var(--z)) calc(8px*var(--z)); border-radius:999px; background:var(--pos); color:#fff; white-space:nowrap}
+  .chip{display:flex; align-items:center; gap:calc(2px*var(--z)); background:var(--pos-bg); border:1px solid var(--pos-line);
+        border-radius:7px; padding:calc(3px*var(--z)) calc(3px*var(--z)) calc(3px*var(--z)) calc(9px*var(--z)); font-size:calc(13px*var(--z)); color:var(--ink); cursor:grab;
         -webkit-user-select:none; user-select:none; -webkit-touch-callout:none}
   .chip.n{background:var(--neg-bg); border-color:var(--neg-line)}
   .chip.fc{background:var(--face-bg); border-color:var(--face-line)}
   .chip.drag{opacity:.35}
   .chip.ghost{position:fixed; z-index:70; pointer-events:none; opacity:.95; cursor:grabbing;
               box-shadow:0 8px 22px rgba(28,38,51,.22); margin:0}
-  .chip .cl{display:flex; flex-direction:column; min-width:0; max-width:220px; line-height:1.3}
+  .chip .cl{display:flex; flex-direction:column; min-width:0; max-width:calc(220px*var(--z)); line-height:1.3}
   .chip .cn{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-  .chip .ce{font:400 10.5px/1.3 var(--mono); color:var(--ink3); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .chip .ce{font:400 calc(10.5px*var(--z))/1.3 var(--mono); color:var(--ink3); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
   .chip.nogloss .cn{text-decoration:underline dotted var(--rule2); text-decoration-thickness:2px; text-underline-offset:3px}
-  .chip .nlb{margin-right:3px}
-  .chip .w{font-family:var(--mono); font-size:11.5px; font-weight:700; color:var(--pos-dk); margin:0 2px}
+  .chip .nlb{margin-right:calc(3px*var(--z))}
+  .chip .w{font-family:var(--mono); font-size:calc(11.5px*var(--z)); font-weight:700; color:var(--pos-dk); margin:0 calc(2px*var(--z))}
   .chip.n .w{color:var(--neg)}
-  .wbtn{width:22px;height:24px;border-radius:5px;color:var(--ink3);font-size:14px;line-height:1}
+  .wbtn{width:calc(22px*var(--z));height:calc(24px*var(--z));border-radius:5px;color:var(--ink3);font-size:calc(14px*var(--z));line-height:1}
   .wbtn:hover{background:rgba(28,38,51,.08); color:var(--ink)}
-  .xbtn{width:24px;height:24px;border-radius:5px;color:var(--ink3);font-size:14px;margin-left:1px;position:relative}
+  .xbtn{width:calc(24px*var(--z));height:calc(24px*var(--z));border-radius:5px;color:var(--ink3);font-size:calc(14px*var(--z));margin-left:calc(1px*var(--z));position:relative}
   .xbtn:hover{background:var(--neg-bg); color:var(--neg)}
-  .slot{display:flex; align-items:center; gap:8px; padding:7px 8px; border-radius:var(--r); border:1px solid var(--rule);
-        margin-bottom:6px; cursor:pointer; background:var(--sheet)}
+  .slot{display:flex; align-items:center; gap:calc(8px*var(--z)); padding:calc(7px*var(--z)) calc(8px*var(--z)); border-radius:var(--r); border:1px solid var(--rule);
+        margin-bottom:calc(6px*var(--z)); cursor:pointer; background:var(--sheet)}
   .slot:hover{background:var(--wash)}
   .slot.on{border-color:var(--char); background:var(--char-bg); box-shadow:inset 3px 0 0 var(--char)}
-  .slot .sn{font-size:12.5px; color:var(--ink3); white-space:nowrap; min-width:50px; font-variant-numeric:tabular-nums}
+  .slot .sn{font-size:calc(12.5px*var(--z)); color:var(--ink3); white-space:nowrap; min-width:calc(50px*var(--z)); font-variant-numeric:tabular-nums}
   .slot .wname{flex:1}
-  .cedit{border-top:1px solid var(--rule); margin-top:10px; padding-top:12px}
-  .chk2{display:flex; align-items:center; gap:7px; font-size:13.5px; color:var(--ink2); margin:2px 0 12px}
-  .out{width:100%; min-height:110px; resize:vertical; background:var(--wash); border:1px solid var(--rule);
-       border-radius:var(--r); padding:10px 12px; font-family:var(--mono); font-size:13px;
+  .cedit{border-top:1px solid var(--rule); margin-top:calc(10px*var(--z)); padding-top:calc(12px*var(--z))}
+  .chk2{display:flex; align-items:center; gap:calc(7px*var(--z)); font-size:calc(13.5px*var(--z)); color:var(--ink2); margin:calc(2px*var(--z)) 0 calc(12px*var(--z))}
+  .out{width:100%; min-height:calc(110px*var(--z)); resize:vertical; background:var(--wash); border:1px solid var(--rule);
+       border-radius:var(--r); padding:calc(10px*var(--z)) calc(12px*var(--z)); font-family:var(--mono); font-size:calc(13px*var(--z));
        line-height:1.7; color:var(--ink)}
   .out:focus{outline:none; border-color:var(--rule2); background:var(--sheet)}
-  .out.sm{min-height:72px}
-  .hint{color:var(--ink3); font-size:12.5px}
-  .free{font-family:var(--mono); font-size:13px}
-  .outGloss{margin:6px 2px 0; font-size:13px; line-height:1.7; color:var(--ink2)}
+  .out.sm{min-height:calc(72px*var(--z))}
+  .hint{color:var(--ink3); font-size:calc(12.5px*var(--z))}
+  .free{font-family:var(--mono); font-size:calc(13px*var(--z))}
+  .outGloss{margin:calc(6px*var(--z)) calc(2px*var(--z)) 0; font-size:calc(13px*var(--z)); line-height:1.7; color:var(--ink2)}
 
   /* モーダル・メニュー・トースト */
-  .modal{position:fixed; inset:0; background:rgba(28,38,51,.38); display:none; place-items:center; z-index:40; padding:20px}
+  .modal{position:fixed; inset:0; background:rgba(28,38,51,.38); display:none; place-items:center; z-index:40; padding:calc(20px*var(--z))}
   .modal.on{display:grid}
-  .card{background:var(--sheet); border-radius:14px; padding:20px 20px 18px;
+  .card{background:var(--sheet); border-radius:14px; padding:calc(20px*var(--z)) calc(20px*var(--z)) calc(18px*var(--z));
         width:min(560px,100%); max-height:88vh; overflow-y:auto; box-shadow:0 18px 50px rgba(28,38,51,.25)}
-  .card h3{margin:0 0 16px; font-size:17px; font-weight:700}
-  .card h4{margin:0 0 10px; font-size:14px; font-weight:700; color:var(--ink)}
-  .f{margin-bottom:13px}
-  .f label{display:block; font-size:13px; font-weight:500; color:var(--ink2); margin-bottom:5px}
-  .f textarea{min-height:80px; resize:vertical; font-family:var(--mono); font-size:13px}
-  .f textarea.noteArea{font-family:var(--sans); font-size:14px; line-height:1.6; min-height:120px; max-height:40vh; overflow-y:auto}
-  .fr{display:flex; gap:12px}
+  .card h3{margin:0 0 calc(16px*var(--z)); font-size:calc(17px*var(--z)); font-weight:700}
+  .card h4{margin:0 0 calc(10px*var(--z)); font-size:calc(14px*var(--z)); font-weight:700; color:var(--ink)}
+  .f{margin-bottom:calc(13px*var(--z))}
+  .f label{display:block; font-size:calc(13px*var(--z)); font-weight:500; color:var(--ink2); margin-bottom:calc(5px*var(--z))}
+  .f textarea{min-height:calc(80px*var(--z)); resize:vertical; font-family:var(--mono); font-size:calc(13px*var(--z))}
+  .f textarea.noteArea{font-family:var(--sans); font-size:calc(14px*var(--z)); line-height:1.6; min-height:calc(120px*var(--z)); max-height:40vh; overflow-y:auto}
+  .fr{display:flex; gap:calc(12px*var(--z))}
   .fr>*{flex:1; min-width:0}
-  .acts{display:flex; gap:8px; justify-content:flex-end; margin-top:18px}
+  .acts{display:flex; gap:calc(8px*var(--z)); justify-content:flex-end; margin-top:calc(18px*var(--z))}
   .card.wide{width:min(780px,100%)}
-  .card.wide .acts{position:sticky; bottom:-18px; background:var(--sheet); padding:12px 0 2px; margin-bottom:-2px; border-top:1px solid var(--rule)}
-  .impTools{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px}
-  .impTools .fld{flex:1; min-width:160px; width:auto}
+  .card.wide .acts{position:sticky; bottom:calc(-18px*var(--z)); background:var(--sheet); padding:calc(12px*var(--z)) 0 calc(2px*var(--z)); margin-bottom:calc(-2px*var(--z)); border-top:1px solid var(--rule)}
+  .impTools{display:flex; gap:calc(8px*var(--z)); align-items:center; flex-wrap:wrap; margin-bottom:calc(8px*var(--z))}
+  .impTools .fld{flex:1; min-width:calc(160px*var(--z)); width:auto}
   .impList{max-height:46vh; overflow-y:auto; border:1px solid var(--rule); border-radius:10px; background:var(--sheet)}
-  .impRow{display:flex; align-items:center; gap:10px; padding:8px 12px; border-top:1px solid var(--rule); cursor:pointer;
+  .impRow{display:flex; align-items:center; gap:calc(10px*var(--z)); padding:calc(8px*var(--z)) calc(12px*var(--z)); border-top:1px solid var(--rule); cursor:pointer;
           box-shadow:inset 4px 0 0 var(--k,var(--pos))}
   .impRow:first-child{border-top:0}
   .impRow:hover{background:var(--wash)}
   .impRow.pos{--k:var(--pos)} .impRow.neg{--k:var(--neg)} .impRow.face{--k:var(--face)} .impRow.sit{--k:var(--sit)} .impRow.char{--k:var(--char)}
   .impRow.off{opacity:.6}
-  .impRow input{width:17px; height:17px; flex:none; accent-color:var(--pos)}
+  .impRow input{width:calc(17px*var(--z)); height:calc(17px*var(--z)); flex:none; accent-color:var(--pos)}
   .impRow .im{min-width:0; flex:1}
-  .impRow .in{font-size:14px; font-weight:500; display:flex; align-items:center; gap:6px}
-  .impRow .it{font-family:var(--mono); font-size:12px; color:var(--ink2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-  .impRow .ic{font-size:12px; color:var(--ink3); white-space:nowrap; max-width:10em; overflow:hidden; text-overflow:ellipsis}
+  .impRow .in{font-size:calc(14px*var(--z)); font-weight:500; display:flex; align-items:center; gap:calc(6px*var(--z))}
+  .impRow .it{font-family:var(--mono); font-size:calc(12px*var(--z)); color:var(--ink2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .impRow .ic{font-size:calc(12px*var(--z)); color:var(--ink3); white-space:nowrap; max-width:10em; overflow:hidden; text-overflow:ellipsis}
   .kb.pos{background:var(--pos)} .kb.neg{background:var(--neg)}
   /* フォルダ（連続したシーン） */
   .row.folder{background:var(--sit-bg)}
@@ -278,221 +279,223 @@
   .row.folder .fnm{min-width:0; overflow-wrap:anywhere}
   /* スマホでは「まとめて編集」で幅が狭くなるので、印を省いて名前を折り返す（名前が1文字ずつ縦に並ぶのを防ぐ） */
   @media (max-width:720px){.row.folder .kb.fold{display:none} .row.folder .rname{flex-wrap:wrap; row-gap:0}}
-  .ftog{width:22px; flex:none; color:var(--sit); font-size:13px; text-align:center}
-  .kb.fold{background:#fff; color:var(--sit); border:1.5px solid var(--sit); line-height:16px}
-  .row.infolder{padding-left:44px; background:#FBFEFD; box-shadow:inset 4px 0 0 var(--sit), inset 26px 0 0 -22px var(--sit)}
-  .row.infolder .rname{font-size:14px}
+  .ftog{width:calc(22px*var(--z)); flex:none; color:var(--sit); font-size:calc(13px*var(--z)); text-align:center}
+  .kb.fold{background:#fff; color:var(--sit); border:1.5px solid var(--sit); line-height:calc(16px*var(--z))}
+  .row.infolder{padding-left:calc(44px*var(--z)); background:#FBFEFD; box-shadow:inset 4px 0 0 var(--sit), inset 26px 0 0 -22px var(--sit)}
+  .row.infolder .rname{font-size:calc(14px*var(--z))}
   /* フォルダ内の並べ替え（≡ をドラッグ、または行を長押し） */
   .row.canmove{-webkit-touch-callout:none; -webkit-user-select:none; user-select:none}
-  .grip{cursor:grab; touch-action:none; font-size:17px}
+  .grip{cursor:grab; touch-action:none; font-size:calc(17px*var(--z))}
   .rowsMoving,.rowsMoving *{cursor:grabbing!important}
   .rowsMoving .row.infolder{transition:transform .15s}
   .rowsMoving .row.infolder.moving{transition:none; position:relative; z-index:5; background:var(--sit-bg);
     outline:2px solid var(--sit); outline-offset:-2px; box-shadow:0 6px 18px rgba(28,38,51,.25)}
   @media (prefers-reduced-motion:reduce){.rowsMoving .row.infolder{transition:none}}
-  .sn2{font-size:11.5px; color:var(--sit); font-variant-numeric:tabular-nums; min-width:1.6em}
-  .openBar{display:flex; gap:6px; flex-wrap:wrap; margin:-4px 0 10px}
+  .sn2{font-size:calc(11.5px*var(--z)); color:var(--sit); font-variant-numeric:tabular-nums; min-width:1.6em}
+  .openBar{display:flex; gap:calc(6px*var(--z)); flex-wrap:wrap; margin:calc(-4px*var(--z)) 0 calc(10px*var(--z))}
   .openBar:empty{display:none}
   .openBar a.btn{text-decoration:none; display:inline-flex; align-items:center}
-  .folderBar{display:none; align-items:center; gap:8px; flex-wrap:wrap; margin:-2px 0 12px; padding:7px 10px;
-             background:var(--sit-bg); border:1px solid #B9DED7; border-radius:var(--r); font-size:13px; color:var(--ink2)}
+  .folderBar{display:none; align-items:center; gap:calc(8px*var(--z)); flex-wrap:wrap; margin:calc(-2px*var(--z)) 0 calc(12px*var(--z)); padding:calc(7px*var(--z)) calc(10px*var(--z));
+             background:var(--sit-bg); border:1px solid #B9DED7; border-radius:var(--r); font-size:calc(13px*var(--z)); color:var(--ink2)}
   .folderBar.on{display:flex}
   .folderBar .btn.go{flex:1 1 100%}
-  .lnUse{flex:1 1 100%; display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding-top:7px; border-top:1px solid #B9DED7; color:var(--sit); font-weight:500}
-  .lnUnk{background:var(--char-bg); border-radius:var(--r); padding:10px 12px; margin-bottom:12px; font-size:13.5px}
-  .lnUnk label{display:flex; align-items:center; gap:10px; margin-top:8px}
+  .lnUse{flex:1 1 100%; display:flex; align-items:center; gap:calc(8px*var(--z)); flex-wrap:wrap; padding-top:calc(7px*var(--z)); border-top:1px solid #B9DED7; color:var(--sit); font-weight:500}
+  .lnUnk{background:var(--char-bg); border-radius:var(--r); padding:calc(10px*var(--z)) calc(12px*var(--z)); margin-bottom:calc(12px*var(--z)); font-size:calc(13.5px*var(--z))}
+  .lnUnk label{display:flex; align-items:center; gap:calc(10px*var(--z)); margin-top:calc(8px*var(--z))}
   .lnUnk label span{flex:1; min-width:0; overflow-wrap:anywhere}
   .lnUnk select{width:auto; max-width:55%}
-  .lnSc{border-top:1px solid var(--rule); padding:9px 0}
-  .lnH{font-weight:700; font-size:13.5px; color:var(--sit)}
-  .lnRow{display:flex; gap:10px; margin-top:5px}
-  .lnWho{flex:0 0 5.5em; color:var(--char); font-size:13px; font-weight:500; overflow-wrap:anywhere}
+  .lnSc{border-top:1px solid var(--rule); padding:calc(9px*var(--z)) 0}
+  .lnH{font-weight:700; font-size:calc(13.5px*var(--z)); color:var(--sit)}
+  .lnRow{display:flex; gap:calc(10px*var(--z)); margin-top:calc(5px*var(--z))}
+  .lnWho{flex:0 0 5.5em; color:var(--char); font-size:calc(13px*var(--z)); font-weight:500; overflow-wrap:anywhere}
   .lnRow>div{flex:1; min-width:0}
   .lnNew,.lnOld{white-space:pre-wrap; overflow-wrap:anywhere}
-  .lnOld{color:var(--ink3); font-size:12.5px}
-  .lnRest{font-size:13px; color:var(--ink2); margin:4px 0 10px}
-  .lnRest div{white-space:pre-wrap; overflow-wrap:anywhere; padding-top:6px}
+  .lnOld{color:var(--ink3); font-size:calc(12.5px*var(--z))}
+  .lnRest{font-size:calc(13px*var(--z)); color:var(--ink2); margin:calc(4px*var(--z)) 0 calc(10px*var(--z))}
+  .lnRest div{white-space:pre-wrap; overflow-wrap:anywhere; padding-top:calc(6px*var(--z))}
   .folderBar b{color:var(--sit); font-weight:700}
-  .facePick{width:min(340px,calc(100vw - 24px)); padding:8px}
-  .facePick .fld{margin-bottom:6px}
+  .facePick{width:min(340px,calc(100vw - 24px)); padding:calc(8px*var(--z))}
+  .facePick .fld{margin-bottom:calc(6px*var(--z))}
   #fpList{max-height:min(46vh,360px); overflow-y:auto}
-  #fpList button{display:flex; align-items:center; gap:8px}
-  #fpList .ck{width:17px; height:17px; flex:none; border:1.5px solid var(--rule2); border-radius:4px; display:grid; place-items:center;
-              font-size:11px; color:transparent; background:var(--sheet)}
+  #fpList button{display:flex; align-items:center; gap:calc(8px*var(--z))}
+  #fpList .ck{width:calc(17px*var(--z)); height:calc(17px*var(--z)); flex:none; border:1.5px solid var(--rule2); border-radius:4px; display:grid; place-items:center;
+              font-size:calc(11px*var(--z)); color:transparent; background:var(--sheet)}
   #fpList button.on .ck{background:var(--face); border-color:var(--face); color:#fff}
-  #fpList .ft{font-family:var(--mono); font-size:11.5px; color:var(--ink3); margin-left:auto; max-width:45%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-  .sceneMenu{min-width:260px; max-width:min(420px,calc(100vw - 24px)); max-height:60vh; overflow-y:auto}
+  #fpList .ft{font-family:var(--mono); font-size:calc(11.5px*var(--z)); color:var(--ink3); margin-left:auto; max-width:45%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .sceneMenu{min-width:calc(260px*var(--z)); max-width:min(420px,calc(100vw - 24px)); max-height:60vh; overflow-y:auto}
   .sceneMenu button.cur{background:var(--sit-bg); color:var(--sit); font-weight:700}
-  .sceneMenu .mh{font-size:12px; color:var(--ink3); padding:4px 10px 6px}
-  .dupb{font-size:11px; padding:0 7px; border-radius:999px; background:var(--wash2); color:var(--ink2); border:1px solid var(--rule2); line-height:17px}
-  .eslot{border:1px solid var(--rule); border-radius:var(--r); padding:8px; margin-bottom:8px; background:var(--wash)}
-  .eslotHead{display:flex; align-items:center; gap:8px; margin-bottom:6px}
-  .eslotHead .sn{white-space:nowrap; font-size:13px; font-weight:700; color:var(--char)}
-  .eslotHead select.fld{width:auto; padding:4px 8px; font-size:13px}
-  .eslotLine{display:flex; align-items:center; gap:10px; margin:8px 0 4px}
-  .eslot textarea.fld.line{min-height:44px; font-family:var(--sans); font-size:14px}
-  .eslot textarea.fld{min-height:56px; font-family:var(--mono); font-size:13px; resize:vertical}
-  .lineBox{border-top:1px dashed var(--rule2); margin-top:4px; padding:10px 0 8px}
-  .fld.line{font-size:14px; resize:vertical; min-height:56px}
-  .slotSit{border-top:1px dashed var(--rule2); margin-top:4px; padding-top:10px}
-  .slotSit select.fld{width:auto; padding:4px 8px; font-size:13px}
-  .outWarn{display:flex; gap:8px; align-items:flex-start; margin:0 0 12px; padding:9px 12px; border-radius:var(--r);
-           background:var(--char-bg); border:1px solid #E3B566; color:#6B4300; font-size:13px; line-height:1.6}
+  .sceneMenu .mh{font-size:calc(12px*var(--z)); color:var(--ink3); padding:calc(4px*var(--z)) calc(10px*var(--z)) calc(6px*var(--z))}
+  .dupb{font-size:calc(11px*var(--z)); padding:0 calc(7px*var(--z)); border-radius:999px; background:var(--wash2); color:var(--ink2); border:1px solid var(--rule2); line-height:calc(17px*var(--z))}
+  .eslot{border:1px solid var(--rule); border-radius:var(--r); padding:calc(8px*var(--z)); margin-bottom:calc(8px*var(--z)); background:var(--wash)}
+  .eslotHead{display:flex; align-items:center; gap:calc(8px*var(--z)); margin-bottom:calc(6px*var(--z))}
+  .eslotHead .sn{white-space:nowrap; font-size:calc(13px*var(--z)); font-weight:700; color:var(--char)}
+  .eslotHead select.fld{width:auto; padding:calc(4px*var(--z)) calc(8px*var(--z)); font-size:calc(13px*var(--z))}
+  .eslotLine{display:flex; align-items:center; gap:calc(10px*var(--z)); margin:calc(8px*var(--z)) 0 calc(4px*var(--z))}
+  .eslot textarea.fld.line{min-height:calc(44px*var(--z)); font-family:var(--sans); font-size:calc(14px*var(--z))}
+  .eslot textarea.fld{min-height:calc(56px*var(--z)); font-family:var(--mono); font-size:calc(13px*var(--z)); resize:vertical}
+  .lineBox{border-top:1px dashed var(--rule2); margin-top:calc(4px*var(--z)); padding:calc(10px*var(--z)) 0 calc(8px*var(--z))}
+  .fld.line{font-size:calc(14px*var(--z)); resize:vertical; min-height:calc(56px*var(--z))}
+  .slotSit{border-top:1px dashed var(--rule2); margin-top:calc(4px*var(--z)); padding-top:calc(10px*var(--z))}
+  .slotSit select.fld{width:auto; padding:calc(4px*var(--z)) calc(8px*var(--z)); font-size:calc(13px*var(--z))}
+  .outWarn{display:flex; gap:calc(8px*var(--z)); align-items:flex-start; margin:0 0 calc(12px*var(--z)); padding:calc(9px*var(--z)) calc(12px*var(--z)); border-radius:var(--r);
+           background:var(--char-bg); border:1px solid #E3B566; color:#6B4300; font-size:calc(13px*var(--z)); line-height:1.6}
   .outWarn b{font-weight:700}
   .zone.zwarn .out{border-color:#E3B566; background:#FFFBF2}
-  .warnb{font-size:11px; font-weight:700; padding:1px 8px; border-radius:999px; background:#F6D9A6; color:#6B4300; white-space:nowrap}
-  .convNote{display:none; margin:-4px 0 13px; padding:8px 11px; border-radius:var(--r); font-size:13px; line-height:1.6;
+  .warnb{font-size:calc(11px*var(--z)); font-weight:700; padding:calc(1px*var(--z)) calc(8px*var(--z)); border-radius:999px; background:#F6D9A6; color:#6B4300; white-space:nowrap}
+  .convNote{display:none; margin:calc(-4px*var(--z)) 0 calc(13px*var(--z)); padding:calc(8px*var(--z)) calc(11px*var(--z)); border-radius:var(--r); font-size:calc(13px*var(--z)); line-height:1.6;
             background:var(--char-bg); border:1px solid #EBC98E; color:#6B4300}
   .convNote.on{display:block}
-  .sep{border:0; border-top:1px solid var(--rule); margin:18px 0}
-  .note{color:var(--ink3); font-size:13px; margin:0 0 10px}
-  .cm{display:flex; align-items:center; gap:6px; padding:5px 4px 5px 10px; border-radius:7px; font-size:14px}
+  .sep{border:0; border-top:1px solid var(--rule); margin:calc(18px*var(--z)) 0}
+  .note{color:var(--ink3); font-size:calc(13px*var(--z)); margin:0 0 calc(10px*var(--z))}
+  .cm{display:flex; align-items:center; gap:calc(6px*var(--z)); padding:calc(5px*var(--z)) calc(4px*var(--z)) calc(5px*var(--z)) calc(10px*var(--z)); border-radius:7px; font-size:calc(14px*var(--z))}
   .cm:hover{background:var(--wash)}
   .cm .cmn{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-  .cm .n{color:var(--ink3); font-size:12.5px; font-variant-numeric:tabular-nums; margin-right:4px}
+  .cm .n{color:var(--ink3); font-size:calc(12.5px*var(--z)); font-variant-numeric:tabular-nums; margin-right:calc(4px*var(--z))}
   .toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:var(--ink); color:#fff;
-         border-radius:999px; padding:9px 20px; font-size:13.5px; box-shadow:0 8px 24px rgba(28,38,51,.25);
+         border-radius:999px; padding:calc(9px*var(--z)) calc(20px*var(--z)); font-size:calc(13.5px*var(--z)); box-shadow:0 8px 24px rgba(28,38,51,.25);
          opacity:0; pointer-events:none; transition:opacity .2s; z-index:60; max-width:calc(100% - 32px)}
   .toast.on{opacity:1}
   .toast.on .undo{pointer-events:auto} /* トーストの下のチップを押せるように、反応するのは「元に戻す」だけ */
-  .toast .undo{margin-left:14px; color:#B9C2FF; font-size:13.5px; font-weight:700; text-decoration:underline}
+  .toast .undo{margin-left:calc(14px*var(--z)); color:#B9C2FF; font-size:calc(13.5px*var(--z)); font-weight:700; text-decoration:underline}
   .menu{position:absolute; background:var(--sheet); border:1px solid var(--rule); border-radius:10px;
-        padding:5px; min-width:210px; z-index:50; display:none; box-shadow:0 12px 32px rgba(28,38,51,.18)}
+        padding:calc(5px*var(--z)); min-width:calc(210px*var(--z)); z-index:50; display:none; box-shadow:0 12px 32px rgba(28,38,51,.18)}
   .menu.on{display:block}
-  .menu button{display:block; width:100%; text-align:left; padding:8px 11px; border-radius:6px;
-               font-size:14px; color:var(--ink)}
+  .menu button{display:block; width:100%; text-align:left; padding:calc(8px*var(--z)) calc(11px*var(--z)); border-radius:6px;
+               font-size:calc(14px*var(--z)); color:var(--ink)}
   .menu button:hover{background:var(--wash)}
-  .menu hr{border:0; border-top:1px solid var(--rule); margin:5px 0}
-  .glossPop{position:fixed; width:min(340px,calc(100vw - 16px)); padding:12px; max-height:calc(100vh - 16px); overflow-y:auto}
-  .gpHead{display:flex; align-items:flex-start; gap:8px; margin-bottom:10px}
+  .menu hr{border:0; border-top:1px solid var(--rule); margin:calc(5px*var(--z)) 0}
+  .glossPop{position:fixed; width:min(340px,calc(100vw - 16px)); padding:calc(12px*var(--z)); max-height:calc(100vh - 16px); overflow-y:auto}
+  .gpHead{display:flex; align-items:flex-start; gap:calc(8px*var(--z)); margin-bottom:calc(10px*var(--z))}
   .gpHead>div{flex:1; min-width:0}
-  .gpTitle{font-size:15px; font-weight:700; line-height:1.45; overflow-wrap:anywhere}
-  .gpFull{font:400 11.5px/1.5 var(--mono); color:var(--ink3); overflow-wrap:anywhere; margin-top:2px}
+  .gpTitle{font-size:calc(15px*var(--z)); font-weight:700; line-height:1.45; overflow-wrap:anywhere}
+  .gpFull{font:400 calc(11.5px*var(--z))/1.5 var(--mono); color:var(--ink3); overflow-wrap:anywhere; margin-top:calc(2px*var(--z))}
   .glossPop .gpClose{display:none}
-  .gpW{display:flex; align-items:center; gap:6px; margin-bottom:12px}
-  .glossPop .gpW .btn{display:flex; align-items:center; justify-content:center; width:auto; min-width:44px; height:44px; padding:0 10px; font-size:20px; line-height:1}
-  .glossPop .gpW .gpRs{font-size:13px; padding:0 12px}
-  .gpWv{flex:1; min-width:3.2em; text-align:center; font:700 17px/1 var(--mono); color:var(--ink)}
-  .glossPop .gpRm{display:block; width:100%; height:44px; margin-top:12px; text-align:center}
-  .gpRow{margin-bottom:10px}
-  .gpEn{font:400 12.5px/1.5 var(--mono); color:var(--ink2); overflow-wrap:anywhere; margin-bottom:4px}
-  .gpLinks{display:flex; gap:6px; flex-wrap:wrap; margin-top:6px}
-  .glossPop a.btn{text-decoration:none; display:inline-flex; align-items:center; font-size:12.5px; padding:6px 10px}
-  .dictBtns{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px}
-  .dRow{display:flex; align-items:center; gap:8px; padding:6px 6px 6px 12px; border-top:1px solid var(--rule)}
+  .gpW{display:flex; align-items:center; gap:calc(6px*var(--z)); margin-bottom:calc(12px*var(--z))}
+  .glossPop .gpW .btn{display:flex; align-items:center; justify-content:center; width:auto; min-width:calc(44px*var(--z)); height:calc(44px*var(--z)); padding:0 calc(10px*var(--z)); font-size:calc(20px*var(--z)); line-height:1}
+  .glossPop .gpW .gpRs{font-size:calc(13px*var(--z)); padding:0 calc(12px*var(--z))}
+  .gpWv{flex:1; min-width:3.2em; text-align:center; font:700 calc(17px*var(--z))/1 var(--mono); color:var(--ink)}
+  .glossPop .gpRm{display:block; width:100%; height:calc(44px*var(--z)); margin-top:calc(12px*var(--z)); text-align:center}
+  .gpRow{margin-bottom:calc(10px*var(--z))}
+  .gpEn{font:400 calc(12.5px*var(--z))/1.5 var(--mono); color:var(--ink2); overflow-wrap:anywhere; margin-bottom:calc(4px*var(--z))}
+  .gpLinks{display:flex; gap:calc(6px*var(--z)); flex-wrap:wrap; margin-top:calc(6px*var(--z))}
+  .glossPop a.btn{text-decoration:none; display:inline-flex; align-items:center; font-size:calc(12.5px*var(--z)); padding:calc(6px*var(--z)) calc(10px*var(--z))}
+  .dictBtns{display:flex; gap:calc(8px*var(--z)); flex-wrap:wrap; margin-bottom:calc(10px*var(--z))}
+  .dRow{display:flex; align-items:center; gap:calc(8px*var(--z)); padding:calc(6px*var(--z)) calc(6px*var(--z)) calc(6px*var(--z)) calc(12px*var(--z)); border-top:1px solid var(--rule)}
   .dRow:first-child{border-top:0}
-  .dRow .dEn{flex:1 1 38%; min-width:0; font:400 12.5px/1.5 var(--mono); color:var(--ink2); overflow-wrap:anywhere}
-  .dRow .fld{flex:1 1 52%; min-width:0; width:auto; padding:6px 9px}
+  .dRow .dEn{flex:1 1 38%; min-width:0; font:400 calc(12.5px*var(--z))/1.5 var(--mono); color:var(--ink2); overflow-wrap:anywhere}
+  .dRow .fld{flex:1 1 52%; min-width:0; width:auto; padding:calc(6px*var(--z)) calc(9px*var(--z))}
   .kinds.kindBar{display:none}
-  .menu .mh{font-size:12px; color:var(--ink3); padding:4px 10px 6px}
+  .menu .mh{font-size:calc(12px*var(--z)); color:var(--ink3); padding:calc(4px*var(--z)) calc(10px*var(--z)) calc(6px*var(--z))}
   .menu button.dng{color:var(--neg)}
-  #moreMenu,#rowMenu{min-width:230px; position:fixed}
-  #moreMenu button,#rowMenu button{min-height:44px; display:flex; align-items:center; gap:6px}
+  #moreMenu,#rowMenu{min-width:calc(230px*var(--z))}
+  #moreMenu,#rowMenu,#sceneMenu{position:fixed}
+  #moreMenu,#rowMenu,#expMenu{max-height:calc(100vh - 16px); max-height:calc(100dvh - 16px); overflow-y:auto}
+  #moreMenu button,#rowMenu button{min-height:calc(44px*var(--z)); display:flex; align-items:center; gap:calc(6px*var(--z))}
   #moreMenu .mck{width:1.2em; flex:none; color:var(--pos-dk); font-weight:700}
   .tgtbar .fx{color:var(--ink3)}
   /* 順番コピーのバー（組み立ての下端に固定） */
   /* 組み立ての3ブロックの開閉 */
-  .bfold{width:44px; height:44px; flex:none; margin:-9px -4px -9px -12px; border-radius:var(--r); color:var(--ink3); font-size:15px; line-height:1; display:grid; place-items:center}
+  .bfold{width:calc(44px*var(--z)); height:calc(44px*var(--z)); flex:none; margin:calc(-9px*var(--z)) calc(-4px*var(--z)) calc(-9px*var(--z)) calc(-12px*var(--z)); border-radius:var(--r); color:var(--ink3); font-size:calc(15px*var(--z)); line-height:1; display:grid; place-items:center}
   .bfold:hover{background:var(--wash); color:var(--ink)}
   .btitle[data-fold]{cursor:pointer}
-  .bsum{display:none; font-size:13px; color:var(--ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:-4px 0 8px}
+  .bsum{display:none; font-size:calc(13px*var(--z)); color:var(--ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:calc(-4px*var(--z)) 0 calc(8px*var(--z))}
   .blk.folded .bsum{display:block}
   .blk.folded>*:not(.bhead):not(.bsum){display:none}
-  .blk.folded>.bhead{margin-bottom:6px}
+  .blk.folded>.bhead{margin-bottom:calc(6px*var(--z))}
   .blk.folded>.bhead .wname{display:none}
-  .blk.folded{padding-bottom:4px; min-height:0}
+  .blk.folded{padding-bottom:calc(4px*var(--z)); min-height:0}
   /* 編集画面：見出し・本文（ここだけスクロール）・ボタン帯 */
   #mEdit .card,#mFe .card{display:flex; flex-direction:column; padding:0; overflow:hidden}
-  .edHead{display:flex; align-items:center; gap:8px; flex:none; padding:16px 20px 12px}
-  .edHead h3{margin:0; flex:1; min-width:0; font-size:17px}
+  .edHead{display:flex; align-items:center; gap:calc(8px*var(--z)); flex:none; padding:calc(16px*var(--z)) calc(20px*var(--z)) calc(12px*var(--z))}
+  .edHead h3{margin:0; flex:1; min-width:0; font-size:calc(17px*var(--z))}
   .edHead .edClose{display:none}
-  .edBody{flex:1; min-height:0; overflow-y:auto; padding:0 20px 4px; -webkit-overflow-scrolling:touch}
-  .edActs{display:flex; align-items:center; gap:8px; flex:none; justify-content:flex-end; padding:12px 20px 14px; margin:0; border-top:1px solid var(--rule); background:var(--sheet)}
+  .edBody{flex:1; min-height:0; overflow-y:auto; padding:0 calc(20px*var(--z)) calc(4px*var(--z)); -webkit-overflow-scrolling:touch}
+  .edActs{display:flex; align-items:center; gap:calc(8px*var(--z)); flex:none; justify-content:flex-end; padding:calc(12px*var(--z)) calc(20px*var(--z)) calc(14px*var(--z)); margin:0; border-top:1px solid var(--rule); background:var(--sheet)}
   .edActs #eMuse,.edActs #feMuse{margin-right:auto}
   /* フォルダのシーンをまとめて編集 */
-  .feViews{margin:0 0 10px}
-  .feTools{border:1px solid var(--rule); border-radius:var(--r); padding:8px 10px; margin-bottom:12px}
-  .feTools summary{cursor:pointer; font-size:13.5px; color:var(--ink2)}
-  .feRow{display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:8px}
+  .feViews{margin:0 0 calc(10px*var(--z))}
+  .feTools{border:1px solid var(--rule); border-radius:var(--r); padding:calc(8px*var(--z)) calc(10px*var(--z)); margin-bottom:calc(12px*var(--z))}
+  .feTools summary{cursor:pointer; font-size:calc(13.5px*var(--z)); color:var(--ink2)}
+  .feRow{display:flex; gap:calc(6px*var(--z)); flex-wrap:wrap; align-items:center; margin-top:calc(8px*var(--z))}
   .feRow .fld{flex:1 1 130px; min-width:0; width:auto}
-  .feScene{border:1px solid var(--rule); border-left:4px solid var(--sit); border-radius:var(--r); padding:4px 10px 8px; margin-bottom:10px}
-  .feScene.shut{padding-bottom:4px}
-  .feHead{display:flex; align-items:center; gap:8px; width:100%; min-height:36px; text-align:left; color:var(--ink)}
-  .feHead b{font-size:14.5px; overflow-wrap:anywhere}
-  .feHead .tg{width:16px; flex:none; color:var(--ink3); font-size:13px}
+  .feScene{border:1px solid var(--rule); border-left:4px solid var(--sit); border-radius:var(--r); padding:calc(4px*var(--z)) calc(10px*var(--z)) calc(8px*var(--z)); margin-bottom:calc(10px*var(--z))}
+  .feScene.shut{padding-bottom:calc(4px*var(--z))}
+  .feHead{display:flex; align-items:center; gap:calc(8px*var(--z)); width:100%; min-height:calc(36px*var(--z)); text-align:left; color:var(--ink)}
+  .feHead b{font-size:calc(14.5px*var(--z)); overflow-wrap:anywhere}
+  .feHead .tg{width:calc(16px*var(--z)); flex:none; color:var(--ink3); font-size:calc(13px*var(--z))}
   .feScene.shut>.feBody{display:none}
-  .feBody textarea.fld{min-height:64px}
+  .feBody textarea.fld{min-height:calc(64px*var(--z))}
   #feList.v-base .feS,#feList.v-base .feN{display:none}
   #feList.v-state .feN,#feList.v-state .feB,#feList.v-state .esL,#feList.v-state .esN{display:none}
   #feList.v-line .feN,#feList.v-line .feB,#feList.v-line .esS,#feList.v-line .esN,#feList.v-line .eslotSx,#feList.v-line [data-rm]{display:none}
   .eslotHead{margin-bottom:0}
-  .eslot:not(.shut) .eslotHead{margin-bottom:6px}
-  .eslotTog{display:flex; align-items:center; gap:8px; flex:1; min-width:0; min-height:32px; text-align:left; color:var(--ink)}
-  .eslotTog .tg{width:16px; flex:none; color:var(--ink3); font-size:13px; text-align:center}
-  .eslotTog .esum{flex:1; min-width:0; font-size:13px; color:var(--ink2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .eslot:not(.shut) .eslotHead{margin-bottom:calc(6px*var(--z))}
+  .eslotTog{display:flex; align-items:center; gap:calc(8px*var(--z)); flex:1; min-width:0; min-height:calc(32px*var(--z)); text-align:left; color:var(--ink)}
+  .eslotTog .tg{width:calc(16px*var(--z)); flex:none; color:var(--ink3); font-size:calc(13px*var(--z)); text-align:center}
+  .eslotTog .esum{flex:1; min-width:0; font-size:calc(13px*var(--z)); color:var(--ink2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
   .eslot:not(.shut) .esum{display:none}
   .eslot.shut .eslotSx{display:none}
   .eslot.shut>*:not(.eslotHead){display:none}
-  .eslotSx{display:flex; align-items:center; gap:8px}
+  .eslotSx{display:flex; align-items:center; gap:calc(8px*var(--z))}
   /* 取り込み：同じ名前の項目を上書き */
-  .owb{font-size:11px; padding:0 7px; border-radius:999px; background:var(--char-bg); color:#7A4A06; border:1px solid #EBC98E; line-height:17px; white-space:nowrap}
-  .impRow .owBtn{flex:none; min-height:36px}
+  .owb{font-size:calc(11px*var(--z)); padding:0 calc(7px*var(--z)); border-radius:999px; background:var(--char-bg); color:#7A4A06; border:1px solid #EBC98E; line-height:calc(17px*var(--z)); white-space:nowrap}
+  .impRow .owBtn{flex:none; min-height:calc(36px*var(--z))}
   /* バックアップの案内 */
-  .bkNote{align-items:center; gap:6px 12px; flex-wrap:wrap; flex:none; padding-top:7px; padding-bottom:7px}
+  .bkNote{align-items:center; gap:calc(6px*var(--z)) calc(12px*var(--z)); flex-wrap:wrap; flex:none; padding-top:calc(7px*var(--z)); padding-bottom:calc(7px*var(--z))}
   .bkNote .bkTx{flex:1 1 280px; min-width:0}
-  .bkNote .bkBtns{display:flex; gap:8px; margin-left:auto}
-  .bkNote .btn{min-height:36px}
+  .bkNote .bkBtns{display:flex; gap:calc(8px*var(--z)); margin-left:auto}
+  .bkNote .btn{min-height:calc(36px*var(--z))}
   #stNote.hi{background:var(--neg-bg); border-bottom-color:var(--neg-line); color:#7A1F33}
-  .stBox{margin:2px 0 14px; padding:10px 12px; border:1px solid var(--rule); border-radius:10px; background:var(--wash)}
-  .stHead{display:flex; align-items:baseline; gap:2px 10px; flex-wrap:wrap; margin-bottom:6px}
+  .stBox{margin:calc(2px*var(--z)) 0 calc(14px*var(--z)); padding:calc(10px*var(--z)) calc(12px*var(--z)); border:1px solid var(--rule); border-radius:10px; background:var(--wash)}
+  .stHead{display:flex; align-items:baseline; gap:calc(2px*var(--z)) calc(10px*var(--z)); flex-wrap:wrap; margin-bottom:calc(6px*var(--z))}
   .stHead b{white-space:nowrap}
-  .stHead span{font-variant-numeric:tabular-nums; color:var(--ink2); font-size:13px}
-  .stBar{height:10px; border-radius:6px; background:var(--wash2); overflow:hidden; margin-bottom:8px}
+  .stHead span{font-variant-numeric:tabular-nums; color:var(--ink2); font-size:calc(13px*var(--z))}
+  .stBar{height:calc(10px*var(--z)); border-radius:6px; background:var(--wash2); overflow:hidden; margin-bottom:calc(8px*var(--z))}
   .stBar i{display:block; height:100%; width:0; background:var(--pos); border-radius:6px}
   .stBar.mid i{background:var(--char)} .stBar.hi i{background:var(--neg)}
-  .stRow{display:flex; align-items:center; gap:8px; padding:4px 0; font-size:13.5px; border-top:1px solid var(--rule)}
+  .stRow{display:flex; align-items:center; gap:calc(8px*var(--z)); padding:calc(4px*var(--z)) 0; font-size:calc(13.5px*var(--z)); border-top:1px solid var(--rule)}
   .stRow:first-child{border-top:0}
   .stRow .sl{flex:1; min-width:0}
   .stRow .sn{color:var(--ink2); font-variant-numeric:tabular-nums; white-space:nowrap}
-  .seq{display:none; flex:none; background:var(--sheet); border-top:1px solid var(--rule); box-shadow:0 -4px 14px rgba(28,38,51,.08); padding:5px 12px 6px}
+  .seq{display:none; flex:none; background:var(--sheet); border-top:1px solid var(--rule); box-shadow:0 -4px 14px rgba(28,38,51,.08); padding:calc(5px*var(--z)) calc(12px*var(--z)) calc(6px*var(--z))}
   .seq.on{display:block}
-  .seqList{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; margin-bottom:4px}
+  .seqList{display:flex; gap:calc(6px*var(--z)); overflow-x:auto; scrollbar-width:none; margin-bottom:calc(4px*var(--z))}
   .seqList::-webkit-scrollbar{display:none}
-  .seqList button{flex:none; display:flex; align-items:center; gap:4px; padding:0 11px; min-height:26px; border:1px solid var(--rule2); border-radius:999px;
-                  background:var(--wash); font-size:13px; font-weight:500; color:var(--ink); white-space:nowrap}
-  .seqList button small{font-size:10.5px; color:var(--char); font-weight:400}
+  .seqList button{flex:none; display:flex; align-items:center; gap:calc(4px*var(--z)); padding:0 calc(11px*var(--z)); min-height:calc(26px*var(--z)); border:1px solid var(--rule2); border-radius:999px;
+                  background:var(--wash); font-size:calc(13px*var(--z)); font-weight:500; color:var(--ink); white-space:nowrap}
+  .seqList button small{font-size:calc(10.5px*var(--z)); color:var(--char); font-weight:400}
   .seqList button.done{opacity:.55; color:var(--ink3)}
   .seqList button i{font-style:normal; color:var(--sit); font-weight:700}
-  .seqAct{display:flex; gap:8px}
-  .seqAct .btn{height:44px; font-size:14.5px}
+  .seqAct{display:flex; gap:calc(8px*var(--z))}
+  .seqAct .btn{height:calc(44px*var(--z)); font-size:calc(14.5px*var(--z))}
   .seqAct .go{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis}
-  body:has(#v3.on .seq.on) .toast{bottom:88px}
+  body:has(#v3.on .seq.on) .toast{bottom:calc(88px*var(--z))}
 
   /* スマホ：タブを画面下に置いて親指で切り替える */
   @media (max-width:720px){
-    body{font-size:14.5px}
+    body{font-size:calc(14.5px*var(--z))}
     .bar{padding:10px 16px}
     .mtabs{order:3; border-bottom:0; border-top:1px solid var(--rule); padding:6px 8px calc(6px + env(safe-area-inset-bottom));
            box-shadow:0 -4px 16px rgba(28,38,51,.06)}
     .mtab{padding:9px 4px; font-size:13.5px; gap:5px}
     .main{order:2}
     .barR,#sort,#bSelAll{display:none}
-    .list{padding-bottom:88px}
-    .tools{flex-wrap:wrap; padding:10px 16px 8px}
-    .search{flex:1 1 0; order:1; min-height:44px}
-    .moreBtn{display:grid; place-items:center; order:1; flex:none; width:44px; height:44px; padding:0; font-size:20px; line-height:1}
+    .list{padding-bottom:calc(88px*var(--z))}
+    .tools{flex-wrap:wrap; padding:calc(10px*var(--z)) calc(16px*var(--z)) calc(8px*var(--z))}
+    .search{flex:1 1 0; order:1; min-height:calc(44px*var(--z))}
+    .moreBtn{display:grid; place-items:center; order:1; flex:none; width:calc(44px*var(--z)); height:calc(44px*var(--z)); padding:0; font-size:calc(20px*var(--z)); line-height:1}
     .kinds.kindBar{display:flex; order:2; flex:1 1 100%; min-width:0; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch}
     .kindBar::-webkit-scrollbar{display:none}
-    .kinds.kindBar .btn{flex:none; min-height:40px; padding:0 16px; font-size:14px}
+    .kinds.kindBar .btn{flex:none; min-height:calc(40px*var(--z)); padding:0 calc(16px*var(--z)); font-size:calc(14px*var(--z))}
     #bDelF{display:none}
-    .tgtbar{padding:4px 6px 4px 12px}
-    .tgtbar .btn{min-height:36px}
+    .tgtbar{padding:calc(4px*var(--z)) calc(6px*var(--z)) calc(4px*var(--z)) calc(12px*var(--z))}
+    .tgtbar .btn{min-height:calc(36px*var(--z))}
     .tgtbar .fx,.tgtbar .bl{display:none}
     .tgtbar .bs{display:inline}
     .rcat,.uses{display:none}
     .ract .ico[data-a="fav"],.ract .ico[data-a="edit"],.ract .ico[data-a="del"],.ract .ico[data-a="fup"],.ract .ico[data-a="fdn"]{display:none}
-    .ico.grip{width:44px; height:44px; font-size:20px}
-    .ico.rowMore{display:grid; width:44px; height:44px; font-size:20px; line-height:1}
+    .ico.grip{width:calc(44px*var(--z)); height:calc(44px*var(--z)); font-size:calc(20px*var(--z))}
+    .ico.rowMore{display:grid; width:calc(44px*var(--z)); height:calc(44px*var(--z)); font-size:calc(20px*var(--z)); line-height:1}
     .fab{display:grid; place-items:center; position:fixed; z-index:30; right:16px; bottom:calc(var(--tabh) + 16px + env(safe-area-inset-bottom));
          width:56px; height:56px; border-radius:50%; background:var(--pos); color:#fff; font-size:30px; line-height:1;
          box-shadow:0 6px 18px rgba(28,38,51,.3)}
@@ -500,56 +503,56 @@
     body:has(.modal.on) .fab,body:has(#glossPop.on) .fab{display:none}
     body:has(#v1.on) .toast{bottom:calc(var(--tabh) + 84px + env(safe-area-inset-bottom))}
     body:has(#glossPop.on) .toast{bottom:auto!important; top:calc(12px + env(safe-area-inset-top))} /* シートの中身に重ねない（組み立てタブの位置指定より優先） */
-    body:has(#v3.on .seq.on) .toast{bottom:calc(var(--tabh) + 88px + env(safe-area-inset-bottom))}
+    body:has(#v3.on .seq.on) .toast{bottom:calc(var(--tabh) + 88px*var(--z) + env(safe-area-inset-bottom))}
     .xbtn::before{content:""; position:absolute; left:-4px; right:-4px; top:-4px; bottom:-4px}
     .wbtn{display:none}
     .gpBack.on{display:block; position:fixed; inset:0; z-index:49; background:rgba(28,38,51,.25)}
     .glossPop{left:0!important; right:0; top:auto!important; bottom:0; width:auto; max-height:70vh; max-height:70dvh; overflow-y:auto;
-              border-radius:14px 14px 0 0; border-width:1px 0 0; padding:0 14px calc(14px + env(safe-area-inset-bottom));
+              border-radius:14px 14px 0 0; border-width:1px 0 0; padding:0 calc(14px*var(--z)) calc(calc(14px*var(--z)) + env(safe-area-inset-bottom));
               box-shadow:0 -8px 30px rgba(28,38,51,.2)}
-    .gpHead{position:sticky; top:0; z-index:1; background:var(--sheet); padding:10px 0 8px; margin-bottom:4px}
-    .glossPop .gpClose{display:block; flex:none; width:44px; height:44px; padding:0; font-size:12.5px; text-align:center}
-    .row{gap:10px; padding:10px 8px 10px 16px}
+    .gpHead{position:sticky; top:0; z-index:1; background:var(--sheet); padding:calc(10px*var(--z)) 0 calc(8px*var(--z)); margin-bottom:calc(4px*var(--z))}
+    .glossPop .gpClose{display:block; flex:none; width:calc(44px*var(--z)); height:calc(44px*var(--z)); padding:0; font-size:calc(12.5px*var(--z)); text-align:center}
+    .row{gap:calc(10px*var(--z)); padding:calc(10px*var(--z)) calc(8px*var(--z)) calc(10px*var(--z)) calc(16px*var(--z))}
     .ract{gap:0}
-    .ico{width:32px; height:32px}
-    .chip .cl{max-width:150px}
+    .ico{width:calc(32px*var(--z)); height:calc(32px*var(--z))}
+    .chip .cl{max-width:calc(150px*var(--z))}
     .dRow{flex-wrap:wrap}
     .dRow .dEn{flex:1 1 100%}
     .dRow .fld{flex:1 1 0}
     .toast{bottom:calc(var(--tabh) + 16px + env(safe-area-inset-bottom))}
     .fr{flex-direction:column; gap:0}
-    .card{padding:18px 16px 16px}
+    .card{padding:calc(18px*var(--z)) calc(16px*var(--z)) calc(16px*var(--z))}
     .impList{max-height:34vh}
-    .zone .zhead{flex-wrap:wrap; row-gap:6px}
+    .zone .zhead{flex-wrap:wrap; row-gap:calc(6px*var(--z))}
     .zone .zhead .zlab{flex:1 1 60%; min-width:60%}
-    .card.wide .acts{flex-wrap:wrap; gap:6px}
-    .card.wide .acts .btn{flex:1 1 auto; padding:8px 8px}
+    .card.wide .acts{flex-wrap:wrap; gap:calc(6px*var(--z))}
+    .card.wide .acts .btn{flex:1 1 auto; padding:calc(8px*var(--z)) calc(8px*var(--z))}
     .card.wide .acts .go{flex-basis:100%; order:-1}
     .impRow .ic{display:none}
-    .impRow{padding:7px 10px}
+    .impRow{padding:calc(7px*var(--z)) calc(10px*var(--z))}
     /* 編集画面：全画面のシート */
     #mEdit,#mFe{padding:0; background:none}
     #mEdit .card,#mFe .card{width:100%; height:100vh; height:100dvh; max-height:none; border-radius:0; box-shadow:none}
-    .edHead{padding:calc(6px + env(safe-area-inset-top)) 6px 6px 16px; border-bottom:1px solid var(--rule)}
-    .edHead .edClose{display:block; flex:none; min-width:44px; height:44px; padding:0 10px}
-    .edBody{padding:14px 16px 16px}
-    .edActs{padding:10px 16px calc(10px + env(safe-area-inset-bottom)); gap:8px}
-    .edActs .btn{min-height:44px}
+    .edHead{padding:calc(calc(6px*var(--z)) + env(safe-area-inset-top)) calc(6px*var(--z)) calc(6px*var(--z)) calc(16px*var(--z)); border-bottom:1px solid var(--rule)}
+    .edHead .edClose{display:block; flex:none; min-width:calc(44px*var(--z)); height:calc(44px*var(--z)); padding:0 calc(10px*var(--z))}
+    .edBody{padding:calc(14px*var(--z)) calc(16px*var(--z)) calc(16px*var(--z))}
+    .edActs{padding:calc(10px*var(--z)) calc(16px*var(--z)) calc(calc(10px*var(--z)) + env(safe-area-inset-bottom)); gap:calc(8px*var(--z))}
+    .edActs .btn{min-height:calc(44px*var(--z))}
     .edActs #eSave,.edActs #feSave{flex:1; min-width:0}
-    .feHead{min-height:44px}
-    .feViews .btn{min-height:40px; flex:1; padding:4px 4px}
-    .eslotTog{min-height:44px}
-    .eslot .ico{width:44px; height:44px; font-size:17px}
+    .feHead{min-height:calc(44px*var(--z))}
+    .feViews .btn{min-height:calc(40px*var(--z)); flex:1; padding:calc(4px*var(--z)) calc(4px*var(--z))}
+    .eslotTog{min-height:calc(44px*var(--z))}
+    .eslot .ico{width:calc(44px*var(--z)); height:calc(44px*var(--z)); font-size:calc(17px*var(--z))}
     .eslotHead{flex-wrap:wrap}
     body:has(#mEdit.on) .toast,body:has(#mFe.on) .toast{bottom:calc(88px + env(safe-area-inset-bottom))!important}
     .impRow{flex-wrap:wrap}
     .impRow .im{flex:1 1 calc(100% - 44px)}
-    .impRow .in{flex-wrap:wrap; row-gap:2px}
-    .impRow .owBtn{min-height:40px; margin:2px 0 4px 34px}
+    .impRow .in{flex-wrap:wrap; row-gap:calc(2px*var(--z))}
+    .impRow .owBtn{min-height:calc(40px*var(--z)); margin:calc(2px*var(--z)) 0 calc(4px*var(--z)) calc(34px*var(--z))}
   }
   /* PC：左に一覧、右に組み立てを常に並べる */
   @media (min-width:1100px){
-    body:has(.seq.on) .toast{bottom:88px}
+    body:has(.seq.on) .toast{bottom:calc(88px*var(--z))}
     .main{display:grid; grid-template-columns:minmax(0,1fr) minmax(460px,44%)}
     .main>.view{grid-row:1; grid-column:1; min-width:0}
     .main>#v3{display:flex; flex-direction:column; grid-column:2; border-left:1px solid var(--rule); background:#E8EDF4}
@@ -558,6 +561,37 @@
     .mtabs .mtab{flex:none; padding:8px 22px}
     .tgtbar [data-go]{display:none}
     .pane{max-width:none}
+  }
+  /* スマホ：押しやすい大きさにする。小さいボタンは見た目より広い範囲で反応させる */
+  @media (max-width:720px){
+    .mtab{min-height:44px; padding:0 4px}
+    .btn{min-height:calc(44px*var(--z))}
+    .btn.mini,.seg .btn{min-height:calc(36px*var(--z)); position:relative}
+    .btn.mini::after,.seg .btn::after{content:""; position:absolute; left:-2px; right:-2px; top:-4px; bottom:-4px}
+    .folderBar .btn.mini,.tgtbar .btn{min-height:calc(40px*var(--z))}
+    .kinds.kindBar .btn{min-height:calc(44px*var(--z))}
+    .acts2,.openBar,.folderBar,.bhead{row-gap:8px}
+    .seqList{gap:8px; padding:2px 0}
+    .seqList button{min-height:calc(36px*var(--z)); padding:0 calc(13px*var(--z))}
+    .chip{min-height:calc(36px*var(--z))}
+    .xbtn{width:calc(32px*var(--z)); height:calc(32px*var(--z)); font-size:calc(16px*var(--z))}
+    .xbtn::before{left:-2px; right:-6px; top:-5px; bottom:-5px}
+    .ico{width:calc(40px*var(--z)); height:calc(40px*var(--z))}
+    .chk{width:calc(22px*var(--z)); height:calc(22px*var(--z)); position:relative}
+    .chk::before{content:""; position:absolute; inset:-11px -8px -11px -11px}
+    .chk2 input,.f label input[type=checkbox]{width:calc(20px*var(--z)); height:calc(20px*var(--z)); flex:none; vertical-align:middle; accent-color:var(--pos)}
+  }
+  /* 表示サイズが「大」「特大」のスマホ：横に入りきらない並びを折り返す */
+  @media (max-width:720px){
+    .big .row.folder{flex-wrap:wrap; row-gap:8px}
+    .big .row.folder .ract{flex:1 1 100%; padding-left:calc(64px*var(--z))}
+    .big .edActs{flex-wrap:wrap}
+    .big .edActs .btn{flex:1 1 auto; padding-left:8px; padding-right:8px}
+    .big .edActs #eSave,.big .edActs #feSave{flex:1 1 100%; order:-1}
+  }
+  /* iPhone の Safari は、文字が16px未満の入力欄を押すと画面全体を自動で拡大する。それを防ぐ */
+  @media (max-width:720px),(pointer:coarse){
+    input.fld,select.fld,textarea.fld:not([readonly]){font-size:max(16px,calc(15px*var(--z)))!important}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -589,7 +623,7 @@
     </div>
     <div class="tools">
       <input class="fld search" id="q" placeholder="表示名・プロンプト・タグ・メモ・カテゴリを検索（スペース区切りで絞り込み）">
-      <select class="fld" id="sort" style="width:150px">
+      <select class="fld" id="sort" style="width:calc(150px*var(--z))">
         <option value="new">追加が新しい順</option>
         <option value="fav">お気に入り優先</option>
         <option value="uses">使用回数が多い順</option>
@@ -675,7 +709,7 @@
       </div>
       <div class="folderBar" id="folderBar"></div>
       <div id="sitZones"></div>
-      <div style="margin:-2px 0 8px">
+      <div style="margin:calc(-2px*var(--z)) 0 calc(8px*var(--z))">
         <input class="fld free" id="free" placeholder="ベースへの追記（ベースの末尾に足されます）" >
       </div>
       <label class="chk2"><input type="checkbox" id="noOutfit"> このシチュエーションではキャラの「服装」を使わない（全キャラ）</label>
@@ -752,14 +786,14 @@
   </div>
   <div id="gSit" style="display:none">
     <div class="f"><label>フォルダ（任意）</label><input class="fld" id="eFolder" list="folderList" placeholder="例：雨の帰り道"><datalist id="folderList"></datalist>
-      <div class="hint" style="margin-top:4px">連続したシーン（開始・継続・終了など）を同じフォルダ名にすると、一覧で1つのフォルダにまとまります。空欄なら今までどおり単独のシチュエーションです。</div></div>
+      <div class="hint" style="margin-top:calc(4px*var(--z))">連続したシーン（開始・継続・終了など）を同じフォルダ名にすると、一覧で1つのフォルダにまとまります。空欄なら今までどおり単独のシチュエーションです。</div></div>
     <div class="f"><label>ベース（ポジティブ）</label><textarea class="fld" id="eBase" placeholder="masterpiece, beach, sunset&#10;A quiet beach at sunset, warm rim light."></textarea></div>
     <div class="f"><label style="color:var(--neg)">ネガティブ</label><textarea class="fld" id="eNeg" placeholder="lowres, bad anatomy"></textarea></div>
     <div class="f"><label><input type="checkbox" id="eNoOutfit"> このシチュエーションではキャラの「服装」を使わない</label></div>
     <div class="f"><label>キャラ枠ごとの状態</label>
       <div id="eSlots"></div>
       <button type="button" class="btn mini" id="eAddSlot">＋枠を追加</button>
-      <div class="hint" style="margin-top:6px">キャラそのものではなく、このシチュエーションでのポーズ・状態・動作タグ（<code>source#hug</code> など）と表情を枠ごとに書きます。あとから枠にキャラを入れると、キャラの外見・服装に足されます。想定の性別は人数タグ（<code>2girls</code> など）に使い、キャラを入れたときはキャラの性別を優先します。セリフは組み立てに読み込んだときに各キャラ枠のセリフ欄に入ります（組み立てタブで書き換えても、ここに登録したセリフは変わりません）。</div>
+      <div class="hint" style="margin-top:calc(6px*var(--z))">キャラそのものではなく、このシチュエーションでのポーズ・状態・動作タグ（<code>source#hug</code> など）と表情を枠ごとに書きます。あとから枠にキャラを入れると、キャラの外見・服装に足されます。想定の性別は人数タグ（<code>2girls</code> など）に使い、キャラを入れたときはキャラの性別を優先します。セリフは組み立てに読み込んだときに各キャラ枠のセリフ欄に入ります（組み立てタブで書き換えても、ここに登録したセリフは変わりません）。</div>
     </div>
   </div>
   <div id="gChar" style="display:none">
@@ -768,7 +802,7 @@
     <div class="f"><label>外見</label><textarea class="fld" id="eLook" placeholder="silver hair, red eyes, long hair"></textarea></div>
     <div class="f"><label>服装</label><textarea class="fld" id="eOutfit" placeholder="school uniform"></textarea></div>
   </div>
-  <p class="hint" id="gHint" style="display:none;margin:-4px 0 11px">1行ごとに、カンマ区切りのタグか文章を書きます。文章は文末を「.」で終えてください。重みは <code>(tag:1.2)</code> で書けます。</p>
+  <p class="hint" id="gHint" style="display:none;margin:calc(-4px*var(--z)) 0 calc(11px*var(--z))">1行ごとに、カンマ区切りのタグか文章を書きます。文章は文末を「.」で終えてください。重みは <code>(tag:1.2)</code> で書けます。</p>
   <div class="f"><label>タグ（, 区切り・任意）</label><input class="fld" id="eTags" placeholder="自作, 女性"></div>
   <div class="f"><label>メモ（任意）</label><textarea class="fld noteArea" id="eNote" rows="5" placeholder="使い方や注意点など（改行できます）"></textarea></div>
   </div>
@@ -788,7 +822,7 @@
     <details class="feTools" id="feTools"><summary>全シーンをまとめて変える（置き換え・追加）</summary>
       <div class="feRow"><input class="fld" id="feFind" placeholder="探す文字" aria-label="探す文字" autocapitalize="off" autocorrect="off"><input class="fld" id="feTo" placeholder="置き換え後（空なら消す）" aria-label="置き換え後" autocapitalize="off" autocorrect="off"><button class="btn mini" id="feRep">置き換え</button></div>
       <div class="feRow"><select class="fld" id="feAddTo" aria-label="追加する欄"><option value="base">全シーンのベース</option><option value="neg">全シーンのネガティブ</option></select><input class="fld" id="feAddTx" placeholder="末尾に足すタグ" aria-label="足すタグ" autocapitalize="off" autocorrect="off"><button class="btn mini" id="feAdd">追加</button></div>
-      <div class="hint" style="margin-top:6px">置き換えは、いま表示している項目（上の切り替え）だけが対象です。表示名は変わりません。「すべて保存」を押すまで登録内容は変わりません。</div>
+      <div class="hint" style="margin-top:calc(6px*var(--z))">置き換えは、いま表示している項目（上の切り替え）だけが対象です。表示名は変わりません。「すべて保存」を押すまで登録内容は変わりません。</div>
     </details>
     <div id="feList"></div>
   </div>
@@ -834,7 +868,7 @@
   <div class="f"><label for="laLen">1人のセリフの長さ</label>
     <select class="fld" id="laLen"><option value="10">10文字くらいまで</option><option value="20">20文字くらいまで</option><option value="30">30文字くらいまで</option><option value="50">50文字くらいまで</option></select></div>
   <label class="chk2"><input type="checkbox" id="laCur"> 今のセリフも伝える（元の流れをふまえて書き直してもらうとき）</label>
-  <details class="feTools"><summary>コピーする文章を見る</summary><textarea class="fld" id="laPre" rows="10" readonly aria-label="コピーする文章" style="font-family:var(--sans);font-size:13px;margin-top:8px"></textarea></details>
+  <details class="feTools"><summary>コピーする文章を見る</summary><textarea class="fld" id="laPre" rows="10" readonly aria-label="コピーする文章" style="font-family:var(--sans);font-size:calc(13px*var(--z));margin-top:calc(8px*var(--z))"></textarea></details>
   <div class="acts">
     <button class="btn" data-close>キャンセル</button>
     <button class="btn go" id="laGo">依頼文をコピー</button>
@@ -880,7 +914,7 @@
     <span class="hint" id="impCount"></span>
   </div>
   <div class="impList" id="impList"></div>
-  <p class="note" style="margin:10px 0 0">「登録済み」は、いま登録されている項目（またはこのファイル内の前の項目）と同じ内容です。最初は選ばれていません。選んで追加すると重複して登録されます。「同じ名前あり」は、種別と名前が同じ項目がすでにある行です。初めは「上書きする」で、その項目の内容を置き換えます（お気に入り・使用回数は残り、直後なら元に戻せます）。「別件として追加」にすると、同じ名前の項目が2つになります。「全置換」は、選んだ項目だけでいまのデータを置き換えます（直後なら元に戻せます。設定画面からも復元できます）。</p>
+  <p class="note" style="margin:calc(10px*var(--z)) 0 0">「登録済み」は、いま登録されている項目（またはこのファイル内の前の項目）と同じ内容です。最初は選ばれていません。選んで追加すると重複して登録されます。「同じ名前あり」は、種別と名前が同じ項目がすでにある行です。初めは「上書きする」で、その項目の内容を置き換えます（お気に入り・使用回数は残り、直後なら元に戻せます）。「別件として追加」にすると、同じ名前の項目が2つになります。「全置換」は、選んだ項目だけでいまのデータを置き換えます（直後なら元に戻せます。設定画面からも復元できます）。</p>
   <div class="acts">
     <button class="btn" data-close>キャンセル</button>
     <button class="btn danger" id="impRep">選んだ項目で全置換</button>
@@ -891,7 +925,7 @@
 <div class="modal" id="mPaste"><div class="card wide">
   <h3>貼り付けて取り込む</h3>
   <p class="note">Muse の返答（JSON）を貼り付けてください。前後の説明文や <code>```json</code> の囲みが付いていても読み取れます。</p>
-  <textarea class="fld" id="pasteTx" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Muse の返答（JSON）" style="height:40vh;min-height:140px;font-family:var(--mono);font-size:13px;resize:vertical"></textarea>
+  <textarea class="fld" id="pasteTx" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Muse の返答（JSON）" style="height:40vh;min-height:calc(140px*var(--z));font-family:var(--mono);font-size:calc(13px*var(--z));resize:vertical"></textarea>
   <div class="acts">
     <button class="btn" id="pasteClip" style="display:none;margin-right:auto">クリップボードから貼り付け</button>
     <button class="btn" data-close>キャンセル</button>
@@ -901,6 +935,9 @@
 
 <div class="modal" id="mSet"><div class="card">
   <h3>設定</h3>
+  <div class="f"><label id="sSizeL">表示サイズ</label>
+    <div class="kinds" id="sSize" role="group" aria-labelledby="sSizeL"><button class="btn" data-z="1">標準</button><button class="btn" data-z="1.15">大</button><button class="btn" data-z="1.3">特大</button></div>
+    <div class="hint" style="margin-top:6px">文字とボタンの大きさを変えます。タブの大きさは変わりません。この端末だけの設定です。</div></div>
   <h4>出力</h4>
   <div class="f"><label>NovelAI の重みの書式</label><select class="fld" id="sFmt">
     <option value="nai4">1.20::word:: — 数値指定（V4以降）</option>
@@ -915,7 +952,7 @@
       <option value=",\n">,+改行</option></select></div>
   </div>
   <div class="f"><label>コピーして開く先（1行に「名前 | URL」）</label>
-    <textarea class="fld" id="sLinks" rows="3" style="font-family:var(--mono);font-size:13px;min-height:72px"></textarea>
+    <textarea class="fld" id="sLinks" rows="3" style="font-family:var(--mono);font-size:calc(13px*var(--z));min-height:calc(72px*var(--z))"></textarea>
     <div class="hint">組み立てタブの出力欄に「コピーして〇〇を開く」ボタンが並びます。押すと、すべての出力を見出し付きでまとめてコピーしてから、そのURLを開きます。スマホでは、アプリがユニバーサルリンクに対応していればアプリが開きます（アプリが受け付けるページのURLにしてください。Muse は <code>https://muse.ai/chat</code>）。どうしてもアプリが開かない場合は、iPhone の「ショートカット」で「アプリを開く」ショートカットを作り、<code>shortcuts://run-shortcut?name=ショートカット名</code> を登録すると確実に開けます。</div></div>
   <div class="f"><label>PixAI でのベースとキャラのつなぎ方</label><select class="fld" id="sPxJoin">
     <option value="comma">区切り文字でつなぐ（タグ向け）</option>
@@ -942,7 +979,7 @@
   </div>
   <div class="f"><label for="dPaste">訳を貼り付けて取り込む</label>
     <textarea class="fld" id="dPaste" rows="3" placeholder='{"silver hair":"銀髪"} や、1行に1つの「silver hair = 銀髪」'></textarea>
-    <div class="acts" style="margin-top:8px"><button class="btn mini" id="dPasteGo">取り込む</button></div>
+    <div class="acts" style="margin-top:calc(8px*var(--z))"><button class="btn mini" id="dPasteGo">取り込む</button></div>
     <div class="hint">すでにある訳は上書きされます。辞書ファイルは .json / .csv / .tsv / .txt を読めます（すでにある訳は残します）。</div></div>
 
   <hr class="sep">
@@ -956,12 +993,12 @@
     <div id="stRows"></div>
     <div class="hint" id="stHint"></div>
   </div>
-  <div id="migBox" style="display:none;margin-bottom:10px">
-    <p class="note" id="migInfo" style="margin-bottom:6px"></p>
+  <div id="migBox" style="display:none;margin-bottom:calc(10px*var(--z))">
+    <p class="note" id="migInfo" style="margin-bottom:calc(6px*var(--z))"></p>
     <button class="btn mini" id="migSave">移行前のデータをJSONで保存</button>
   </div>
-  <div id="bakBox" style="display:none;margin-bottom:10px">
-    <p class="note" id="bakInfo" style="margin-bottom:6px"></p>
+  <div id="bakBox" style="display:none;margin-bottom:calc(10px*var(--z))">
+    <p class="note" id="bakInfo" style="margin-bottom:calc(6px*var(--z))"></p>
     <button class="btn mini" id="bakRestore">全置換する前の状態に戻す</button>
     <button class="btn mini" id="bakSave">そのバックアップをJSONで保存</button>
   </div>
@@ -1060,6 +1097,19 @@ var LS=(function(){
   try{var k="__plib_test";localStorage.setItem(k,"1");localStorage.removeItem(k);return localStorage}
   catch(e){return null}
 })();
+/* 表示サイズ：端末ごとの設定なので、登録内容やバックアップには入れない */
+var K_SIZE="plib.size.v1",SIZES=["1","1.15","1.3"],uiSize="1";
+function setSize(z){
+  uiSize=SIZES.indexOf(z)<0?"1":z;
+  document.documentElement.style.setProperty("--z",uiSize);
+  document.documentElement.classList.toggle("big",uiSize!=="1");
+}
+try{setSize(LS&&LS.getItem(K_SIZE))}catch(e){}
+function drawSize(){
+  document.querySelectorAll("#sSize .btn").forEach(function(b){
+    var on=b.dataset.z===uiSize;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");
+  });
+}
 var MODE=(window.storage&&window.storage.get)?"claude":(LS?"local":"memory");
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist()}catch(e){}}
 var failAt=0;
@@ -2078,7 +2128,7 @@ function zoneHTML(k,label,arr,empty){
     '<button class="btn mini danger" data-clr="'+k+'">消去</button></div>'+
     (k==="outfit"?'<label class="chk2 ofUse"><input type="checkbox" data-ofuse="1"'+(ofOff?"":" checked")+'> キャラ'+(S.comp.slot+1)+'の服装を出力に使う</label>':'')+
     '<div class="chips" data-k="'+k+'">'+(arr.length?arr.map(function(c){return chipHTML(c,k)}).join(""):
-      '<span class="hint" style="padding:6px">'+esc(empty)+'</span>')+'</div></div>';
+      '<span class="hint" style="padding:calc(6px*var(--z))">'+esc(empty)+'</span>')+'</div></div>';
 }
 // 出力欄の下の訳（textarea の中身は変えない）。訳が1つもなければ出さない
 function outGloss(b){
@@ -2101,7 +2151,7 @@ function updateOut(){
       '<button class="btn mini" data-cp="'+i+'">コピー</button></div>'+
       '<textarea class="out'+(b.sm?" sm":"")+'" readonly>'+esc(b.a.out)+'</textarea>'+outGloss(b)+'</div>';
   }).join("")+(o.svc==="pixai"&&n>1?
-    '<p class="hint" style="margin:0 0 8px">PixAI では全キャラのタグが1本にまとまるため、どのタグがどのキャラに効くかは指定できません。</p>':"");
+    '<p class="hint" style="margin:0 0 calc(8px*var(--z))">PixAI では全キャラのタグが1本にまとまるため、どのタグがどのキャラに効くかは指定できません。</p>':"");
   var wd=workDirty();
   $("#wDirty").style.display=wd?"":"none";
   renderSeq();
@@ -2162,7 +2212,7 @@ function lineHTML(i){
   return '<div class="lineBox"><div class="zhead"><span class="zlab">キャラ'+(i+1)+'のセリフ</span>'+
     '<span class="hint">ここでの書き換えは保存されません</span><span class="grow"></span><span class="hint" id="lineCnt">'+esc(lineCount(i))+'</span></div>'+
     '<textarea class="fld line" data-line="'+i+'" rows="2" placeholder="吹き出しに出すセリフ（例：おはよう！）">'+esc(S.comp.lines[i]||"")+'</textarea>'+
-    '<label class="chk2" style="margin:6px 0 4px"><input type="checkbox" data-bubble="'+i+'"'+(bubbleOf(i)?" checked":"")+'> 吹き出しにする（<code>speech bubble</code> を付ける）</label>'+
+    '<label class="chk2" style="margin:calc(6px*var(--z)) 0 calc(4px*var(--z))"><input type="checkbox" data-bubble="'+i+'"'+(bubbleOf(i)?" checked":"")+'> 吹き出しにする（<code>speech bubble</code> を付ける）</label>'+
     '<div class="hint">キャラ欄の最後に '+(S.comp.svc==="nai"?'<code>Text: セリフ</code>':'<code>"セリフ"</code>')+' として入ります。</div></div>';
 }
 function renderComp(){
@@ -2204,9 +2254,9 @@ function renderComp(){
       '<span class="wname'+(ch?"":" none")+'" style="flex:1">'+(ch?esc(ch.name):"（未選択：一覧でキャラをクリック）")+
         slotNote(i,ch)+'</span>'+
       (charDirty(ch)?'<span class="dirty">未保存の変更</span>':'')+
-      (i>0?'<button class="ico" data-up="'+i+'" title="前の枠と入れ替え">↑</button>':'<span style="width:26px;flex:none"></span>')+
+      (i>0?'<button class="ico" data-up="'+i+'" title="前の枠と入れ替え">↑</button>':'<span style="width:calc(26px*var(--z));flex:none"></span>')+
       '<button class="ico" data-rmslot="'+i+'" title="この枠を外す（登録したキャラは消えません）">×</button></div>';
-  }).join(""):'<div class="hint" style="padding:2px 2px 10px">キャラはまだ入っていません。一覧でキャラをクリックするか、「＋キャラ枠」で枠を作ってください。</div>';
+  }).join(""):'<div class="hint" style="padding:calc(2px*var(--z)) calc(2px*var(--z)) calc(10px*var(--z))">キャラはまだ入っていません。一覧でキャラをクリックするか、「＋キャラ枠」で枠を作ってください。</div>';
   $("#cedit").style.display=n?"":"none";
   if(n){
     var csrc=c&&byId(c.from);
@@ -2464,7 +2514,7 @@ function renderImp(){
       (r.kind==="sit"&&r.folder?' <span class="hint">フォルダ「'+esc(r.folder)+'」</span>':'')+'</span>'+
       '<span class="it">'+esc(r.text)+'</span></span><span class="ic">'+esc(r.cat)+'</span>'+
       (p.ow[i]?'<button type="button" class="btn mini owBtn" data-ow="'+i+'">'+(p.owOn[i]?"上書きする":"別件として追加")+'</button>':'')+'</label>';
-  }).join(""):'<div class="empty" style="padding:28px 12px">条件に合う項目がありません。</div>';
+  }).join(""):'<div class="empty" style="padding:calc(28px*var(--z)) calc(12px*var(--z))">条件に合う項目がありません。</div>';
   updateImpCount();
 }
 function owCount(p){var n=0;p.rows.forEach(function(r,i){if(p.sel[i]&&p.ow[i]&&p.owOn[i])n++});return n}
@@ -3118,11 +3168,7 @@ function openSceneMenu(btn){
   m.innerHTML='<div class="mh">フォルダ「'+esc(src.folder)+'」のシーン（キャラはそのまま・セリフは切り替え先の登録内容になります）</div>'+
     mem.map(function(p,i){return '<button data-scene="'+esc(p.id)+'"'+(p===src?' class="cur"':'')+'>'+(i+1)+'. '+esc(p.name)+(p===src?'（表示中）':'')+'</button>'}).join("")+
     '<hr><button data-dupscene="1">＋ 今のシーンを複製して、このフォルダに追加</button>';
-  var r=btn.getBoundingClientRect();
-  m.style.top=(r.bottom+window.scrollY+6)+"px";
-  m.style.left=Math.max(8,Math.min(r.right-m.offsetWidth,window.innerWidth-m.offsetWidth-8))+"px";
-  m.classList.add("on");
-  var rr=m.getBoundingClientRect();m.style.left=Math.max(8,Math.min(r.right-rr.width,window.innerWidth-rr.width-8))+"px";
+  placeMenu(m,btn.getBoundingClientRect());
 }
 $("#folderBar").addEventListener("click",function(e){
   if(e.target.closest("#fEditAll")){var sp=byId(W().from);if(sp&&sp.folder)openFolderEdit(sp.folder,sp.id);return}
@@ -3796,7 +3842,7 @@ function eSlotHTML(r,i,open){
     '<textarea class="fld esS" data-fc rows="2" placeholder="表情（例：smile, blush）">'+esc(r.face||"")+'</textarea>'+
     '<div class="eslotLine esL"><span class="hint">セリフ</span><label class="chk2" style="margin:0"><input type="checkbox" data-bb'+(r.bubble!==false?" checked":"")+'> 吹き出しにする</label></div>'+
     '<textarea class="fld line esL" data-ln rows="2" placeholder="セリフ（例：おはよう！）">'+esc(r.line||"")+'</textarea>'+
-    '<label class="chk2 esN" style="margin:8px 0 0"><input type="checkbox" data-no'+(r.noOf?" checked":"")+'> この枠のキャラの「服装」を使わない</label></div>';
+    '<label class="chk2 esN" style="margin:calc(8px*var(--z)) 0 0"><input type="checkbox" data-no'+(r.noOf?" checked":"")+'> この枠のキャラの「服装」を使わない</label></div>';
 }
 // 閉じた枠も、要素は消さずに隠しているだけなので、値はそのまま読める
 function readESlot(el){
@@ -4306,7 +4352,8 @@ function closeMenus(){["#expMenu","#moreMenu","#rowMenu"].forEach(function(i){$(
 function placeMenu(m,r){
   m.classList.add("on");
   var rr=m.getBoundingClientRect(),top=r.bottom+6;
-  if(top+rr.height>window.innerHeight-8)top=Math.max(8,r.top-rr.height-6);
+  if(top+rr.height>window.innerHeight-8)top=r.top-rr.height-6;
+  top=Math.max(8,Math.min(top,window.innerHeight-rr.height-8)); // 上にも下にも入らないときは、画面内に収まる位置に出す
   m.style.top=top+"px";m.style.left=Math.max(8,Math.min(r.right-rr.width,window.innerWidth-rr.width-8))+"px";
 }
 /* スマホ：一覧の「⋯」メニュー（PC の上のボタン・並べ替え・すべて選択と同じ処理を呼ぶ） */
@@ -4367,7 +4414,7 @@ function renderCatMgr(){
   $("#catMgr").innerHTML=allCats().map(function(x){
     return '<div class="cm"><span class="cmn">'+esc(x)+'</span><span class="n">'+(c[x]||0)+' 件</span>'+
       '<button class="ico" data-cr="'+esc(x)+'" title="名前を変更">✎</button>'+
-      (x===OTHER?'<span style="width:26px"></span>':'<button class="ico" data-cd="'+esc(x)+'" title="削除">×</button>')+'</div>';
+      (x===OTHER?'<span style="width:calc(26px*var(--z))"></span>':'<button class="ico" data-cd="'+esc(x)+'" title="削除">×</button>')+'</div>';
   }).join("")||'<span class="hint">カテゴリはありません</span>';
 }
 function renameCat(old){
@@ -4509,8 +4556,13 @@ $("#bSet").addEventListener("click",function(){
   $("#sAuto").checked=S.cfg.auto;$("#sPxJoin").value=S.cfg.pxJoin;$("#sLinks").value=linksText();
   $("#sStep").value=String(S.cfg.step);
   $("#sFmt").value=S.cfg.naiFmt;$("#sSep").value=(S.cfg.sep===",\n")?",\\n":S.cfg.sep;
-  renderCatMgr();renderBak();renderBkInfo();renderLibInfo();renderDictInfo();renderStorage();
+  renderCatMgr();renderBak();renderBkInfo();renderLibInfo();renderDictInfo();renderStorage();drawSize();
   $("#mSet").classList.add("on");
+});
+$("#sSize").addEventListener("click",function(e){
+  var b=e.target.closest(".btn");if(!b)return;
+  setSize(b.dataset.z);drawSize();
+  try{if(LS)LS.setItem(K_SIZE,uiSize)}catch(x){saveFail()}
 });
 $("#sDup").addEventListener("change",function(){S.cfg.dup=this.checked;save()});
 $("#sDedup").addEventListener("change",function(){S.cfg.dedup=this.checked;updateOut();save()});
@@ -4557,8 +4609,8 @@ function renderDict(){
       '<input class="fld" data-dk="'+esc(k)+'" value="'+esc(ja)+'" maxlength="'+GLOSS_LEN+'" placeholder="日本語の訳" aria-label="'+esc(k)+' の日本語の訳">'+
       '<button class="ico" data-dd="'+esc(k)+'" title="訳を削除" aria-label="'+esc(k)+' の訳を削除">×</button></div>';
   });
-  if(total>n)h+='<div class="hint" style="padding:10px 12px;border-top:1px solid var(--rule)">'+total+' 件中 '+n+' 件を表示しています。検索で絞り込んでください。</div>';
-  $("#dictList").innerHTML=h||'<div class="empty" style="padding:28px 12px">条件に合うタグがありません。</div>';
+  if(total>n)h+='<div class="hint" style="padding:calc(10px*var(--z)) calc(12px*var(--z));border-top:1px solid var(--rule)">'+total+' 件中 '+n+' 件を表示しています。検索で絞り込んでください。</div>';
+  $("#dictList").innerHTML=h||'<div class="empty" style="padding:calc(28px*var(--z)) calc(12px*var(--z))">条件に合うタグがありません。</div>';
   $("#dictCount").textContent="登録 "+dictCount()+" 件 ／ 未訳のタグ "+untransTags().length+" 個";
 }
 function openDict(){
