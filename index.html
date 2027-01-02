@@ -47,11 +47,11 @@
   /* ボタン・入力 */
   .btn{
     border:1px solid var(--rule2); border-radius:var(--r); padding:calc(7px*var(--z)) calc(13px*var(--z));
-    color:var(--ink2); background:var(--sheet); font-size:calc(13.5px*var(--z)); font-weight:500; white-space:nowrap;
+    color:var(--ink2); background:var(--sheet); font-size:calc(13px*var(--z)); font-weight:500; white-space:nowrap;
   }
   .btn:hover:not(:disabled){background:var(--wash); color:var(--ink); border-color:#AFBCCB}
   .btn.on{border-color:var(--pos); color:var(--pos-dk); background:var(--pos-bg)}
-  .btn.mini{padding:calc(4px*var(--z)) calc(10px*var(--z)); font-size:calc(12.5px*var(--z))}
+  .btn.mini{padding:calc(4px*var(--z)) calc(10px*var(--z)); font-size:calc(13px*var(--z))}
   .btn.go{background:var(--pos); border-color:var(--pos); color:#fff}
   .btn.go:hover:not(:disabled){background:var(--pos-dk); border-color:var(--pos-dk); color:#fff}
   .btn.danger{color:var(--neg); border-color:var(--neg-line)}
@@ -70,7 +70,7 @@
   .bar{display:flex; align-items:center; gap:10px; padding:12px 18px; flex:none;
        background:var(--sheet); border-bottom:1px solid var(--rule)}
   .brand{font-weight:700; font-size:16px; letter-spacing:.02em; white-space:nowrap}
-  .stat{color:var(--ink3); font-size:calc(12.5px*var(--z)); white-space:nowrap; flex:none}
+  .stat{color:var(--ink3); font-size:calc(13px*var(--z)); white-space:nowrap; flex:none}
   .grow{flex:1}
   .warn{display:none; background:#FFF4DC; border-bottom:1px solid #EBCB85; color:#6B4A00;
         padding:calc(9px*var(--z)) calc(16px*var(--z)); font-size:calc(13px*var(--z)); line-height:1.6}
@@ -120,14 +120,14 @@
   .row.pos{--k:var(--pos)} .row.neg{--k:var(--neg)} .row.face{--k:var(--face)} .row.sit{--k:var(--sit)} .row.char{--k:var(--char)}
   .row.sel{background:var(--pos-bg)}
   .rmain{min-width:0; flex:1}
-  .rname{font-size:calc(14.5px*var(--z)); font-weight:500; margin-bottom:calc(2px*var(--z)); display:flex; align-items:center; gap:calc(7px*var(--z)); min-width:0}
+  .rname{font-size:calc(15px*var(--z)); font-weight:500; margin-bottom:calc(2px*var(--z)); display:flex; align-items:center; gap:calc(7px*var(--z)); min-width:0}
   .rgloss{font-size:calc(13px*var(--z)); color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-  .rtext{font-family:var(--mono); font-size:calc(12.5px*var(--z)); color:var(--ink2); overflow:hidden;
+  .rtext{font-family:var(--mono); font-size:calc(13px*var(--z)); color:var(--ink2); overflow:hidden;
          text-overflow:ellipsis; white-space:nowrap}
-  .rcat{font-size:calc(12px*var(--z)); color:var(--ink3); white-space:nowrap; max-width:9em; overflow:hidden; text-overflow:ellipsis}
+  .rcat{font-size:calc(13px*var(--z)); color:var(--ink3); white-space:nowrap; max-width:9em; overflow:hidden; text-overflow:ellipsis}
   .ract{display:flex; gap:calc(2px*var(--z))}
   .chk{width:calc(19px*var(--z));height:calc(19px*var(--z));padding:0;flex:none;border:1.5px solid var(--rule2);border-radius:5px;background:var(--sheet);
-       display:grid;place-items:center;color:transparent;font-size:calc(12px*var(--z));line-height:1}
+       display:grid;place-items:center;color:transparent;font-size:calc(13px*var(--z));line-height:1}
   .chk:hover{border-color:var(--ink3)}
   .chk.on{background:var(--pos);border-color:var(--pos);color:#fff}
   .ico{width:calc(30px*var(--z));height:calc(30px*var(--z));border-radius:7px;color:var(--ink3);display:grid;place-items:center;font-size:calc(15px*var(--z));flex:none}
@@ -135,37 +135,37 @@
   .rowMore,.moreBtn,.kindBar,.fab,.gpBack,.bs{display:none}
   .star{color:#B7C1CF; font-size:calc(15px*var(--z))}
   .star.on{color:var(--fav)}
-  .uses{font-size:calc(12px*var(--z)); color:var(--ink3); font-variant-numeric:tabular-nums; min-width:calc(22px*var(--z)); text-align:right}
+  .uses{font-size:calc(13px*var(--z)); color:var(--ink3); font-variant-numeric:tabular-nums; min-width:calc(22px*var(--z)); text-align:right}
   .fdPick{display:flex; gap:calc(8px*var(--z)); flex-wrap:wrap; max-height:34vh; overflow-y:auto}
   .fdPick .btn{max-width:100%; white-space:normal; text-align:left; overflow-wrap:anywhere}
   .emptyActs{display:flex; gap:calc(8px*var(--z)); justify-content:center; flex-wrap:wrap; margin-top:calc(14px*var(--z))}
-  .empty{color:var(--ink3); text-align:center; padding:calc(56px*var(--z)) calc(20px*var(--z)); font-size:calc(14px*var(--z)); line-height:2}
+  .empty{color:var(--ink3); text-align:center; padding:calc(56px*var(--z)) calc(20px*var(--z)); font-size:calc(15px*var(--z)); line-height:2}
   .kb{font-size:calc(11px*var(--z)); font-weight:700; padding:0 calc(7px*var(--z)); border-radius:5px; line-height:calc(19px*var(--z)); flex:none; color:#fff}
   .kb.sit{background:var(--sit)} .kb.char{background:var(--char)} .kb.face{background:var(--face)}
-  .nlb{font-size:calc(10.5px*var(--z)); padding:0 calc(6px*var(--z)); border-radius:5px; border:1px solid var(--rule2); color:var(--ink2);
+  .nlb{font-size:calc(11px*var(--z)); padding:0 calc(6px*var(--z)); border-radius:5px; border:1px solid var(--rule2); color:var(--ink2);
        line-height:calc(16px*var(--z)); flex:none; background:var(--sheet)}
 
   /* 絞り込み */
   .pane{flex:1; min-height:0; overflow-y:auto; width:100%; max-width:760px; margin:0 auto; padding:calc(18px*var(--z)) calc(16px*var(--z)) calc(24px*var(--z))}
   .paneFoot{flex:none; display:flex; gap:calc(8px*var(--z)); padding:calc(10px*var(--z)) calc(16px*var(--z)); border-top:1px solid var(--rule); background:var(--sheet)}
-  .paneFoot .btn{padding:calc(11px*var(--z)) calc(16px*var(--z)); font-size:calc(14.5px*var(--z))}
+  .paneFoot .btn{padding:calc(11px*var(--z)) calc(16px*var(--z)); font-size:calc(15px*var(--z))}
   .paneFoot .go{flex:1}
-  .sect{color:var(--ink); font-size:calc(14px*var(--z)); font-weight:700; margin:calc(2px*var(--z)) calc(2px*var(--z)) calc(10px*var(--z)); display:flex; align-items:center; gap:calc(8px*var(--z))}
+  .sect{color:var(--ink); font-size:calc(15px*var(--z)); font-weight:700; margin:calc(2px*var(--z)) calc(2px*var(--z)) calc(10px*var(--z)); display:flex; align-items:center; gap:calc(8px*var(--z))}
   .sect .hint{font-weight:400}
   .sect.sp{margin-top:calc(22px*var(--z))}
   .kinds{display:flex; gap:calc(6px*var(--z))}
-  .kinds .btn{flex:1; padding:calc(10px*var(--z)) calc(4px*var(--z)); font-size:calc(14px*var(--z))}
+  .kinds .btn{flex:1; padding:calc(10px*var(--z)) calc(4px*var(--z)); font-size:calc(15px*var(--z))}
   .kinds .btn[data-kind="pos"].on,.kinds .btn[data-kb="pos"].on{border-color:var(--pos); color:var(--pos-dk); background:var(--pos-bg)}
   .kinds .btn[data-kind="neg"].on,.kinds .btn[data-kb="neg"].on{border-color:var(--neg); color:var(--neg); background:var(--neg-bg)}
   .kinds .btn[data-kind="sit"].on,.kinds .btn[data-kb="sit"].on{border-color:var(--sit); color:var(--sit); background:var(--sit-bg)}
   .kinds .btn[data-kind="face"].on,.kinds .btn[data-kb="face"].on{border-color:var(--face); color:var(--face); background:var(--face-bg)}
   .kinds .btn[data-kind="char"].on,.kinds .btn[data-kb="char"].on{border-color:var(--char); color:var(--char); background:var(--char-bg)}
   .seg{display:flex; gap:0; margin-left:auto}
-  .seg .btn{border-radius:0; padding:calc(4px*var(--z)) calc(11px*var(--z)); font-size:calc(12.5px*var(--z))}
+  .seg .btn{border-radius:0; padding:calc(4px*var(--z)) calc(11px*var(--z)); font-size:calc(13px*var(--z))}
   .seg .btn:first-child{border-radius:var(--r) 0 0 var(--r)}
   .seg .btn:last-child{border-radius:0 var(--r) var(--r) 0; margin-left:calc(-1px*var(--z))}
   #cats{background:var(--sheet); border:1px solid var(--rule); border-radius:12px; overflow:hidden}
-  .nav{width:100%; text-align:left; padding:calc(11px*var(--z)) calc(14px*var(--z)); color:var(--ink); font-size:calc(14.5px*var(--z));
+  .nav{width:100%; text-align:left; padding:calc(11px*var(--z)) calc(14px*var(--z)); color:var(--ink); font-size:calc(15px*var(--z));
        display:flex; gap:calc(10px*var(--z)); align-items:center; border-top:1px solid var(--rule)}
   .nav:first-child{border-top:0}
   .nav:hover{background:var(--wash)}
@@ -173,7 +173,7 @@
   .nav .ck{width:calc(18px*var(--z)); height:calc(18px*var(--z)); border:1.5px solid var(--rule2); border-radius:5px; flex:none;
            display:grid; place-items:center; font-size:calc(11px*var(--z)); color:transparent; background:var(--sheet)}
   .nav.on .ck{background:var(--pos); border-color:var(--pos); color:#fff}
-  .nav .n{margin-left:auto; color:var(--ink3); font-size:calc(12.5px*var(--z)); font-variant-numeric:tabular-nums}
+  .nav .n{margin-left:auto; color:var(--ink3); font-size:calc(13px*var(--z)); font-variant-numeric:tabular-nums}
   .tagwrap{display:flex; flex-wrap:wrap; gap:calc(6px*var(--z)); padding:0 calc(2px*var(--z))}
   .tag{border:1px solid var(--rule2); border-radius:999px; padding:calc(5px*var(--z)) calc(14px*var(--z)); font-size:calc(13px*var(--z)); color:var(--ink2); background:var(--sheet)}
   .tag:hover{border-color:#AFBCCB; color:var(--ink)}
@@ -182,16 +182,16 @@
   /* 組み立て */
   .dockbody{overflow-y:auto; padding:calc(14px*var(--z)) calc(16px*var(--z)) calc(20px*var(--z))}
   .compTop{display:flex; align-items:center; gap:calc(8px*var(--z)); flex-wrap:wrap; margin-bottom:calc(6px*var(--z))}
-  .compTop .btitle{font-size:calc(14px*var(--z))}
+  .compTop .btitle{font-size:calc(15px*var(--z))}
   .blk{background:var(--sheet); border:1px solid var(--rule); border-top:4px solid var(--k,var(--ink));
        border-radius:12px; padding:calc(12px*var(--z)) calc(14px*var(--z)) calc(6px*var(--z)); margin-top:calc(12px*var(--z))}
   .blk.sit{--k:var(--sit)} .blk.char{--k:var(--char)} .blk.out{--k:var(--ink)}
   .bhead{display:flex; align-items:center; gap:calc(6px*var(--z)); margin-bottom:calc(10px*var(--z)); flex-wrap:wrap}
   .btitle{font-size:calc(15px*var(--z)); font-weight:700; white-space:nowrap; color:var(--k,var(--ink))}
   .bhead select.fld{flex:1; min-width:calc(120px*var(--z)); width:auto}
-  .wname{font-size:calc(14.5px*var(--z)); font-weight:500; color:var(--ink); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .wname{font-size:calc(15px*var(--z)); font-weight:500; color:var(--ink); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
   .wname.none{color:var(--ink3); font-weight:400; font-size:calc(13px*var(--z))}
-  .dirty{font-size:calc(11.5px*var(--z)); font-weight:500; padding:calc(1px*var(--z)) calc(8px*var(--z)); border-radius:999px; background:var(--char-bg);
+  .dirty{font-size:calc(11px*var(--z)); font-weight:500; padding:calc(1px*var(--z)) calc(8px*var(--z)); border-radius:999px; background:var(--char-bg);
          border:1px solid #EBC98E; color:#7A4A06; white-space:nowrap}
   .acts2{display:flex; gap:calc(6px*var(--z)); flex-wrap:wrap; margin:calc(-2px*var(--z)) 0 calc(12px*var(--z))}
   .zone{margin-bottom:calc(12px*var(--z))}
@@ -215,29 +215,29 @@
               box-shadow:0 8px 22px rgba(28,38,51,.22); margin:0}
   .chip .cl{display:flex; flex-direction:column; min-width:0; max-width:calc(220px*var(--z)); line-height:1.3}
   .chip .cn{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-  .chip .ce{font:400 calc(10.5px*var(--z))/1.3 var(--mono); color:var(--ink3); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .chip .ce{font:400 calc(11px*var(--z))/1.3 var(--mono); color:var(--ink3); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
   .chip.nogloss .cn{text-decoration:underline dotted var(--rule2); text-decoration-thickness:2px; text-underline-offset:3px}
   .chip .nlb{margin-right:calc(3px*var(--z))}
-  .chip .w{font-family:var(--mono); font-size:calc(11.5px*var(--z)); font-weight:700; color:var(--pos-dk); margin:0 calc(2px*var(--z))}
+  .chip .w{font-family:var(--mono); font-size:calc(11px*var(--z)); font-weight:700; color:var(--pos-dk); margin:0 calc(2px*var(--z))}
   .chip.n .w{color:var(--neg)}
-  .wbtn{width:calc(22px*var(--z));height:calc(24px*var(--z));border-radius:5px;color:var(--ink3);font-size:calc(14px*var(--z));line-height:1}
+  .wbtn{width:calc(22px*var(--z));height:calc(24px*var(--z));border-radius:5px;color:var(--ink3);font-size:calc(15px*var(--z));line-height:1}
   .wbtn:hover{background:rgba(28,38,51,.08); color:var(--ink)}
-  .xbtn{width:calc(24px*var(--z));height:calc(24px*var(--z));border-radius:5px;color:var(--ink3);font-size:calc(14px*var(--z));margin-left:calc(1px*var(--z));position:relative}
+  .xbtn{width:calc(24px*var(--z));height:calc(24px*var(--z));border-radius:5px;color:var(--ink3);font-size:calc(15px*var(--z));margin-left:calc(1px*var(--z));position:relative}
   .xbtn:hover{background:var(--neg-bg); color:var(--neg)}
   .slot{display:flex; align-items:center; gap:calc(8px*var(--z)); padding:calc(7px*var(--z)) calc(8px*var(--z)); border-radius:var(--r); border:1px solid var(--rule);
         margin-bottom:calc(6px*var(--z)); cursor:pointer; background:var(--sheet)}
   .slot:hover{background:var(--wash)}
   .slot.on{border-color:var(--char); background:var(--char-bg); box-shadow:inset 3px 0 0 var(--char)}
-  .slot .sn{font-size:calc(12.5px*var(--z)); color:var(--ink3); white-space:nowrap; min-width:calc(50px*var(--z)); font-variant-numeric:tabular-nums}
+  .slot .sn{font-size:calc(13px*var(--z)); color:var(--ink3); white-space:nowrap; min-width:calc(50px*var(--z)); font-variant-numeric:tabular-nums}
   .slot .wname{flex:1}
   .cedit{border-top:1px solid var(--rule); margin-top:calc(10px*var(--z)); padding-top:calc(12px*var(--z))}
-  .chk2{display:flex; align-items:center; gap:calc(7px*var(--z)); font-size:calc(13.5px*var(--z)); color:var(--ink2); margin:calc(2px*var(--z)) 0 calc(12px*var(--z))}
+  .chk2{display:flex; align-items:center; gap:calc(7px*var(--z)); font-size:calc(13px*var(--z)); color:var(--ink2); margin:calc(2px*var(--z)) 0 calc(12px*var(--z))}
   .out{width:100%; min-height:calc(110px*var(--z)); resize:vertical; background:var(--wash); border:1px solid var(--rule);
        border-radius:var(--r); padding:calc(10px*var(--z)) calc(12px*var(--z)); font-family:var(--mono); font-size:calc(13px*var(--z));
        line-height:1.7; color:var(--ink)}
   .out:focus{outline:none; border-color:var(--rule2); background:var(--sheet)}
   .out.sm{min-height:calc(72px*var(--z))}
-  .hint{color:var(--ink3); font-size:calc(12.5px*var(--z))}
+  .hint{color:var(--ink3); font-size:calc(13px*var(--z))}
   .free{font-family:var(--mono); font-size:calc(13px*var(--z))}
   .outGloss{margin:calc(6px*var(--z)) calc(2px*var(--z)) 0; font-size:calc(13px*var(--z)); line-height:1.7; color:var(--ink2)}
 
@@ -247,11 +247,11 @@
   .card{background:var(--sheet); border-radius:14px; padding:calc(20px*var(--z)) calc(20px*var(--z)) calc(18px*var(--z));
         width:min(560px,100%); max-height:88vh; overflow-y:auto; box-shadow:0 18px 50px rgba(28,38,51,.25)}
   .card h3{margin:0 0 calc(16px*var(--z)); font-size:calc(17px*var(--z)); font-weight:700}
-  .card h4{margin:0 0 calc(10px*var(--z)); font-size:calc(14px*var(--z)); font-weight:700; color:var(--ink)}
+  .card h4{margin:0 0 calc(10px*var(--z)); font-size:calc(15px*var(--z)); font-weight:700; color:var(--ink)}
   .f{margin-bottom:calc(13px*var(--z))}
   .f label{display:block; font-size:calc(13px*var(--z)); font-weight:500; color:var(--ink2); margin-bottom:calc(5px*var(--z))}
   .f textarea{min-height:calc(80px*var(--z)); resize:vertical; font-family:var(--mono); font-size:calc(13px*var(--z))}
-  .f textarea.noteArea{font-family:var(--sans); font-size:calc(14px*var(--z)); line-height:1.6; min-height:calc(120px*var(--z)); max-height:40vh; overflow-y:auto}
+  .f textarea.noteArea{font-family:var(--sans); font-size:calc(15px*var(--z)); line-height:1.6; min-height:calc(120px*var(--z)); max-height:40vh; overflow-y:auto}
   .fr{display:flex; gap:calc(12px*var(--z))}
   .fr>*{flex:1; min-width:0}
   .acts{display:flex; gap:calc(8px*var(--z)); justify-content:flex-end; margin-top:calc(18px*var(--z))}
@@ -268,9 +268,9 @@
   .impRow.off{opacity:.6}
   .impRow input{width:calc(17px*var(--z)); height:calc(17px*var(--z)); flex:none; accent-color:var(--pos)}
   .impRow .im{min-width:0; flex:1}
-  .impRow .in{font-size:calc(14px*var(--z)); font-weight:500; display:flex; align-items:center; gap:calc(6px*var(--z))}
-  .impRow .it{font-family:var(--mono); font-size:calc(12px*var(--z)); color:var(--ink2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-  .impRow .ic{font-size:calc(12px*var(--z)); color:var(--ink3); white-space:nowrap; max-width:10em; overflow:hidden; text-overflow:ellipsis}
+  .impRow .in{font-size:calc(15px*var(--z)); font-weight:500; display:flex; align-items:center; gap:calc(6px*var(--z))}
+  .impRow .it{font-family:var(--mono); font-size:calc(13px*var(--z)); color:var(--ink2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .impRow .ic{font-size:calc(13px*var(--z)); color:var(--ink3); white-space:nowrap; max-width:10em; overflow:hidden; text-overflow:ellipsis}
   .kb.pos{background:var(--pos)} .kb.neg{background:var(--neg)}
   /* フォルダ（連続したシーン） */
   .row.folder{background:var(--sit-bg)}
@@ -282,7 +282,7 @@
   .ftog{width:calc(22px*var(--z)); flex:none; color:var(--sit); font-size:calc(13px*var(--z)); text-align:center}
   .kb.fold{background:#fff; color:var(--sit); border:1.5px solid var(--sit); line-height:calc(16px*var(--z))}
   .row.infolder{padding-left:calc(44px*var(--z)); background:#FBFEFD; box-shadow:inset 4px 0 0 var(--sit), inset 26px 0 0 -22px var(--sit)}
-  .row.infolder .rname{font-size:calc(14px*var(--z))}
+  .row.infolder .rname{font-size:calc(15px*var(--z))}
   /* フォルダ内の並べ替え（≡ をドラッグ、または行を長押し） */
   .row.canmove{-webkit-touch-callout:none; -webkit-user-select:none; user-select:none}
   .grip{cursor:grab; touch-action:none; font-size:calc(17px*var(--z))}
@@ -291,26 +291,53 @@
   .rowsMoving .row.infolder.moving{transition:none; position:relative; z-index:5; background:var(--sit-bg);
     outline:2px solid var(--sit); outline-offset:-2px; box-shadow:0 6px 18px rgba(28,38,51,.25)}
   @media (prefers-reduced-motion:reduce){.rowsMoving .row.infolder{transition:none}}
-  .sn2{font-size:calc(11.5px*var(--z)); color:var(--sit); font-variant-numeric:tabular-nums; min-width:1.6em}
+  .sn2{font-size:calc(11px*var(--z)); color:var(--sit); font-variant-numeric:tabular-nums; min-width:1.6em}
   .openBar{display:flex; gap:calc(6px*var(--z)); flex-wrap:wrap; margin:calc(-4px*var(--z)) 0 calc(10px*var(--z))}
   .openBar:empty{display:none}
   .openBar a.btn{text-decoration:none; display:inline-flex; align-items:center}
   .folderBar{display:none; align-items:center; gap:calc(8px*var(--z)); flex-wrap:wrap; margin:calc(-2px*var(--z)) 0 calc(12px*var(--z)); padding:calc(7px*var(--z)) calc(10px*var(--z));
              background:var(--sit-bg); border:1px solid #B9DED7; border-radius:var(--r); font-size:calc(13px*var(--z)); color:var(--ink2)}
   .folderBar.on{display:flex}
-  .folderBar .btn.go{flex:1 1 100%}
+  /* シーンの帯：番号順に並ぶフィルムのコマ。押すとそのシーンに切り替わる */
+  .scStrip{flex:1 1 100%; min-width:0; display:flex; gap:calc(6px*var(--z)); overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; margin:0 calc(-10px*var(--z)); padding:2px calc(10px*var(--z))}
+  .scStrip::-webkit-scrollbar{display:none}
+  .scStrip button{flex:none; display:flex; align-items:center; gap:calc(6px*var(--z)); max-width:calc(190px*var(--z)); min-height:calc(36px*var(--z)); padding:0 calc(12px*var(--z)) 0 calc(8px*var(--z));
+    border:1px solid #B9DED7; border-radius:var(--r); background:var(--sheet); color:var(--ink2); font-size:calc(13px*var(--z)); white-space:nowrap}
+  .scStrip button b{min-width:1.5em; text-align:center; font-variant-numeric:tabular-nums}
+  .scStrip button.cur{background:var(--sit); border-color:var(--sit); color:#fff; font-weight:700}
+  .scStrip button.cur b{color:#fff}
+  .scStrip button[data-dupscene]{border-style:dashed; padding-left:calc(12px*var(--z))}
+  .lnBtns{flex:1 1 100%; display:flex; gap:calc(8px*var(--z)); flex-wrap:wrap}
+  .lnBtns .btn{flex:1 1 auto}
+  .nmRow{display:flex; align-items:center; gap:calc(8px*var(--z)); flex-wrap:wrap; margin:0 0 calc(10px*var(--z))}
+  .nmRow .wname{font-size:calc(17px*var(--z)); font-weight:700; white-space:normal; overflow-wrap:anywhere}
+  .nmRow .wname.none{font-size:calc(13px*var(--z)); font-weight:400}
+  .dotBtn{align-self:stretch; min-width:calc(36px*var(--z)); padding-left:0; padding-right:0; text-align:center; font-size:calc(17px*var(--z)); line-height:1}
+  .actMenu hr{margin:4px 0}
+  @keyframes inR{from{transform:translateX(18px); opacity:.35}to{transform:none; opacity:1}}
+  @keyframes inL{from{transform:translateX(-18px); opacity:.35}to{transform:none; opacity:1}}
+  .inR{animation:inR .18s ease-out} .inL{animation:inL .18s ease-out}
+  /* データタブ */
+  .dCard{background:var(--sheet); border:1px solid var(--rule); border-radius:12px; padding:calc(14px*var(--z))}
+  .dGrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(210px*var(--z))),1fr)); gap:calc(8px*var(--z))}
+  .dGrid .note{grid-column:1/-1; margin:calc(2px*var(--z)) 0 0}
+  .dGrid .btn{white-space:normal}
+  .dCard .note:last-child{margin-bottom:0}
+  .paneHead{flex:none; display:flex; align-items:center; justify-content:space-between; padding:calc(8px*var(--z)) calc(8px*var(--z)) calc(8px*var(--z)) calc(16px*var(--z)); background:var(--sheet); border-bottom:1px solid var(--rule); font-size:calc(17px*var(--z))}
+  .mtab svg,.filBtn svg{width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+  .filBtn{display:inline-flex; align-items:center; gap:6px; flex:none}
   .lnUse{flex:1 1 100%; display:flex; align-items:center; gap:calc(8px*var(--z)); flex-wrap:wrap; padding-top:calc(7px*var(--z)); border-top:1px solid #B9DED7; color:var(--sit); font-weight:500}
-  .lnUnk{background:var(--char-bg); border-radius:var(--r); padding:calc(10px*var(--z)) calc(12px*var(--z)); margin-bottom:calc(12px*var(--z)); font-size:calc(13.5px*var(--z))}
+  .lnUnk{background:var(--char-bg); border-radius:var(--r); padding:calc(10px*var(--z)) calc(12px*var(--z)); margin-bottom:calc(12px*var(--z)); font-size:calc(13px*var(--z))}
   .lnUnk label{display:flex; align-items:center; gap:calc(10px*var(--z)); margin-top:calc(8px*var(--z))}
   .lnUnk label span{flex:1; min-width:0; overflow-wrap:anywhere}
   .lnUnk select{width:auto; max-width:55%}
   .lnSc{border-top:1px solid var(--rule); padding:calc(9px*var(--z)) 0}
-  .lnH{font-weight:700; font-size:calc(13.5px*var(--z)); color:var(--sit)}
+  .lnH{font-weight:700; font-size:calc(13px*var(--z)); color:var(--sit)}
   .lnRow{display:flex; gap:calc(10px*var(--z)); margin-top:calc(5px*var(--z))}
   .lnWho{flex:0 0 5.5em; color:var(--char); font-size:calc(13px*var(--z)); font-weight:500; overflow-wrap:anywhere}
   .lnRow>div{flex:1; min-width:0}
   .lnNew,.lnOld{white-space:pre-wrap; overflow-wrap:anywhere}
-  .lnOld{color:var(--ink3); font-size:calc(12.5px*var(--z))}
+  .lnOld{color:var(--ink3); font-size:calc(13px*var(--z))}
   .lnRest{font-size:calc(13px*var(--z)); color:var(--ink2); margin:calc(4px*var(--z)) 0 calc(10px*var(--z))}
   .lnRest div{white-space:pre-wrap; overflow-wrap:anywhere; padding-top:calc(6px*var(--z))}
   .folderBar b{color:var(--sit); font-weight:700}
@@ -321,20 +348,17 @@
   #fpList .ck{width:calc(17px*var(--z)); height:calc(17px*var(--z)); flex:none; border:1.5px solid var(--rule2); border-radius:4px; display:grid; place-items:center;
               font-size:calc(11px*var(--z)); color:transparent; background:var(--sheet)}
   #fpList button.on .ck{background:var(--face); border-color:var(--face); color:#fff}
-  #fpList .ft{font-family:var(--mono); font-size:calc(11.5px*var(--z)); color:var(--ink3); margin-left:auto; max-width:45%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-  .sceneMenu{min-width:calc(260px*var(--z)); max-width:min(420px,calc(100vw - 24px)); max-height:60vh; overflow-y:auto}
-  .sceneMenu button.cur{background:var(--sit-bg); color:var(--sit); font-weight:700}
-  .sceneMenu .mh{font-size:calc(12px*var(--z)); color:var(--ink3); padding:calc(4px*var(--z)) calc(10px*var(--z)) calc(6px*var(--z))}
+  #fpList .ft{font-family:var(--mono); font-size:calc(11px*var(--z)); color:var(--ink3); margin-left:auto; max-width:45%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
   .dupb{font-size:calc(11px*var(--z)); padding:0 calc(7px*var(--z)); border-radius:999px; background:var(--wash2); color:var(--ink2); border:1px solid var(--rule2); line-height:calc(17px*var(--z))}
   .eslot{border:1px solid var(--rule); border-radius:var(--r); padding:calc(8px*var(--z)); margin-bottom:calc(8px*var(--z)); background:var(--wash)}
   .eslotHead{display:flex; align-items:center; gap:calc(8px*var(--z)); margin-bottom:calc(6px*var(--z))}
   .eslotHead .sn{white-space:nowrap; font-size:calc(13px*var(--z)); font-weight:700; color:var(--char)}
   .eslotHead select.fld{width:auto; padding:calc(4px*var(--z)) calc(8px*var(--z)); font-size:calc(13px*var(--z))}
   .eslotLine{display:flex; align-items:center; gap:calc(10px*var(--z)); margin:calc(8px*var(--z)) 0 calc(4px*var(--z))}
-  .eslot textarea.fld.line{min-height:calc(44px*var(--z)); font-family:var(--sans); font-size:calc(14px*var(--z))}
+  .eslot textarea.fld.line{min-height:calc(44px*var(--z)); font-family:var(--sans); font-size:calc(15px*var(--z))}
   .eslot textarea.fld{min-height:calc(56px*var(--z)); font-family:var(--mono); font-size:calc(13px*var(--z)); resize:vertical}
   .lineBox{border-top:1px dashed var(--rule2); margin-top:calc(4px*var(--z)); padding:calc(10px*var(--z)) 0 calc(8px*var(--z))}
-  .fld.line{font-size:calc(14px*var(--z)); resize:vertical; min-height:calc(56px*var(--z))}
+  .fld.line{font-size:calc(15px*var(--z)); resize:vertical; min-height:calc(56px*var(--z))}
   .slotSit{border-top:1px dashed var(--rule2); margin-top:calc(4px*var(--z)); padding-top:calc(10px*var(--z))}
   .slotSit select.fld{width:auto; padding:calc(4px*var(--z)) calc(8px*var(--z)); font-size:calc(13px*var(--z))}
   .outWarn{display:flex; gap:calc(8px*var(--z)); align-items:flex-start; margin:0 0 calc(12px*var(--z)); padding:calc(9px*var(--z)) calc(12px*var(--z)); border-radius:var(--r);
@@ -347,28 +371,28 @@
   .convNote.on{display:block}
   .sep{border:0; border-top:1px solid var(--rule); margin:calc(18px*var(--z)) 0}
   .note{color:var(--ink3); font-size:calc(13px*var(--z)); margin:0 0 calc(10px*var(--z))}
-  .cm{display:flex; align-items:center; gap:calc(6px*var(--z)); padding:calc(5px*var(--z)) calc(4px*var(--z)) calc(5px*var(--z)) calc(10px*var(--z)); border-radius:7px; font-size:calc(14px*var(--z))}
+  .cm{display:flex; align-items:center; gap:calc(6px*var(--z)); padding:calc(5px*var(--z)) calc(4px*var(--z)) calc(5px*var(--z)) calc(10px*var(--z)); border-radius:7px; font-size:calc(15px*var(--z))}
   .cm:hover{background:var(--wash)}
   .cm .cmn{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-  .cm .n{color:var(--ink3); font-size:calc(12.5px*var(--z)); font-variant-numeric:tabular-nums; margin-right:calc(4px*var(--z))}
+  .cm .n{color:var(--ink3); font-size:calc(13px*var(--z)); font-variant-numeric:tabular-nums; margin-right:calc(4px*var(--z))}
   .toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:var(--ink); color:#fff;
-         border-radius:999px; padding:calc(9px*var(--z)) calc(20px*var(--z)); font-size:calc(13.5px*var(--z)); box-shadow:0 8px 24px rgba(28,38,51,.25);
+         border-radius:22px; width:max-content; padding:calc(9px*var(--z)) calc(20px*var(--z)); font-size:calc(13px*var(--z)); box-shadow:0 8px 24px rgba(28,38,51,.25);
          opacity:0; pointer-events:none; transition:opacity .2s; z-index:60; max-width:calc(100% - 32px)}
   .toast.on{opacity:1}
   .toast.on .undo{pointer-events:auto} /* トーストの下のチップを押せるように、反応するのは「元に戻す」だけ */
-  .toast .undo{margin-left:calc(14px*var(--z)); color:#B9C2FF; font-size:calc(13.5px*var(--z)); font-weight:700; text-decoration:underline}
+  .toast .undo{margin-left:calc(14px*var(--z)); color:#B9C2FF; font-size:calc(13px*var(--z)); font-weight:700; text-decoration:underline}
   .menu{position:absolute; background:var(--sheet); border:1px solid var(--rule); border-radius:10px;
         padding:calc(5px*var(--z)); min-width:calc(210px*var(--z)); z-index:50; display:none; box-shadow:0 12px 32px rgba(28,38,51,.18)}
   .menu.on{display:block}
   .menu button{display:block; width:100%; text-align:left; padding:calc(8px*var(--z)) calc(11px*var(--z)); border-radius:6px;
-               font-size:calc(14px*var(--z)); color:var(--ink)}
+               font-size:calc(15px*var(--z)); color:var(--ink)}
   .menu button:hover{background:var(--wash)}
   .menu hr{border:0; border-top:1px solid var(--rule); margin:calc(5px*var(--z)) 0}
   .glossPop{position:fixed; width:min(340px,calc(100vw - 16px)); padding:calc(12px*var(--z)); max-height:calc(100vh - 16px); overflow-y:auto}
   .gpHead{display:flex; align-items:flex-start; gap:calc(8px*var(--z)); margin-bottom:calc(10px*var(--z))}
   .gpHead>div{flex:1; min-width:0}
   .gpTitle{font-size:calc(15px*var(--z)); font-weight:700; line-height:1.45; overflow-wrap:anywhere}
-  .gpFull{font:400 calc(11.5px*var(--z))/1.5 var(--mono); color:var(--ink3); overflow-wrap:anywhere; margin-top:calc(2px*var(--z))}
+  .gpFull{font:400 calc(11px*var(--z))/1.5 var(--mono); color:var(--ink3); overflow-wrap:anywhere; margin-top:calc(2px*var(--z))}
   .glossPop .gpClose{display:none}
   .gpW{display:flex; align-items:center; gap:calc(6px*var(--z)); margin-bottom:calc(12px*var(--z))}
   .glossPop .gpW .btn{display:flex; align-items:center; justify-content:center; width:auto; min-width:calc(44px*var(--z)); height:calc(44px*var(--z)); padding:0 calc(10px*var(--z)); font-size:calc(20px*var(--z)); line-height:1}
@@ -376,21 +400,21 @@
   .gpWv{flex:1; min-width:3.2em; text-align:center; font:700 calc(17px*var(--z))/1 var(--mono); color:var(--ink)}
   .glossPop .gpRm{display:block; width:100%; height:calc(44px*var(--z)); margin-top:calc(12px*var(--z)); text-align:center}
   .gpRow{margin-bottom:calc(10px*var(--z))}
-  .gpEn{font:400 calc(12.5px*var(--z))/1.5 var(--mono); color:var(--ink2); overflow-wrap:anywhere; margin-bottom:calc(4px*var(--z))}
+  .gpEn{font:400 calc(13px*var(--z))/1.5 var(--mono); color:var(--ink2); overflow-wrap:anywhere; margin-bottom:calc(4px*var(--z))}
   .gpLinks{display:flex; gap:calc(6px*var(--z)); flex-wrap:wrap; margin-top:calc(6px*var(--z))}
-  .glossPop a.btn{text-decoration:none; display:inline-flex; align-items:center; font-size:calc(12.5px*var(--z)); padding:calc(6px*var(--z)) calc(10px*var(--z))}
+  .glossPop a.btn{text-decoration:none; display:inline-flex; align-items:center; font-size:calc(13px*var(--z)); padding:calc(6px*var(--z)) calc(10px*var(--z))}
   .dictBtns{display:flex; gap:calc(8px*var(--z)); flex-wrap:wrap; margin-bottom:calc(10px*var(--z))}
   .dRow{display:flex; align-items:center; gap:calc(8px*var(--z)); padding:calc(6px*var(--z)) calc(6px*var(--z)) calc(6px*var(--z)) calc(12px*var(--z)); border-top:1px solid var(--rule)}
   .dRow:first-child{border-top:0}
-  .dRow .dEn{flex:1 1 38%; min-width:0; font:400 calc(12.5px*var(--z))/1.5 var(--mono); color:var(--ink2); overflow-wrap:anywhere}
+  .dRow .dEn{flex:1 1 38%; min-width:0; font:400 calc(13px*var(--z))/1.5 var(--mono); color:var(--ink2); overflow-wrap:anywhere}
   .dRow .fld{flex:1 1 52%; min-width:0; width:auto; padding:calc(6px*var(--z)) calc(9px*var(--z))}
   .kinds.kindBar{display:none}
-  .menu .mh{font-size:calc(12px*var(--z)); color:var(--ink3); padding:calc(4px*var(--z)) calc(10px*var(--z)) calc(6px*var(--z))}
+  .menu .mh{font-size:calc(13px*var(--z)); color:var(--ink3); padding:calc(4px*var(--z)) calc(10px*var(--z)) calc(6px*var(--z))}
   .menu button.dng{color:var(--neg)}
   #moreMenu,#rowMenu{min-width:calc(230px*var(--z))}
-  #moreMenu,#rowMenu,#sceneMenu{position:fixed}
+  #moreMenu,#rowMenu,.actMenu{position:fixed}
   #moreMenu,#rowMenu,#expMenu{max-height:calc(100vh - 16px); max-height:calc(100dvh - 16px); overflow-y:auto}
-  #moreMenu button,#rowMenu button{min-height:calc(44px*var(--z)); display:flex; align-items:center; gap:calc(6px*var(--z))}
+  #moreMenu button,#rowMenu button,.actMenu button{min-height:calc(44px*var(--z)); display:flex; align-items:center; gap:calc(6px*var(--z))}
   #moreMenu .mck{width:1.2em; flex:none; color:var(--pos-dk); font-weight:700}
   .tgtbar .fx{color:var(--ink3)}
   /* 順番コピーのバー（組み立ての下端に固定） */
@@ -415,13 +439,13 @@
   /* フォルダのシーンをまとめて編集 */
   .feViews{margin:0 0 calc(10px*var(--z))}
   .feTools{border:1px solid var(--rule); border-radius:var(--r); padding:calc(8px*var(--z)) calc(10px*var(--z)); margin-bottom:calc(12px*var(--z))}
-  .feTools summary{cursor:pointer; font-size:calc(13.5px*var(--z)); color:var(--ink2)}
+  .feTools summary{cursor:pointer; font-size:calc(13px*var(--z)); color:var(--ink2)}
   .feRow{display:flex; gap:calc(6px*var(--z)); flex-wrap:wrap; align-items:center; margin-top:calc(8px*var(--z))}
   .feRow .fld{flex:1 1 130px; min-width:0; width:auto}
   .feScene{border:1px solid var(--rule); border-left:4px solid var(--sit); border-radius:var(--r); padding:calc(4px*var(--z)) calc(10px*var(--z)) calc(8px*var(--z)); margin-bottom:calc(10px*var(--z))}
   .feScene.shut{padding-bottom:calc(4px*var(--z))}
   .feHead{display:flex; align-items:center; gap:calc(8px*var(--z)); width:100%; min-height:calc(36px*var(--z)); text-align:left; color:var(--ink)}
-  .feHead b{font-size:calc(14.5px*var(--z)); overflow-wrap:anywhere}
+  .feHead b{font-size:calc(15px*var(--z)); overflow-wrap:anywhere}
   .feHead .tg{width:calc(16px*var(--z)); flex:none; color:var(--ink3); font-size:calc(13px*var(--z))}
   .feScene.shut>.feBody{display:none}
   .feBody textarea.fld{min-height:calc(64px*var(--z))}
@@ -453,7 +477,7 @@
   .stBar{height:calc(10px*var(--z)); border-radius:6px; background:var(--wash2); overflow:hidden; margin-bottom:calc(8px*var(--z))}
   .stBar i{display:block; height:100%; width:0; background:var(--pos); border-radius:6px}
   .stBar.mid i{background:var(--char)} .stBar.hi i{background:var(--neg)}
-  .stRow{display:flex; align-items:center; gap:calc(8px*var(--z)); padding:calc(4px*var(--z)) 0; font-size:calc(13.5px*var(--z)); border-top:1px solid var(--rule)}
+  .stRow{display:flex; align-items:center; gap:calc(8px*var(--z)); padding:calc(4px*var(--z)) 0; font-size:calc(13px*var(--z)); border-top:1px solid var(--rule)}
   .stRow:first-child{border-top:0}
   .stRow .sl{flex:1; min-width:0}
   .stRow .sn{color:var(--ink2); font-variant-numeric:tabular-nums; white-space:nowrap}
@@ -463,17 +487,17 @@
   .seqList::-webkit-scrollbar{display:none}
   .seqList button{flex:none; display:flex; align-items:center; gap:calc(4px*var(--z)); padding:0 calc(11px*var(--z)); min-height:calc(26px*var(--z)); border:1px solid var(--rule2); border-radius:999px;
                   background:var(--wash); font-size:calc(13px*var(--z)); font-weight:500; color:var(--ink); white-space:nowrap}
-  .seqList button small{font-size:calc(10.5px*var(--z)); color:var(--char); font-weight:400}
+  .seqList button small{font-size:calc(11px*var(--z)); color:var(--char); font-weight:400}
   .seqList button.done{opacity:.55; color:var(--ink3)}
   .seqList button i{font-style:normal; color:var(--sit); font-weight:700}
   .seqAct{display:flex; gap:calc(8px*var(--z))}
-  .seqAct .btn{height:calc(44px*var(--z)); font-size:calc(14.5px*var(--z))}
+  .seqAct .btn{height:calc(44px*var(--z)); font-size:calc(15px*var(--z))}
   .seqAct .go{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis}
   body:has(#v3.on .seq.on) .toast{bottom:calc(88px*var(--z))}
 
   /* スマホ：タブを画面下に置いて親指で切り替える */
   @media (max-width:720px){
-    body{font-size:calc(14.5px*var(--z))}
+    body{font-size:calc(15px*var(--z))}
     .bar{padding:10px 16px}
     .mtabs{order:3; border-bottom:0; border-top:1px solid var(--rule); padding:6px 8px calc(6px + env(safe-area-inset-bottom));
            box-shadow:0 -4px 16px rgba(28,38,51,.06)}
@@ -486,7 +510,7 @@
     .moreBtn{display:grid; place-items:center; order:1; flex:none; width:calc(44px*var(--z)); height:calc(44px*var(--z)); padding:0; font-size:calc(20px*var(--z)); line-height:1}
     .kinds.kindBar{display:flex; order:2; flex:1 1 100%; min-width:0; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch}
     .kindBar::-webkit-scrollbar{display:none}
-    .kinds.kindBar .btn{flex:none; min-height:calc(40px*var(--z)); padding:0 calc(16px*var(--z)); font-size:calc(14px*var(--z))}
+    .kinds.kindBar .btn{flex:none; min-height:calc(40px*var(--z)); padding:0 calc(16px*var(--z)); font-size:calc(15px*var(--z))}
     #bDelF{display:none}
     .tgtbar{padding:calc(4px*var(--z)) calc(6px*var(--z)) calc(4px*var(--z)) calc(12px*var(--z))}
     .tgtbar .btn{min-height:calc(36px*var(--z))}
@@ -511,7 +535,7 @@
               border-radius:14px 14px 0 0; border-width:1px 0 0; padding:0 calc(14px*var(--z)) calc(calc(14px*var(--z)) + env(safe-area-inset-bottom));
               box-shadow:0 -8px 30px rgba(28,38,51,.2)}
     .gpHead{position:sticky; top:0; z-index:1; background:var(--sheet); padding:calc(10px*var(--z)) 0 calc(8px*var(--z)); margin-bottom:calc(4px*var(--z))}
-    .glossPop .gpClose{display:block; flex:none; width:calc(44px*var(--z)); height:calc(44px*var(--z)); padding:0; font-size:calc(12.5px*var(--z)); text-align:center}
+    .glossPop .gpClose{display:block; flex:none; width:calc(44px*var(--z)); height:calc(44px*var(--z)); padding:0; font-size:calc(13px*var(--z)); text-align:center}
     .row{gap:calc(10px*var(--z)); padding:calc(10px*var(--z)) calc(8px*var(--z)) calc(10px*var(--z)) calc(16px*var(--z))}
     .ract{gap:0}
     .ico{width:calc(32px*var(--z)); height:calc(32px*var(--z))}
@@ -524,7 +548,7 @@
     .card{padding:calc(18px*var(--z)) calc(16px*var(--z)) calc(16px*var(--z))}
     .impList{max-height:34vh}
     .zone .zhead{flex-wrap:wrap; row-gap:calc(6px*var(--z))}
-    .zone .zhead .zlab{flex:1 1 60%; min-width:60%}
+    .zone .zhead .zlab{flex:1 1 0; min-width:45%}
     .card.wide .acts{flex-wrap:wrap; gap:calc(6px*var(--z))}
     .card.wide .acts .btn{flex:1 1 auto; padding:calc(8px*var(--z)) calc(8px*var(--z))}
     .card.wide .acts .go{flex-basis:100%; order:-1}
@@ -564,17 +588,26 @@
   }
   /* スマホ：押しやすい大きさにする。小さいボタンは見た目より広い範囲で反応させる */
   @media (max-width:720px){
-    .mtab{min-height:44px; padding:0 4px}
+    .bar{display:none}
+    .mtab{min-height:46px; padding:2px 4px 0; flex-direction:column; gap:0; font-size:11px; line-height:1.35; font-weight:700}
+    .mtab.on{background:none}
+    .mtab svg{width:25px; height:25px}
+    .mtab .bd{position:absolute; top:0; left:calc(50% + 7px); min-width:17px; height:17px; line-height:17px; padding:0 4px}
+    .filBtn{order:1; position:relative; justify-content:center; width:calc(44px*var(--z)); height:calc(44px*var(--z)); padding:0}
+    .filBtn .ft{display:none}
+    .filBtn .bd{position:absolute; top:-6px; right:-6px}
+    .seqList .rs{margin-left:auto; border-style:dashed; color:var(--ink2)}
+    .dotBtn{min-width:calc(44px*var(--z))}
     .btn{min-height:calc(44px*var(--z))}
     .btn.mini,.seg .btn{min-height:calc(36px*var(--z)); position:relative}
     .btn.mini::after,.seg .btn::after{content:""; position:absolute; left:-2px; right:-2px; top:-4px; bottom:-4px}
-    .folderBar .btn.mini,.tgtbar .btn{min-height:calc(40px*var(--z))}
+    .folderBar .btn.mini,.scStrip button,.tgtbar .btn{min-height:calc(40px*var(--z))}
     .kinds.kindBar .btn{min-height:calc(44px*var(--z))}
     .acts2,.openBar,.folderBar,.bhead{row-gap:8px}
     .seqList{gap:8px; padding:2px 0}
     .seqList button{min-height:calc(36px*var(--z)); padding:0 calc(13px*var(--z))}
     .chip{min-height:calc(36px*var(--z))}
-    .xbtn{width:calc(32px*var(--z)); height:calc(32px*var(--z)); font-size:calc(16px*var(--z))}
+    .xbtn{width:calc(32px*var(--z)); height:calc(32px*var(--z)); font-size:calc(17px*var(--z))}
     .xbtn::before{left:-2px; right:-6px; top:-5px; bottom:-5px}
     .ico{width:calc(40px*var(--z)); height:calc(40px*var(--z))}
     .chk{width:calc(22px*var(--z)); height:calc(22px*var(--z)); position:relative}
@@ -585,6 +618,13 @@
   @media (max-width:720px){
     .big .row.folder{flex-wrap:wrap; row-gap:8px}
     .big .row.folder .ract{flex:1 1 100%; padding-left:calc(64px*var(--z))}
+    .big .seqAct,.big .paneFoot,.big #v2 .kinds{flex-wrap:wrap}
+    .big .seqAct .btn{flex:1 1 auto}
+    .big #v2 .kinds .btn{flex:1 1 28%}
+    .big #v2 .sect{flex-wrap:wrap}
+    .big .lg{display:none} /* 短い言い方にして1行に収める */
+    .big .lnBtns .btn{padding-left:6px; padding-right:6px}
+    .big .bhead .bfold{margin-right:-10px}
     .big .edActs{flex-wrap:wrap}
     .big .edActs .btn{flex:1 1 auto; padding-left:8px; padding-right:8px}
     .big .edActs #eSave,.big .edActs #feSave{flex:1 1 100%; order:-1}
@@ -593,7 +633,7 @@
   @media (max-width:720px),(pointer:coarse){
     input.fld,select.fld,textarea.fld:not([readonly]){font-size:max(16px,calc(15px*var(--z)))!important}
   }
-  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important}}
 </style>
 </head>
 <body>
@@ -606,9 +646,9 @@
   <div id="stNote" class="warn bkNote" role="status"></div>
 
   <nav class="mtabs" id="mtabs">
-    <button class="mtab on" data-v="1">プロンプト</button>
-    <button class="mtab" data-v="2">絞り込み<span class="bd" id="bd2" style="display:none"></span></button>
-    <button class="mtab" data-v="3">組み立て<span class="bd" id="bd3" style="display:none"></span></button>
+    <button class="mtab on" data-v="1" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg><span>一覧</span></button>
+    <button class="mtab" data-v="3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="7" height="14" rx="1"/><rect x="13" y="5" width="7" height="6" rx="1"/><rect x="13" y="13" width="7" height="6" rx="1"/></svg><span>組み立て</span><span class="bd" id="bd3" style="display:none"></span></button>
+    <button class="mtab" data-v="4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m-4-4 4 4 4-4M5 16v4h14v-4"/></svg><span>データ</span></button>
   </nav>
 
   <main class="main">
@@ -630,7 +670,8 @@
         <option value="name">表示名順</option>
       </select>
       <button class="btn" id="bSelAll">すべて選択</button>
-      <button class="btn moreBtn" id="bMore" aria-haspopup="true" aria-label="メニュー">⋯</button>
+      <button class="btn filBtn" id="bFil" aria-label="絞り込み"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span class="ft">絞り込み</span><span class="bd" id="bd2" style="display:none"></span></button>
+      <button class="btn moreBtn" id="bMore" aria-haspopup="true" aria-label="並べ替えと選択">⋯</button>
       <div class="kinds kindBar" id="kindBar">
         <button class="btn kbtn on" data-kb="all">すべて</button>
         <button class="btn kbtn" data-kb="pos">ポジ</button>
@@ -651,6 +692,7 @@
   </section>
 
   <section class="view" id="v2">
+    <div class="paneHead"><b>絞り込み</b><button class="btn" id="fClose">閉じる</button></div>
     <div class="pane">
       <div class="sect">種別</div>
       <div class="kinds">
@@ -686,29 +728,26 @@
         <button class="btn" data-svc="pixai">PixAI</button>
       </span>
       <span class="grow"></span>
-      <button class="btn mini danger" id="allClear" title="組み立て中のシチュエーションとキャラをすべて外します（一覧の登録内容は消えません）">シチュエーションとキャラを一括削除</button>
+      <button class="btn mini dotBtn" id="compMore" aria-haspopup="true" aria-label="組み立て全体のメニュー">⋯</button>
     </div>
-    <p class="hint" style="margin:0">チップは長押し（PCはドラッグ）で並べ替え・移動できます</p>
 
     <div class="blk sit">
       <div class="bhead">
         <button class="bfold" data-fold="sit" aria-expanded="true" aria-controls="sumSit" aria-label="シチュエーションを開閉">▾</button>
-        <span class="btitle" data-fold="sit">シチュエーション</span>
-        <span class="wname" id="wName"></span>
-        <span class="dirty" id="wDirty">未保存の変更</span>
+        <span class="btitle" data-fold="sit">シチュ<span class="lg">エーション</span></span>
         <span class="grow"></span>
-        <button class="btn mini" id="wPick">一覧から選ぶ</button>
+        <button class="btn mini" id="wPick"><span class="lg">一覧から</span>選ぶ</button>
+        <button class="btn mini dotBtn" id="wMore" aria-haspopup="true" aria-label="シチュエーションのメニュー">⋯</button>
       </div>
       <div class="bsum" id="sumSit"></div>
-      <div class="acts2">
-        <button class="btn mini" id="wSave">上書き保存</button>
-        <button class="btn mini" id="wSaveAs">別件として保存</button>
-        <button class="btn mini" id="wRevert">元に戻す</button>
-        <button class="btn mini" id="wMuse" title="いま組み立てているシチュエーションを、Muse に直してもらうための文にしてコピーします">Muse 用にコピー</button>
-        <button class="btn mini danger" id="wClear">空にする</button>
+      <div class="nmRow">
+        <span class="wname" id="wName"></span>
+        <span class="dirty" id="wDirty">未保存の変更</span>
+        <button class="btn mini" id="wKeep">保存</button>
       </div>
       <div class="folderBar" id="folderBar"></div>
       <div id="sitZones"></div>
+      <p class="hint" style="margin:-4px 0 10px">チップは長押し（PCはドラッグ）で並べ替え・移動できます</p>
       <div style="margin:calc(-2px*var(--z)) 0 calc(8px*var(--z))">
         <input class="fld free" id="free" placeholder="ベースへの追記（ベースの末尾に足されます）" >
       </div>
@@ -720,7 +759,7 @@
         <button class="bfold" data-fold="char" aria-expanded="true" aria-controls="sumChar" aria-label="キャラを開閉">▾</button>
         <span class="btitle" data-fold="char">キャラ</span><span class="hint" id="charCnt"></span>
         <span class="grow"></span>
-        <button class="btn mini" id="cPick">一覧から選ぶ</button>
+        <button class="btn mini" id="cPick"><span class="lg">一覧から</span>選ぶ</button>
         <button class="btn mini" id="bAddSlot">＋キャラ枠</button>
       </div>
       <div class="bsum" id="sumChar"></div>
@@ -729,18 +768,14 @@
         <div class="bhead">
           <span class="btitle" id="cName"></span>
           <span class="dirty" id="cDirty">未保存の変更</span>
+          <button class="btn mini" id="cKeep">保存</button>
           <span class="grow"></span>
           <select class="fld" id="cSex" style="flex:none;width:auto;min-width:0">
             <option value="girl">女性（girl）</option>
             <option value="boy">男性（boy）</option>
             <option value="other">その他</option>
           </select>
-        </div>
-        <div class="acts2" id="cActs">
-          <button class="btn mini" id="cSave">上書き保存</button>
-          <button class="btn mini" id="cSaveAs">別件として保存</button>
-          <button class="btn mini" id="cRevert">元に戻す</button>
-          <button class="btn mini" id="cMuse" title="いま表示しているキャラを、Muse に直してもらうための文にしてコピーします">Muse 用にコピー</button>
+          <button class="btn mini dotBtn" id="cMore" aria-haspopup="true" aria-label="キャラのメニュー">⋯</button>
         </div>
         <div id="charZones"></div>
       </div>
@@ -761,6 +796,67 @@
     </div>
   </div>
   <div class="seq" id="seq"></div>
+  </section>
+
+  <section class="view" id="v4">
+    <div class="pane">
+      <div class="sect">取り込む</div>
+      <div class="dCard dGrid">
+        <button class="btn" id="dtImp">ファイルから取り込む</button>
+        <button class="btn" id="dtPaste">貼り付けて取り込む</button>
+        <p class="note">Excel・CSV・JSON のファイルか、Muse の返答（JSON）を読み込みます。取り込む前に内容を選べます。</p>
+      </div>
+      <div class="sect sp">書き出す</div>
+      <div class="dCard dGrid" id="dtExp">
+        <button class="btn go" data-x="json">バックアップを保存（JSON）</button>
+        <button class="btn" data-x="xlsx">Excel で書き出す</button>
+        <button class="btn" data-x="csv">CSV で書き出す</button>
+        <button class="btn" data-x="tpl">取り込み用テンプレート</button>
+        <button class="btn" data-x="muse">Muse への依頼文をコピー</button>
+        <p class="note" id="bkInfo"></p>
+      </div>
+      <div class="sect sp">設定</div>
+      <div class="dCard dGrid"><button class="btn" id="dtSet">表示サイズと出力の設定</button></div>
+      <div class="sect sp">訳の辞書</div>
+      <div class="dCard">
+  <p class="note" id="dictInfo"></p>
+  <div class="dictBtns">
+    <button class="btn mini" id="dOpen">辞書を開く</button>
+    <button class="btn mini" id="dCopy">未訳のタグをコピー</button>
+    <button class="btn mini" id="dFile">辞書ファイルを取り込む</button>
+    <button class="btn mini" id="dExp">辞書を書き出す</button>
+  </div>
+  <div class="f"><label for="dPaste">訳を貼り付けて取り込む</label>
+    <textarea class="fld" id="dPaste" rows="3" placeholder='{"silver hair":"銀髪"} や、1行に1つの「silver hair = 銀髪」'></textarea>
+    <div class="acts" style="margin-top:calc(8px*var(--z))"><button class="btn mini" id="dPasteGo">取り込む</button></div>
+    <div class="hint">すでにある訳は上書きされます。辞書ファイルは .json / .csv / .tsv / .txt を読めます（すでにある訳は残します）。</div></div>
+      </div>
+      <div class="sect sp">カテゴリの管理</div>
+      <div class="dCard">
+  <div id="catMgr"></div>
+      </div>
+      <div class="sect sp">保存されているデータ</div>
+      <div class="dCard">
+  <p class="note" id="storeInfo"></p>
+  <p class="note">データはこのアプリ内に自動保存されます。念のため、ときどきJSONで書き出して手元に残してください。</p>
+  <div class="stBox" id="stBox">
+    <div class="stHead"><b>保存容量</b><span id="stPct"></span></div>
+    <div class="stBar" role="img" id="stBar" aria-label="保存容量の使用量"><i id="stFill"></i></div>
+    <div id="stRows"></div>
+    <div class="hint" id="stHint"></div>
+  </div>
+  <div id="migBox" style="display:none;margin-bottom:calc(10px*var(--z))">
+    <p class="note" id="migInfo" style="margin-bottom:calc(6px*var(--z))"></p>
+    <button class="btn mini" id="migSave">移行前のデータをJSONで保存</button>
+  </div>
+  <div id="bakBox" style="display:none;margin-bottom:calc(10px*var(--z))">
+    <p class="note" id="bakInfo" style="margin-bottom:calc(6px*var(--z))"></p>
+    <button class="btn mini" id="bakRestore">全置換する前の状態に戻す</button>
+    <button class="btn mini" id="bakSave">そのバックアップをJSONで保存</button>
+  </div>
+  <p class="note" id="libInfo"></p>
+      </div>
+    </div>
   </section>
   </main>
 </div>
@@ -964,45 +1060,6 @@
     <div class="hint">例：<code>artist (style)</code> → <code>artist \(style\)</code>。<code>(masterpiece)</code> のようにタグ全体を囲む括弧はそのままです。</div></div>
   <div class="f"><label><input type="checkbox" id="sDup"> 組み立てへの同じプロンプトの重複追加を許可する</label></div>
 
-  <hr class="sep">
-  <h4>カテゴリの管理</h4>
-  <div id="catMgr"></div>
-
-  <hr class="sep">
-  <h4>訳の辞書</h4>
-  <p class="note" id="dictInfo"></p>
-  <div class="dictBtns">
-    <button class="btn mini" id="dOpen">辞書を開く</button>
-    <button class="btn mini" id="dCopy">未訳のタグをコピー</button>
-    <button class="btn mini" id="dFile">辞書ファイルを取り込む</button>
-    <button class="btn mini" id="dExp">辞書を書き出す</button>
-  </div>
-  <div class="f"><label for="dPaste">訳を貼り付けて取り込む</label>
-    <textarea class="fld" id="dPaste" rows="3" placeholder='{"silver hair":"銀髪"} や、1行に1つの「silver hair = 銀髪」'></textarea>
-    <div class="acts" style="margin-top:calc(8px*var(--z))"><button class="btn mini" id="dPasteGo">取り込む</button></div>
-    <div class="hint">すでにある訳は上書きされます。辞書ファイルは .json / .csv / .tsv / .txt を読めます（すでにある訳は残します）。</div></div>
-
-  <hr class="sep">
-  <h4>データ</h4>
-  <p class="note" id="storeInfo"></p>
-  <p class="note">データはこのアプリ内に自動保存されます。念のため、ときどきJSONで書き出して手元に残してください。</p>
-  <p class="note" id="bkInfo"></p>
-  <div class="stBox" id="stBox">
-    <div class="stHead"><b>保存容量</b><span id="stPct"></span></div>
-    <div class="stBar" role="img" id="stBar" aria-label="保存容量の使用量"><i id="stFill"></i></div>
-    <div id="stRows"></div>
-    <div class="hint" id="stHint"></div>
-  </div>
-  <div id="migBox" style="display:none;margin-bottom:calc(10px*var(--z))">
-    <p class="note" id="migInfo" style="margin-bottom:calc(6px*var(--z))"></p>
-    <button class="btn mini" id="migSave">移行前のデータをJSONで保存</button>
-  </div>
-  <div id="bakBox" style="display:none;margin-bottom:calc(10px*var(--z))">
-    <p class="note" id="bakInfo" style="margin-bottom:calc(6px*var(--z))"></p>
-    <button class="btn mini" id="bakRestore">全置換する前の状態に戻す</button>
-    <button class="btn mini" id="bakSave">そのバックアップをJSONで保存</button>
-  </div>
-  <p class="note" id="libInfo"></p>
   <div class="acts"><button class="btn go" data-close>閉じる</button></div>
 </div></div>
 
@@ -1023,7 +1080,24 @@
 <div class="menu glossPop" id="glossPop" role="dialog" aria-label="チップの操作"></div>
 <div class="menu" id="moreMenu"></div>
 <div class="menu" id="rowMenu"></div>
-<div class="menu sceneMenu" id="sceneMenu"></div>
+<div class="menu actMenu" id="compMenu">
+<button class="dng" id="allClear">シチュエーションとキャラをすべて外す</button>
+<div class="mh">一覧の登録内容は消えません</div>
+</div>
+<div class="menu actMenu" id="wMenu">
+<button id="wSave">上書き保存</button>
+<button id="wSaveAs">別件として保存</button>
+<button id="wRevert">元に戻す</button>
+<button id="wMuse" title="いま組み立てているシチュエーションを、Muse に直してもらうための文にしてコピーします">Muse 用にコピー</button>
+<hr>
+<button class="dng" id="wClear">空にする</button>
+</div>
+<div class="menu actMenu" id="cMenu">
+<button id="cSave">上書き保存</button>
+<button id="cSaveAs">別件として保存</button>
+<button id="cRevert">元に戻す</button>
+<button id="cMuse" title="いま表示しているキャラを、Muse に直してもらうための文にしてコピーします">Muse 用にコピー</button>
+</div>
 <div class="menu facePick" id="facePick">
   <input class="fld" id="fpQ" placeholder="表情プロンプトを検索">
   <div class="mh" id="fpInfo"></div>
@@ -1116,7 +1190,7 @@ var failAt=0;
 function saveFail(){
   if(Date.now()-failAt<8000)return;
   failAt=Date.now();
-  toast("保存に失敗しました。容量不足などの可能性があります。「書き出し」→ JSONバックアップを保存し、設定の「保存容量」で内訳を確認してください");
+  toast("保存に失敗しました。容量不足などの可能性があります。「書き出し」→ JSONバックアップを保存し、「データ」タブの「保存容量」で内訳を確認してください");
 }
 // 最後に保存した（または読み込んだ）文字列。中身が変わっていない項目は書き込まない
 // （容量が上限に近いとき、変わっていない大きなデータを毎回書き直すと、ページを離れる瞬間の書き込みで
@@ -2153,7 +2227,7 @@ function updateOut(){
   }).join("")+(o.svc==="pixai"&&n>1?
     '<p class="hint" style="margin:0 0 calc(8px*var(--z))">PixAI では全キャラのタグが1本にまとまるため、どのタグがどのキャラに効くかは指定できません。</p>':"");
   var wd=workDirty();
-  $("#wDirty").style.display=wd?"":"none";
+  $("#wDirty").style.display=$("#wKeep").style.display=wd?"":"none";
   renderSeq();
   renderFold();
 }
@@ -2215,12 +2289,31 @@ function lineHTML(i){
     '<label class="chk2" style="margin:calc(6px*var(--z)) 0 calc(4px*var(--z))"><input type="checkbox" data-bubble="'+i+'"'+(bubbleOf(i)?" checked":"")+'> 吹き出しにする（<code>speech bubble</code> を付ける）</label>'+
     '<div class="hint">キャラ欄の最後に '+(S.comp.svc==="nai"?'<code>Text: セリフ</code>':'<code>"セリフ"</code>')+' として入ります。</div></div>';
 }
+/* シーンの帯：表示中のシーンが見える位置まで送る。同じフォルダ内で切り替えたときは、進んだ方向から中身を入れる */
+var stripAt=null;
+function stripTo(src,ix,ox){
+  var st=$("#scStrip"),was=stripAt;
+  stripAt={id:src.id,folder:src.folder,ix:ix};
+  st.scrollLeft=ox;
+  if(was&&was.id===src.id)return;
+  stripMid();
+  if(was&&was.folder===src.folder&&was.ix!==ix){
+    [$("#wName"),$("#sitZones")].forEach(function(e){
+      e.classList.remove("inL","inR");void e.offsetWidth;e.classList.add(ix>was.ix?"inR":"inL");
+    });
+  }
+}
+function stripMid(){
+  var st=$("#scStrip"),c=st&&st.querySelector(".cur");if(!c)return;
+  var a=st.getBoundingClientRect(),b=c.getBoundingClientRect();
+  st.scrollLeft+=b.left-a.left-(a.width-b.width)/2;
+}
 function renderComp(){
   if(drag&&drag.active)return;
   var w=W(),src=byId(w.from),n=S.comp.chars.length,c=curChar();
   document.querySelectorAll("#svc [data-svc]").forEach(function(b){b.classList.toggle("on",b.dataset.svc===S.comp.svc)});
   var nm=$("#wName");
-  nm.textContent=w.name||(src?src.name:"（未保存：一覧から選ぶか、項目を追加して「別件として保存」）");
+  nm.textContent=w.name||(src?src.name:"まだ選んでいません。一覧から選ぶか、下の欄に追加して保存できます");
   // フォルダに入っているシーンなら、フォルダ名と何番目のシーンかを出し、別のシーンへ切り替えられるようにする
   var fb=$("#folderBar"),isS=src&&src.kind==="sit",inF=isS&&src.folder,fh="";
   fb.classList.toggle("on",!!isS);
@@ -2228,17 +2321,22 @@ function renderComp(){
     var lnB='<button class="btn mini" id="lnAsk">AIにセリフを頼む</button><button class="btn mini" id="lnPaste">セリフを貼り付け</button>';
     if(inF){
       var mem=folderMembers(src.folder),ix=mem.indexOf(src);
-      fh='<span>フォルダ <b></b>　シーン '+(ix+1)+' / '+mem.length+'</span><span class="grow"></span>'+
-        '<button class="btn mini" id="fEditAll">まとめて編集</button><button class="btn mini" id="fNext" aria-haspopup="true">次のシーンを選ぶ ▾</button>'+lnB;
-    }else fh=lnB;
+      fh='<span class="fhd"><span class="lg">フォルダ </span><b></b>　'+(ix+1)+' / '+mem.length+'</span><span class="grow"></span><button class="btn mini" id="fEditAll">まとめて編集</button>'+
+        '<div class="scStrip" id="scStrip" role="group" aria-label="シーンを切り替える">'+mem.map(function(p,i){
+          return '<button data-scene="'+esc(p.id)+'"'+(p===src?' class="cur" aria-current="true"':'')+'><b>'+(i+1)+'</b>'+esc(p.name)+'</button>'}).join("")+
+        '<button data-dupscene="1" aria-label="今のシーンを複製して、このフォルダに追加">＋ 複製</button></div>'+
+        '<div class="lnBtns">'+lnB+'</div>';
+    }else fh='<div class="lnBtns">'+lnB+'</div>';
     var lu=lnUsed().length;
     if(lu)fh+='<div class="lnUse"><span>貼り付けたセリフを使用中'+(inF?"（"+lu+" シーン）":"")+'</span><button class="btn mini" id="lnReset">登録のセリフに戻す</button><button class="btn mini" id="lnStore">このセリフを登録する</button></div>';
-    if(inF)fh+='<button class="btn go" id="fCopyNext">'+(ix<mem.length-1?'このシーンをコピーして次へ':'このシーンをコピー（最後）')+'</button>'+
-      (lastScene&&lastScene.folder===src.folder?'<span class="hint" id="fLast"></span>':'');
+    if(inF&&lastScene&&lastScene.folder===src.folder)fh+='<span class="hint" id="fLast"></span>';
+    var os=$("#scStrip"),ox=os?os.scrollLeft:0;
     fb.innerHTML=fh;
     if(inF)fb.querySelector("b").textContent=src.folder;
     if($("#fLast"))$("#fLast").textContent="直前にコピー："+lastScene.name;
+    if(inF)stripTo(src,ix,ox);
   }else fb.innerHTML="";
+  if(!inF)stripAt=null;
   nm.classList.toggle("none",!w.name);
   $("#wSave").disabled=!src||src.kind!=="sit";
   $("#wRevert").disabled=!src||src.kind!=="sit";
@@ -2261,9 +2359,9 @@ function renderComp(){
   if(n){
     var csrc=c&&byId(c.from);
     $("#cName").textContent=c?c.name:"キャラ"+(S.comp.slot+1)+"（未選択）";
-    $("#cDirty").style.display=charDirty(c)?"":"none";
+    $("#cDirty").style.display=$("#cKeep").style.display=charDirty(c)?"":"none";
     $("#cSex").style.display=c?"":"none";
-    $("#cActs").style.display=c?"":"none";
+    $("#cMore").style.display=c?"":"none";
     if(c){
       $("#cSex").value=c.sex;
       $("#cSave").disabled=!csrc||csrc.kind!=="char";
@@ -3162,29 +3260,13 @@ $("#facePick").addEventListener("click",function(e){
 document.addEventListener("click",function(e){
   if(!e.target.closest("#facePick")&&!e.target.closest("[data-fpick]"))$("#facePick").classList.remove("on");
 });
-function openSceneMenu(btn){
-  var src=byId(W().from);if(!src||!src.folder)return;
-  var m=$("#sceneMenu"),mem=folderMembers(src.folder);
-  m.innerHTML='<div class="mh">フォルダ「'+esc(src.folder)+'」のシーン（キャラはそのまま・セリフは切り替え先の登録内容になります）</div>'+
-    mem.map(function(p,i){return '<button data-scene="'+esc(p.id)+'"'+(p===src?' class="cur"':'')+'>'+(i+1)+'. '+esc(p.name)+(p===src?'（表示中）':'')+'</button>'}).join("")+
-    '<hr><button data-dupscene="1">＋ 今のシーンを複製して、このフォルダに追加</button>';
-  placeMenu(m,btn.getBoundingClientRect());
-}
 $("#folderBar").addEventListener("click",function(e){
   if(e.target.closest("#fEditAll")){var sp=byId(W().from);if(sp&&sp.folder)openFolderEdit(sp.folder,sp.id);return}
-  if(e.target.closest("#fCopyNext")){copyNextScene();return}
   if(e.target.closest("#lnAsk")){openLnAsk();return}
   if(e.target.closest("#lnPaste")){openLnPaste();return}
   if(e.target.closest("#lnReset")){lnReset();return}
   if(e.target.closest("#lnStore")){lnStore();return}
-  var b=e.target.closest("#fNext");if(!b)return;
-  e.stopPropagation();
-  if($("#sceneMenu").classList.contains("on")){$("#sceneMenu").classList.remove("on");return}
-  openSceneMenu(b);
-});
-$("#sceneMenu").addEventListener("click",function(e){
-  var b=e.target.closest("[data-scene],[data-dupscene]");if(!b)return;
-  $("#sceneMenu").classList.remove("on");
+  var b=e.target.closest("[data-scene],[data-dupscene]");if(!b||b.classList.contains("cur"))return;
   var src=byId(W().from);
   if(b.dataset.dupscene){
     if(!src)return;
@@ -3199,7 +3281,6 @@ $("#sceneMenu").addEventListener("click",function(e){
   var p=byId(b.dataset.scene);if(!p||p===src)return;
   if(loadSit(p)){render();save();toast("シーン「"+p.name+"」に切り替えました（キャラはそのまま・セリフはこのシーンの登録内容）")}
 });
-document.addEventListener("click",function(e){if(!e.target.closest("#sceneMenu"))$("#sceneMenu").classList.remove("on")});
 $("#free").addEventListener("input",function(){W().free=this.value;updateOut();save()});
 $("#noOutfit").addEventListener("change",function(){W().noOutfit=this.checked;W().slotNoOutfit=[];changed()});
 
@@ -3614,11 +3695,16 @@ function renderSeq(){
     return '<button data-sq="'+esc(b.key)+'"'+(d?' class="done"':'')+' aria-label="'+esc(b.nm)+'だけをコピー">'+esc(b.nm)+
       (b.unsel?'<small>未選択</small>':'')+(d?'<i>✓</i>':'')+'</button>';
   }).join("");
-  el.innerHTML='<div class="seqList">'+h+'</div><div class="seqAct"><button class="btn go" id="seqNext"'+(nxt?'':' disabled')+'>'+
-    (nxt?'次をコピー：'+esc(nxt.nm):'すべてコピーしました')+'</button><button class="btn" id="seqReset">最初から</button></div>';
+  // フォルダのシーンでは「このシーンをコピーして次へ」を主役にする（1欄ずつのコピーは左のボタン）
+  var src=byId(W().from),inF=src&&src.kind==="sit"&&src.folder,mem=inF?folderMembers(src.folder):[];
+  el.innerHTML='<div class="seqList">'+h+(inF?'<button id="seqReset" class="rs">最初から</button>':'')+'</div><div class="seqAct"><button class="btn'+(inF?'':' go')+'" id="seqNext"'+(nxt?'':' disabled')+'>'+
+    (nxt?(inF?'次：':'次をコピー：')+esc(nxt.nm):inF?'コピー済み':'すべてコピーしました')+'</button>'+
+    (inF?'<button class="btn go" id="fCopyNext">'+(mem.indexOf(src)<mem.length-1?'<span class="lg">このシーンを</span>コピーして次へ':'<span class="lg">このシーンを</span>コピー（最後）')+'</button>':
+      '<button class="btn" id="seqReset">最初から</button>')+'</div>';
 }
 $("#seq").addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
+  if(b.id==="fCopyNext"){copyNextScene();return}
   if(b.id==="seqReset"){seqDone={};renderSeq();return}
   var bx=seqBoxes(),t=null;
   if(b.id==="seqNext"){t=bx.filter(function(x){return !seqIs(x)})[0]}
@@ -4347,7 +4433,18 @@ $("#expMenu").addEventListener("click",function(e){
   var b=e.target.closest("[data-x]");if(!b)return;
   $("#expMenu").classList.remove("on");expo(b.dataset.x);
 });
-function closeMenus(){["#expMenu","#moreMenu","#rowMenu"].forEach(function(i){$(i).classList.remove("on")})}
+/* 組み立ての「⋯」：めったに使わない操作と、消す操作をまとめる */
+[["#compMore","#compMenu"],["#wMore","#wMenu"],["#cMore","#cMenu"]].forEach(function(x){
+  $(x[0]).addEventListener("click",function(e){
+    e.stopPropagation();hideGloss();
+    var m=$(x[1]),on=m.classList.contains("on");
+    closeMenus();if(!on)placeMenu(m,this.getBoundingClientRect());
+  });
+});
+$("#dock").addEventListener("scroll",closeMenus,{passive:true});
+$("#wKeep").addEventListener("click",function(){var p=byId(W().from);$(p&&p.kind==="sit"?"#wSave":"#wSaveAs").click()});
+$("#cKeep").addEventListener("click",function(){var c=curChar(),p=c&&byId(c.from);$(p&&p.kind==="char"?"#cSave":"#cSaveAs").click()});
+function closeMenus(){["#expMenu","#moreMenu","#rowMenu","#compMenu","#wMenu","#cMenu"].forEach(function(i){$(i).classList.remove("on")})}
 // メニューを、ボタン（矩形 r）の下に右端をそろえて出す。入りきらなければ上に出す
 function placeMenu(m,r){
   m.classList.add("on");
@@ -4362,11 +4459,10 @@ $("#bMore").addEventListener("click",function(e){
   e.stopPropagation();
   var m=$("#moreMenu");
   if(m.classList.contains("on")){m.classList.remove("on");return}
-  m.innerHTML='<button data-m="imp">取り込み（ファイル）</button><button data-m="paste">貼り付けて取り込む</button>'+
-    '<button data-m="exp">書き出し…</button><hr><div class="mh">並べ替え</div>'+
+  m.innerHTML='<div class="mh">並べ替え</div>'+
     SORTS.map(function(o){return '<button data-sort="'+o[0]+'"><span class="mck">'+(S.sort===o[0]?"✓":"")+'</span>'+esc(o[1])+'</button>'}).join("")+
-    '<button data-m="all">表示中をすべて選択</button>'+
-    ($("#bDelF").style.display==="none"?"":'<button class="dng" data-m="delf">'+esc($("#bDelF").textContent)+'</button>')+'<hr><button data-m="set">設定</button><div class="mh">'+S.prompts.length+' 件登録</div>';
+    '<hr><button data-m="all">表示中をすべて選択</button>'+
+    ($("#bDelF").style.display==="none"?"":'<button class="dng" data-m="delf">'+esc($("#bDelF").textContent)+'</button>')+'<div class="mh">'+S.prompts.length+' 件登録</div>';
   closeMenus();placeMenu(m,this.getBoundingClientRect());
 });
 $("#moreMenu").addEventListener("click",function(e){
@@ -4375,12 +4471,8 @@ $("#moreMenu").addEventListener("click",function(e){
   var k=b.dataset.m;
   $("#moreMenu").classList.remove("on");
   if(b.dataset.sort){S.sort=b.dataset.sort;$("#sort").value=S.sort;renderList();return}
-  if(k==="imp")$("#bImp").click();
-  else if(k==="paste")openPaste();
-  else if(k==="exp")placeMenu($("#expMenu"),$("#bMore").getBoundingClientRect());
-  else if(k==="all")$("#bSelAll").click();
+  if(k==="all")$("#bSelAll").click();
   else if(k==="delf")$("#bDelF").click();
-  else if(k==="set")$("#bSet").click();
 });
 /* スマホ：行の「⋯」メニュー */
 var rmId=null;
@@ -4505,7 +4597,7 @@ function renderStNote(){
 }
 $("#stNote").addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
-  if(b.id==="stOpen"){$("#bSet").click();setTimeout(function(){var x=$("#stBox");if(x&&x.scrollIntoView)x.scrollIntoView({block:"center"})},60)}
+  if(b.id==="stOpen"){showView(4);setTimeout(function(){var x=$("#stBox");if(x&&x.scrollIntoView)x.scrollIntoView({block:"center"})},60)}
   else if(b.id==="stLater"){S.cfg.stSnooze=Date.now();save();renderStNote()}
 });
 /* バックアップの案内：最後に取った日を覚えて、設定に出し、忘れていそうなときは画面上部に帯を出す */
@@ -4551,12 +4643,19 @@ $("#migSave").addEventListener("click",function(){
   if(!S.mig||!S.mig.data)return;
   dl("prompt-library-before-migration-"+stamp(S.mig.at)+".json",JSON.stringify(S.mig.data,null,1),"application/json");
 });
+function drawData(){renderCatMgr();renderBak();renderBkInfo();renderLibInfo();renderDictInfo();renderStorage()}
+$("#dtImp").addEventListener("click",function(){$("#bImp").click()});
+$("#dtPaste").addEventListener("click",openPaste);
+$("#dtSet").addEventListener("click",function(){$("#bSet").click()});
+$("#dtExp").addEventListener("click",function(e){var b=e.target.closest("[data-x]");if(b)expo(b.dataset.x)});
+$("#bFil").addEventListener("click",function(){showView(2)});
+$("#fClose").addEventListener("click",function(){showView(1)});
 $("#bSet").addEventListener("click",function(){
   $("#sDup").checked=S.cfg.dup;$("#sDedup").checked=S.cfg.dedup;$("#sEsc").checked=S.cfg.escp;
   $("#sAuto").checked=S.cfg.auto;$("#sPxJoin").value=S.cfg.pxJoin;$("#sLinks").value=linksText();
   $("#sStep").value=String(S.cfg.step);
   $("#sFmt").value=S.cfg.naiFmt;$("#sSep").value=(S.cfg.sep===",\n")?",\\n":S.cfg.sep;
-  renderCatMgr();renderBak();renderBkInfo();renderLibInfo();renderDictInfo();renderStorage();drawSize();
+  drawSize();
   $("#mSet").classList.add("on");
 });
 $("#sSize").addEventListener("click",function(e){
@@ -4685,7 +4784,8 @@ function showView(n){
   }
   curView=n;hideGloss();
   document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id==="v"+n)});
-  document.querySelectorAll(".mtab").forEach(function(b){b.classList.toggle("on",b.dataset.v===String(n))});
+  document.querySelectorAll(".mtab").forEach(function(b){var on=b.dataset.v===String(n===2?1:n);b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  closeMenus();if(n===4)drawData();if(n===3)stripMid();
 }
 function onWide(){if(WIDE.matches&&curView===3)showView(1)}
 if(WIDE.addEventListener)WIDE.addEventListener("change",onWide);else if(WIDE.addListener)WIDE.addListener(onWide);
@@ -4763,7 +4863,7 @@ Promise.all([store.get(K_LIB),store.get(K_MEM),store.get(K_CFG),store.get(K_BAK)
   if(migrated)save();
   render();
   calcUsage();renderStNote(); // 起動時に使用量を数えて、多ければ案内を出す
-  if(migrated)toast("シチュエーションとキャラを一覧の項目に移しました（移行前のデータは設定画面から保存できます）");
+  if(migrated)toast("シチュエーションとキャラを一覧の項目に移しました（移行前のデータは「データ」タブから保存できます）");
 }).catch(function(){render()});
 })();
 </script>
